@@ -6,7 +6,7 @@ uses
   uniGUIMainModule, SysUtils, Classes, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Stan.Async, FireDAC.DApt, FireDAC.UI.Intf, FireDAC.Stan.Def, FireDAC.Stan.Pool, FireDAC.Phys, FireDAC.Phys.MSSQL,
   FireDAC.VCLUI.Wait, Data.DB, FireDAC.Comp.Client, uniGUIBaseClasses, uniGUIClasses, uniImageList, FireDAC.Comp.DataSet,
-  FireDAC.Phys.Intf, FireDAC.Phys.MSSQLDef, FireDAC.DApt.Intf, FireDAC.Stan.StorageBin, iniFiles, Dialogs;
+  FireDAC.Phys.Intf, FireDAC.Phys.MSSQLDef, FireDAC.DApt.Intf, FireDAC.Stan.StorageBin, iniFiles, Dialogs, Winapi.Windows;
 
 type
   TUniMainModule = class(TUniGUIMainModule)
@@ -96,3 +96,4 @@ initialization
   
   
 end.
+

@@ -181,10 +181,104 @@ begin
                            ' <html> '+
                            ' <body> '+
                            '    <video width="'+ IntToStr(UniHTMLFrame1.Width) +'" height="'+ IntToStr(UniHTMLFrame1.Height) +'" autoplay muted loop controlsList="nodownload">'+
-                           '    <source src="files/images/Abre1.mp4" type="video/mp4"> '+
+                           '    <source src="files/images/Earth.mp4" type="video/mp4"> '+
                            '    </video> '+
                            ' </body> '+
                            ' </html> ');
+     (*
+     UniHTMLFrame1.HTML.Clear;
+     UniHTMLFrame1.HTML.Add(
+       '<!DOCTYPE html>' +
+       '<html>' +
+       '<head>' +
+       '<style>' +
+
+       'html,body {' +
+       ' margin:0;' +
+       ' width:100%;' +
+       ' height:100%;' +
+       ' overflow:hidden;' +
+       ' background:#001020;' +
+       '}' +
+
+       '.fundo {' +
+       ' position:absolute;' +
+       ' inset:0;' +
+       ' background:url("files/images/Conexões Globais em Azul Neon.png") center/cover no-repeat;' +
+       '}' +
+
+       '.efeitos {' +
+       ' position:absolute;' +
+       ' inset:0;' +
+       ' width:100%;' +
+       ' height:100%;' +
+       ' pointer-events:none;' +
+       '}' +
+
+       '</style>' +
+       '</head>' +
+       '<body>' +
+
+       '<div class="fundo"></div>' +
+
+       '<svg class="efeitos" viewBox="0 0 1920 1080" preserveAspectRatio="none">' +
+
+       '<defs>' +
+       ' <filter id="brilho" x="-100%" y="-100%" width="300%" height="300%">' +
+       '  <feGaussianBlur stdDeviation="7"/>' +
+       ' </filter>' +
+
+       ' <path id="rota1" d="M-100 780 C350 450 650 980 1050 650 S1650 400 2020 600"/>' +
+       ' <path id="rota2" d="M-100 880 C450 600 700 1050 1150 750 S1700 520 2020 720"/>' +
+       ' <path id="rota3" d="M-100 650 C400 300 800 850 1250 480 S1700 250 2020 420"/>' +
+       '</defs>' +
+
+       '<use href="#rota1" fill="none" stroke="#00BFFF" stroke-width="1" opacity="0.18"/>' +
+       '<use href="#rota2" fill="none" stroke="#00BFFF" stroke-width="1" opacity="0.15"/>' +
+       '<use href="#rota3" fill="none" stroke="#00BFFF" stroke-width="1" opacity="0.12"/>' +
+
+       '<circle r="30" fill="#00BFFF" opacity="0.6" filter="url(#brilho)">' +
+       ' <animateMotion dur="7s" repeatCount="indefinite">' +
+       '  <mpath href="#rota1"/>' +
+       ' </animateMotion>' +
+       '</circle>' +
+
+       '<circle r="5" fill="#B0FFFF">' +
+       ' <animateMotion dur="7s" repeatCount="indefinite">' +
+       '  <mpath href="#rota1"/>' +
+       ' </animateMotion>' +
+       '</circle>' +
+
+       '<circle r="25" fill="#008CFF" opacity="0.5" filter="url(#brilho)">' +
+       ' <animateMotion dur="10s" repeatCount="indefinite">' +
+       '  <mpath href="#rota2"/>' +
+       ' </animateMotion>' +
+       '</circle>' +
+
+       '<circle r="4" fill="#80EFFF">' +
+       ' <animateMotion dur="10s" repeatCount="indefinite">' +
+       '  <mpath href="#rota2"/>' +
+       ' </animateMotion>' +
+       '</circle>' +
+
+       '<circle r="20" fill="#00FFFF" opacity="0.5" filter="url(#brilho)">' +
+       ' <animateMotion dur="13s" repeatCount="indefinite">' +
+       '  <mpath href="#rota3"/>' +
+       ' </animateMotion>' +
+       '</circle>' +
+
+       '<circle r="3" fill="#FFFFFF">' +
+       ' <animateMotion dur="13s" repeatCount="indefinite">' +
+       '  <mpath href="#rota3"/>' +
+       ' </animateMotion>' +
+       '</circle>' +
+
+       '</svg>' +
+       '</body>' +
+       '</html>'
+     );
+     *)
+
 
      pLogin.Left := (TelaLogin.Width - pLogin.Width) div 2;
      pLogin.Top  := (TelaLogin.Height- pLogin.Height) div 2;

@@ -13,7 +13,7 @@ object fFiscalNFTerceiros: TfFiscalNFTerceiros
     Width = 1124
     Height = 760
     Hint = ''
-    ActivePage = TabCapa
+    ActivePage = TabXML
     Plain = True
     Align = alClient
     TabOrder = 0

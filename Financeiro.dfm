@@ -219,7 +219,7 @@ object fFinanceiro: TfFinanceiro
     Height = 795
     Hint = ''
     BodyRTL = False
-    ActivePage = UniTabSheet3
+    ActivePage = UniTabSheet2
     Align = alClient
     ClientEvents.UniEvents.Strings = (
       
@@ -1109,7 +1109,7 @@ object fFinanceiro: TfFinanceiro
           TitleAlign = taCenter
           Title = 'DADOS GERAIS'
           Caption = ''
-          object cClassificacao: TUniDBLookupComboBox
+          object cConta: TUniDBLookupComboBox
             Left = 13
             Top = 95
             Width = 694
@@ -1122,7 +1122,7 @@ object fFinanceiro: TfFinanceiro
             ListFieldIndex = 1
             BorderStyle = ubsInset
             ClearButton = True
-            DataField = 'Classificacao'
+            DataField = 'Conta'
             DataSource = dsPagarReceber
             AnyMatch = True
             TabOrder = 1
@@ -2174,9 +2174,6 @@ object fFinanceiro: TfFinanceiro
             BorderStyle = ubsNone
             Caption = ''
             Color = 5526569
-            ExplicitLeft = 3
-            ExplicitTop = 467
-            ExplicitWidth = 810
             object bSalvarBaixa: TUniButton
               Left = 0
               Top = 0
@@ -2631,12 +2628,12 @@ object fFinanceiro: TfFinanceiro
       'from Destinatarios'
       'order by Nome')
     Left = 40
-    Top = 168
+    Top = 179
   end
   object dsBeneficiario: TDataSource
     DataSet = Beneficiario
     Left = 40
-    Top = 216
+    Top = 231
   end
   object PagarReceber: TFDQuery
     BeforePost = PagarReceberBeforePost
@@ -2652,7 +2649,7 @@ object fFinanceiro: TfFinanceiro
       '      ,Baixa = Cast(0 as bit)'
       
         '      ,Nome = (select Nome_Financeiro from PlanoContas where Cod' +
-        'igo = PR.Classificacao)'
+        'igo = PR.Conta)'
       
         '      ,Beneficiario_Nome = (select Nome from Destinatarios where' +
         ' Codigo = pr.Beneficiario)'
@@ -2663,7 +2660,7 @@ object fFinanceiro: TfFinanceiro
   object dsPagarReceber: TDataSource
     DataSet = PagarReceber
     Left = 40
-    Top = 123
+    Top = 127
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -2694,8 +2691,8 @@ object fFinanceiro: TfFinanceiro
       'from PagarReceberBaixas'
       '--where Empresa = :Empresa'
       '--and Titulo = :Titulo')
-    Left = 122
-    Top = 74
+    Left = 132
+    Top = 75
     object BaixasRegistro: TLargeintField
       AutoGenerateValue = arAutoInc
       FieldName = 'Registro'
@@ -2853,8 +2850,8 @@ object fFinanceiro: TfFinanceiro
   end
   object dsBaixas: TDataSource
     DataSet = Baixas
-    Left = 121
-    Top = 123
+    Left = 132
+    Top = 127
   end
   object Bancos: TFDQuery
     Filtered = True
@@ -2866,12 +2863,12 @@ object fFinanceiro: TfFinanceiro
       'from Bancos'
       'order by Nome')
     Left = 40
-    Top = 264
+    Top = 283
   end
   object dsBancos: TDataSource
     DataSet = Bancos
     Left = 40
-    Top = 312
+    Top = 336
   end
   object Plano: TFDQuery
     Filtered = True
@@ -2885,13 +2882,13 @@ object fFinanceiro: TfFinanceiro
       '      ,Tipo'
       'from PlanoContas'
       'order by Nome')
-    Left = 121
-    Top = 168
+    Left = 132
+    Top = 179
   end
   object dsPlano: TDataSource
     DataSet = Plano
-    Left = 121
-    Top = 216
+    Left = 132
+    Top = 231
   end
   object CentroCusto: TFDQuery
     Filtered = True
@@ -2902,12 +2899,12 @@ object fFinanceiro: TfFinanceiro
       'from CentroCusto'
       'order by cast(Codigo as int), nome')
     Left = 40
-    Top = 360
+    Top = 389
   end
   object dsCentroCusto: TDataSource
     DataSet = CentroCusto
     Left = 40
-    Top = 408
+    Top = 442
   end
   object Modal: TFDQuery
     Filtered = True
@@ -2917,13 +2914,13 @@ object fFinanceiro: TfFinanceiro
       '      ,Descricao'
       'from ModalidadesPagamento'
       'order by Descricao')
-    Left = 121
-    Top = 264
+    Left = 132
+    Top = 283
   end
   object dsModal: TDataSource
     DataSet = Modal
-    Left = 121
-    Top = 312
+    Left = 132
+    Top = 336
   end
   object Processos: TFDQuery
     Filtered = True
@@ -2949,13 +2946,13 @@ object fFinanceiro: TfFinanceiro
       'from ProcessosExp PE'
       'where Data_Encerramento is null'
       'order by Tipo, Declaracao')
-    Left = 121
-    Top = 360
+    Left = 132
+    Top = 389
   end
   object dsProcessos: TDataSource
     DataSet = Processos
-    Left = 121
-    Top = 408
+    Left = 132
+    Top = 442
   end
   object TipoDoc: TFDQuery
     Filtered = True
@@ -2963,12 +2960,12 @@ object fFinanceiro: TfFinanceiro
     SQL.Strings = (
       'Select Codigo, Nome FROM TipoDocumento')
     Left = 40
-    Top = 456
+    Top = 495
   end
   object dsTipoDoc: TDataSource
     DataSet = TipoDoc
     Left = 40
-    Top = 504
+    Top = 548
   end
   object Adiantamentos: TFDQuery
     Filtered = True
@@ -2986,8 +2983,8 @@ object fFinanceiro: TfFinanceiro
       
         'where (select isnull(Adiantamento, 0) from PlanoContas pc where ' +
         'pc.Codigo = pr.Conta) = 1')
-    Left = 121
-    Top = 456
+    Left = 132
+    Top = 495
     object AdiantamentosCNPJ: TStringField
       FieldName = 'CNPJ'
       Origin = 'CNPJ'
@@ -3010,8 +3007,8 @@ object fFinanceiro: TfFinanceiro
   end
   object dsAdiantamentos: TDataSource
     DataSet = Adiantamentos
-    Left = 121
-    Top = 504
+    Left = 132
+    Top = 548
   end
   object FormaPgto: TFDQuery
     Filtered = True
@@ -3022,12 +3019,12 @@ object fFinanceiro: TfFinanceiro
       'from FormaPagamento'
       '')
     Left = 40
-    Top = 552
+    Top = 601
   end
   object dsFormaPgto: TDataSource
     DataSet = FormaPgto
     Left = 40
-    Top = 600
+    Top = 654
   end
   object Empresas: TFDQuery
     Filtered = True
@@ -3042,8 +3039,8 @@ object fFinanceiro: TfFinanceiro
       '      ,Estado'
       'from   Empresas'
       'order by CNPJ, Numero_Filial')
-    Left = 121
-    Top = 552
+    Left = 132
+    Top = 601
     object EmpresasRazao_Social: TStringField
       FieldName = 'Razao_Social'
       Origin = 'Razao_Social'
@@ -3073,8 +3070,8 @@ object fFinanceiro: TfFinanceiro
   end
   object dsEmpresas: TDataSource
     DataSet = Empresas
-    Left = 121
-    Top = 600
+    Left = 132
+    Top = 654
   end
   object tTmp: TFDQuery
     Filtered = True
@@ -3084,7 +3081,7 @@ object fFinanceiro: TfFinanceiro
       'from   Empresas'
       '')
     Left = 40
-    Top = 648
+    Top = 707
   end
   object tDias: TFDQuery
     Filtered = True
@@ -3093,8 +3090,8 @@ object fFinanceiro: TfFinanceiro
       'select *'
       'from   Empresas'
       '')
-    Left = 121
-    Top = 648
+    Left = 132
+    Top = 707
   end
   object Contratos: TFDQuery
     MasterSource = dsPagarReceber
@@ -3118,13 +3115,13 @@ object fFinanceiro: TfFinanceiro
       'where cc.Empresa = '#39'07922103000158'#39
       'and cc.Numero = '#39'TA740489'#39
       '')
-    Left = 227
+    Left = 245
     Top = 75
   end
   object dsContratos: TDataSource
     DataSet = Contratos
-    Left = 227
-    Top = 123
+    Left = 245
+    Top = 127
   end
   object Cotacao: TFDQuery
     Filtered = True
@@ -3132,13 +3129,13 @@ object fFinanceiro: TfFinanceiro
     SQL.Strings = (
       'select *'
       'from Cotacao')
-    Left = 227
-    Top = 168
+    Left = 245
+    Top = 179
   end
   object dsCotacao: TDataSource
     DataSet = Cotacao
-    Left = 227
-    Top = 216
+    Left = 245
+    Top = 231
   end
   object Config: TFDQuery
     Filtered = True
@@ -3146,8 +3143,8 @@ object fFinanceiro: TfFinanceiro
     SQL.Strings = (
       'select *'
       'from Config')
-    Left = 227
-    Top = 361
+    Left = 245
+    Top = 389
   end
   object Lista: TFDQuery
     AfterScroll = ListaAfterScroll
@@ -3159,7 +3156,7 @@ object fFinanceiro: TfFinanceiro
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'select Titulo'
-      '      ,Classificacao'
+      '      ,Conta'
       '      ,Tipo'
       '      ,Centro_Custo'
       '      ,Data_Vencimento'
@@ -3170,7 +3167,7 @@ object fFinanceiro: TfFinanceiro
       '      ,Baixa = Cast(0 as bit)'
       
         '      ,Nome = (select Nome_Financeiro from PlanoContas where Con' +
-        'ta = pr.Classificacao)'
+        'ta = pr.Conta)'
       
         '      ,Beneficiario = (select Nome from Destinatarios dst where ' +
         'dst.Codigo = pr.Beneficiario)'
@@ -3189,16 +3186,11 @@ object fFinanceiro: TfFinanceiro
       '      ,Origem'
       '      ,Vinculo'
       'from PagarReceber PR')
-    Left = 227
-    Top = 265
+    Left = 245
+    Top = 283
     object ListaTitulo: TLargeintField
       FieldName = 'Titulo'
       Origin = 'Titulo'
-    end
-    object ListaClassificacao: TStringField
-      FieldName = 'Classificacao'
-      Origin = 'Classificacao'
-      Size = 15
     end
     object ListaTipo: TStringField
       FieldName = 'Tipo'
@@ -3313,11 +3305,16 @@ object fFinanceiro: TfFinanceiro
       FieldName = 'Vinculo'
       Origin = 'Vinculo'
     end
+    object ListaConta: TStringField
+      FieldName = 'Conta'
+      Origin = 'Conta'
+      Size = 15
+    end
   end
   object dsLista: TDataSource
     DataSet = Lista
-    Left = 227
-    Top = 313
+    Left = 245
+    Top = 336
   end
   object ListaAd: TFDQuery
     MasterSource = dsPagarReceber
@@ -3342,8 +3339,8 @@ object fFinanceiro: TfFinanceiro
         '--and   (select Adiantamento from PlanoContas pc where pc.Conta ' +
         '= pr.Conta) = 1'
       'order  by Tipo, Titulo ')
-    Left = 289
-    Top = 73
+    Left = 323
+    Top = 75
     object ListaAdTitulo: TLargeintField
       FieldName = 'Titulo'
       Origin = 'Titulo'
@@ -3389,8 +3386,8 @@ object fFinanceiro: TfFinanceiro
   end
   object dsListaAd: TDataSource
     DataSet = ListaAd
-    Left = 289
-    Top = 121
+    Left = 323
+    Top = 127
   end
   object Lancamentos: TFDQuery
     Connection = UniMainModule.Conecta
@@ -3413,8 +3410,8 @@ object fFinanceiro: TfFinanceiro
         'and   (select Adiantamento from PlanoContas pc where pc.Conta = ' +
         'pr.Conta) = 1'
       'order  by Tipo, Titulo ')
-    Left = 227
-    Top = 504
+    Left = 245
+    Top = 548
   end
   object Embarques: TFDQuery
     Connection = UniMainModule.Conecta
@@ -3425,13 +3422,13 @@ object fFinanceiro: TfFinanceiro
       '      ,Processo'
       'from   Embarques'
       'order by cast(Referencia as int), Navio')
-    Left = 227
-    Top = 552
+    Left = 245
+    Top = 601
   end
   object dsEmbarques: TDataSource
     DataSet = Embarques
-    Left = 227
-    Top = 600
+    Left = 245
+    Top = 654
   end
   object PagarReceberDocs: TFDQuery
     BeforePost = PagarReceberBeforePost
@@ -3445,12 +3442,12 @@ object fFinanceiro: TfFinanceiro
     SQL.Strings = (
       'select *'
       'from PagarReceberDocs')
-    Left = 227
-    Top = 413
+    Left = 245
+    Top = 443
   end
   object dsPagarReceberDocs: TDataSource
     DataSet = PagarReceberDocs
-    Left = 227
-    Top = 461
+    Left = 245
+    Top = 496
   end
 end

@@ -24,14 +24,12 @@ type
     pBarraPesq: TUniPanel;
     cPesquisa: TUniEdit;
     Alerta: TUniSweetAlert;
-    tReg: TFDQuery;
     tTmp: TFDQuery;
     Label5: TuniLabel;
     Memo: TuniMemo;
     Pasta: TUniPageControl;
     tDadosDI: TuniTabSheet;
     TabSheet1: TuniTabSheet;
-    DUIMP: TFDQuery;
     dsDUIMP: TDataSource;
     Grade: TUniDBGrid;
     UniTabSheet1: TUniTabSheet;
@@ -45,7 +43,7 @@ type
     cData: TUniDBDateTimePicker;
     cURF_Entrega: TUniDBLookupComboBox;
     cURF_Despacho: TUniDBLookupComboBox;
-    clModalidade_Importacao: TUniDBLookupComboBox;
+    cModalidade: TUniDBLookupComboBox;
     cConsignatario: TUniDBLookupComboBox;
     cPais_Procedencia: TUniDBLookupComboBox;
     cProcesso: TUniDBLookupComboBox;
@@ -171,7 +169,7 @@ type
     dsMotivoSit: TDataSource;
     UniButton1: TUniButton;
     UniMemo1: TUniMemo;
-    UniNumberEdit1: TUniNumberEdit;
+    DUIMP: TFDQuery;
 //    dsTotalAcre: TDataSource;
     procedure UniFrameCreate(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
@@ -223,8 +221,8 @@ begin
            try
                //LigaBotoes(false);
                Append;
-           except
-               MessageDlgN('Falha desconhecida, não pode adicionar um novo registro!', mtError, []);
+           except on E: Exception do
+               MessageDlgN('Falha desconhecida, não pode adicionar um novo registro!'+#13+E.Message, mtError, []);
            end;
       end;
 end;
@@ -233,10 +231,10 @@ procedure TfDespRegistroDUIMP.bAdicionarClick(Sender: TObject);
 begin
       with DUIMP do begin
            try
-               LigaBotoes(false);
                Append;
-           except
-               MessageDlgN('Falha desconhecida, não pode adicionar um novo registro!', mtError, []);
+               LigaBotoes(false);
+           except on E: Exception do
+               MessageDlgN('Falha desconhecida, não pode adicionar um novo registro!'+#13+E.Message, mtError, [mbOK]);
            end;
       end;
 end;
@@ -259,14 +257,14 @@ end;
 procedure TfDespRegistroDUIMP.bGravarClick(Sender: TObject);
 begin
       with DUIMP do begin
-           if (State = dsInsert) then begin
-              FieldByName('Registro').Value := GeraCodigo('DUIMP', 'Registro');
-           end;
-           
+//           if (State = dsInsert) then begin
+//              FieldByName('Registro').Value := GeraCodigo('DUIMP', 'Registro');
+//           end;
+
            // Verifica todos os campos obigatorios.
            if ValidaCampo(cData,  DateTimeToUnix(cData.DateTime), 0, '<=', 'A "Data" deve ser informada!', 'Data inválida') then Abort;
            if ValidaCampo(cProcesso, cProcesso.text, '', '=', 'O "Processo" deve ser informado!', 'Número de processo inválido') then Abort;
-           if ValidaCampo(clModalidade_Importacao, clModalidade_Importacao.Text, '', '=', 'A "Modalidade de Importação" deve ser informada!', 'Modalidade de Importação inválida') then Abort;
+           if ValidaCampo(cModalidade, cModalidade.Text, '', '=', 'A "Modalidade de Importação" deve ser informada!', 'Modalidade de Importação inválida') then Abort;
            if ValidaCampo(cTipo_Declaracao, cTipo_Declaracao.Text, '', '=', 'A "Tipo de Declaração" deve ser informada!', 'Tipo de Declaração inválida') then Abort;
            if ValidaCampo(cTipo_Importador, cTipo_Importador.Text, '', '=', 'O "Tipo de Importador" deve ser informado!', 'Tipo de Importador inválido') then Abort;
            if ValidaCampo(cURF_Despacho, cURF_Despacho.Text, '', '=', 'O "URF de Despacho" deve ser informada!', 'URF de Despacho inválida') then Abort;
@@ -274,19 +272,16 @@ begin
            if ValidaCampo(cPais_Procedencia, cPais_Procedencia.Text, '', '=', 'O "País de Procedência" deve ser informada!', 'País de Procedência inválido') then Abort;
            
            try
-               // Gera o registro em caso de inclusão.
-               if State = dsInsert then begin
-                  FieldByName('Registro').Value := GeraCodigo('DUIMP', 'Registro');
-                  FieldByName('Empresa').Value  := uniMainModule.mEmpresaAtiva; 
-               end;
+               FieldByName('Empresa').Value  := uniMainModule.mEmpresaAtiva;
                Post;
+
                LigaBotoes(true);
                Alerta.Text := 'Registro salvo no banco de dados!'; 
                Alerta.Execute;
                PegaNavios;
                PegaAgente;
-           except
-               MessageDlgN('Falha desconhecida, não pode salvar o registro corrente!', mtError, []);
+           except on E: Exception do
+               MessageDlgN('Falha desconhecida, não pode salvar o registro corrente!'+#13+E.message, mtError, []);
            end;
       end;
 end;
@@ -303,8 +298,8 @@ begin
                LigaBotoes(true);
                Alerta.Text := 'Registro salvo no banco de dados!';
                Alerta.Execute;
-           except
-               Showmessage('Falha desconhecida, não pode salvar o registro corrente!');
+           except on E: Exception do
+               Showmessage('Falha desconhecida, não pode salvar o registro corrente!'+#13+E.Message);
            end;
       end;
 end;
@@ -321,8 +316,8 @@ begin
          LigaBotoes(false);
          DUIMP.Edit;
 //         cRegistro.setfocus;
-     except
-        MessageDlgN('Falha desconhecida, não pode editar o registro corrente!', mtError, []);
+     except on E: Exception do
+        MessageDlgN('Falha desconhecida, não pode editar o registro corrente!'+#13+E.message, mtError, []);
      end;
 end;
 
@@ -330,12 +325,12 @@ procedure TfDespRegistroDUIMP.UniFrameDestroy(Sender: TObject);
 var
    i:integer;
 begin
-      // Fecha todas as tabelas do form.
-      for i := 0 to pred(ComponentCount) do begin
-          if Components[i] is TFDQuery then begin
-             TFDQuery(Components[i]).close;
-          end;
-      end;
+     // Fecha todas as tabelas do form.
+     for i := 0 to pred(ComponentCount) do begin
+         if Components[i] is TFDQuery then begin
+            TFDQuery(Components[i]).close;
+         end;
+     end;
 end;
 
 procedure TfDespRegistroDUIMP.bFecharClick(Sender: TObject);
@@ -361,157 +356,161 @@ end;
 
 procedure TfDespRegistroDUIMP.UniButton1Click(Sender: TObject);
 begin
-   Pasta.ActivePageIndex := 6;
-   ConsultarCEPorBL;
+     Pasta.ActivePageIndex := 6;
+     ConsultarCEPorBL;
 end;
 
 procedure TfDespRegistroDUIMP.UniDBEdit1ChangeValue(Sender: TObject);
 begin
-      PegaAcrescimos;
+     PegaAcrescimos;
 end;
 
 procedure TfDespRegistroDUIMP.UniFrameCreate(Sender: TObject);
 var
   i:integer;
 begin
-      // Alinhando todas as ficha de dados ao centro do form.
-      for i := 0 to ComponentCount -1 do begin
-          if Components[i] is TUniPanel then begin
-             TuniPanel(Components[i]).Top   := 30;
-             TuniPanel(Components[i]).Left  := (Pasta.Width - TuniPanel(Components[i]).Width) div 2;
-             TuniPanel(Components[i]).Color := clNone
+     // Alinhando todas as ficha de dados ao centro do form.
+     for i := 0 to ComponentCount -1 do begin
+         if Components[i] is TUniPanel then begin
+            TuniPanel(Components[i]).Top   := 30;
+            TuniPanel(Components[i]).Left  := (Pasta.Width - TuniPanel(Components[i]).Width) div 2;
+            TuniPanel(Components[i]).Color := clNone
+         end;
+     end;
+
+     LigaBotoes(true);
+     Pasta.ActivePageIndex := 0;
+
+     with DUIMP do begin
+          sql.clear;
+          sql.add('select *');
+          sql.add('from DUIMP');
+          sql.add('order by Registro');
+          open;
+     end;
+     // Carregando os locais de embarque pré-existentes.
+     with tTmp do begin
+          sql.Clear;
+          sql.Add('select distinct local_Embarque from Invoice where ltrim(rtrim(Local_Embarque)) <> '''' order by Local_Embarque');
+          open;
+          cLocalEmb.Items.Clear;
+          while not eof do begin
+                cLocalEmb.Items.add(FieldByName('Local_Embarque').asString);
+                Next;
           end;
-      end;
+     end;
+     with MotivoAdm do begin
+          SQL.Clear;
+          SQL.Add('select * from MotivoAdmissaoTemp order by Codigo');
+          Open;
+     end;
+     with ModalidadeImp do begin
+          SQL.Clear;
+          SQL.Add('select Codigo, Descricao from ModalidadeImportacao where Codigo < 4 order by Codigo');
+          Open;
+     end;
+     with TiposDeclaracao do begin
+          SQL.Clear;
+          SQL.Add('select Codigo, Descricao from TiposDeclaracao order by Codigo, Descricao');
+          Open;
+     end;
+     with ProcessosImp do begin
+          SQL.Clear;
+          SQL.Add('select Processo');
+          sql.add('from ProcessosImp');
+          sql.add('where Data_Fechamento is null ');
+          sql.add('and Data_Encerramento is null ');
+          sql.add('order by Processo');
+          Open;
+     end;
+     with TipoImportador do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from TipoImportador');
+          open;
+     end;
+     with ModalidadesDespacho do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from ModalidadesDespacho');
+          open;
+     end;
+     with URF do begin
+          sql.clear;
+          sql.add('select Codigo, Nome from LocalDesembaraco order by Nome');
+          open;
+     end;
+     with Destinatarios do begin
+          sql.clear;
+          sql.add('select Codigo, Nome from Destinatarios where Cliente = 1 order by Nome');
+          open;
+     end;
+     with Paises do begin
+          sql.clear;
+          sql.add('select Codigo, Nome from Paises order by Nome');
+          open;
+     end;
+     with ViaTransporte do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from ViaTransporte order by Descricao');
+          open;
+     end;
+     with DocumentoCarga do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from DocumentoCarga order by Descricao');
+          open;
+     end;
+     with TipoConhecimento do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from TipoConhecimento order by Descricao');
+          open;
+     end;
+     with TipoManifesto do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from TipoManifesto order by Descricao');
+          open;
+     end;
+     with RecintoAduaneiro do begin
+          sql.clear;
+          sql.add('select Codigo, Nome from RecintoAduaneiro order by Nome');
+          open;
+     end;
+     with MotivoSit do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from MotivoSituacao order by Descricao');
+          open;
+     end;
+     with Bancos do begin
+          sql.clear;
+          sql.add('select Codigo');
+          sql.add('      ,Nome');
+          sql.add('      ,Conta = replicate(''0'', 10-len(Conta))+cast(Conta as varchar(10))');
+          sql.add('from Bancos');
+          sql.add('where isnull(Desativado, 0) = 0');
+          sql.add('and Tipo_Conta = ''CORRENTE'' ');
+          sql.add('order by Nome');
+          open;
+     end;
+     with Moedas do begin
+          sql.clear;
+          sql.add('select Codigo');
+          sql.Add('      ,Nome');
+          sql.Add('      ,Pais');
+          sql.add('from Moedas');
+          sql.Add('order by Nome');
+          open;
+     end;
+     with Acrescimos do begin
+          sql.clear;
+          sql.add('select Codigo');
+          sql.Add('      ,Descricao');
+          sql.add('from Acrescimos');
+          sql.Add('order by Descricao');
+          open;
+     end;
 
-      LigaBotoes(true);
-      Pasta.ActivePageIndex := 0;
-
-      with DUIMP do begin
-           sql.clear;
-           sql.add('select *');
-           sql.add('from DUIMP');
-           sql.add('order by Registro');
-           open;
-      end;
-      // Carregando os locais de embarque pré-existentes.
-      with tTmp do begin
-           sql.Clear;
-           sql.Add('select distinct local_Embarque from Invoice where ltrim(rtrim(Local_Embarque)) <> '''' order by Local_Embarque');
-           open;
-           cLocalEmb.Items.Clear;
-           while not eof do begin
-                 cLocalEmb.Items.add(FieldByName('Local_Embarque').asString);
-                 Next;
-           end;
-      end;
-      with MotivoAdm do begin
-           SQL.Clear;
-           SQL.Add('select * from MotivoAdmissaoTemp order by Codigo');
-           Open;
-      end;
-      with ModalidadeImp do begin
-           SQL.Clear;
-           SQL.Add('select Codigo, Descricao from ModalidadeImportacao where Codigo < 4 order by Codigo');
-           Open;
-      end;
-      with TiposDeclaracao do begin
-           SQL.Clear;
-           SQL.Add('select Codigo, Descricao from TiposDeclaracao order by Codigo, Descricao');
-           Open;
-      end;
-      with ProcessosImp do begin
-           SQL.Clear;
-           SQL.Add('select Processo from ProcessosImp order by Processo');
-           Open;
-      end;
-      with TipoImportador do begin
-           sql.clear;
-           sql.add('select Codigo, Descricao from TipoImportador');
-           open;
-      end;
-      with ModalidadesDespacho do begin
-           sql.clear;
-           sql.add('select Codigo, Descricao from ModalidadesDespacho');
-           open;
-      end;
-      with URF do begin
-           sql.clear;
-           sql.add('select Codigo, Nome from LocalDesembaraco order by Nome');
-           open;
-      end;
-      with Destinatarios do begin
-           sql.clear;
-           sql.add('select Codigo, Nome from Destinatarios where Cliente = 1 order by Nome');
-           open;
-      end;
-      with Paises do begin
-           sql.clear;
-           sql.add('select Codigo, Nome from Paises order by Nome');
-           open;
-      end;
-      with ViaTransporte do begin
-           sql.clear;
-           sql.add('select Codigo, Descricao from ViaTransporte order by Descricao');
-           open;
-      end;
-      with DocumentoCarga do begin
-           sql.clear;
-           sql.add('select Codigo, Descricao from DocumentoCarga order by Descricao');
-           open;
-      end;
-      with TipoConhecimento do begin
-           sql.clear;
-           sql.add('select Codigo, Descricao from TipoConhecimento order by Descricao');
-           open;
-      end;
-      with TipoManifesto do begin
-           sql.clear;
-           sql.add('select Codigo, Descricao from TipoManifesto order by Descricao');
-           open;
-      end;
-      with RecintoAduaneiro do begin
-           sql.clear;
-           sql.add('select Codigo, Nome from RecintoAduaneiro order by Nome');
-           open;
-      end;
-      with MotivoSit do begin
-           sql.clear;
-           sql.add('select Codigo, Descricao from MotivoSituacao order by Descricao');
-           open;
-      end;
-      with Bancos do begin
-           sql.clear;
-           sql.add('select Codigo');
-           sql.add('      ,Nome');
-           sql.add('      ,Conta = replicate(''0'', 10-len(Conta))+cast(Conta as varchar(10))');
-           sql.add('from Bancos');
-           sql.add('where isnull(Desativado, 0) = 0');
-           sql.add('and Tipo_Conta = ''CORRENTE'' ');
-           sql.add('order by Nome');
-           open;
-      end;
-      with Moedas do begin
-           sql.clear;
-           sql.add('select Codigo');
-           sql.Add('      ,Nome');
-           sql.Add('      ,Pais');
-           sql.add('from Moedas');
-           sql.Add('order by Nome');
-           open;
-      end;
-      with Acrescimos do begin
-           sql.clear;
-           sql.add('select Codigo');
-           sql.Add('      ,Descricao');
-           sql.add('from Acrescimos');
-           sql.Add('order by Descricao');
-           open;
-      end;
-      
 //      PegaAcrescimos;
-      cRecinto_AduaneiroChange(self);
-      PegaNavios;
-      PegaAgente;
+     cRecinto_AduaneiroChange(self);
+     PegaNavios;
+     PegaAgente;
 end;
 
 // Pega os acréscimos da DI.
@@ -555,9 +554,9 @@ begin
            SQL.Add('select distinct Nome_Veiculo from DUIMP order by Nome_Veiculo');
            Open;
            cNomeVei.Items.Clear;
-           while not tReg.eof do begin
-                 cNomeVei.Items.add(tReg.FieldByName('Nome_Veiculo').asString);
-                 tReg.Next;
+           while not eof do begin
+                 cNomeVei.Items.add(FieldByName('Nome_Veiculo').asString);
+                 next;
            end;
            close;
       end;
@@ -567,14 +566,13 @@ end;
 procedure TfDespRegistroDUIMP.PegaAgente;
 begin
      with tTmp do begin
-          close;
-          SQL.Clear;
-          SQL.Add('select distinct Agente_Transportador from DUIMP order by Agente_Transportador');
-          Open;
+          sql.clear;
+          sql.Add('select distinct Agente_Transportador from DUIMP order by Agente_Transportador');
+          open;
           cNomeAgente.Items.Clear;
-          while not tReg.eof do begin
-                cNomeAgente.Items.add(tReg.FieldByName('Agente_Transportador').asString);
-                tReg.Next;
+          while not eof do begin
+                cNomeAgente.Items.add(fieldbyname('Agente_Transportador').asString);
+                next;
           end;
           close;
      end;
@@ -621,19 +619,102 @@ end;
 
 procedure TfDespRegistroDUIMP.cProcessoExit(Sender: TObject);
 begin
-//     with Dados, dmDespacho do begin
-//          if (DI.State = dsInsert) or (DI.State = dsEdit)  then begin
-//             DIPais_Procedencia.Value      := InvoicePais_Origem.asinteger;
-//             DIModalidade_Importacao.Value := InvoiceModalidade_Importacao.asinteger;
-//             DIVia_Transporte.Value        := InvoiceVia_Transporte.value;
-//             DILocal_Embarque.Value        := InvoiceLocal_Embarque.Value;
-//             DIMoeda_Frete.Value           := InvoiceMoeda_Frete.Value;
-//             DIMoeda_Seguro.Value          := InvoiceMoeda_Seguro.Value;
-//             DIFrete_PrePaid.Value         := InvoiceFrete_PrePaid.Value;
-//             DIFrete_Collect.Value         := InvoiceFrete_Collect.Value;
-//          end;
-//     end;
+     with DUIMP do begin
+          if state in[dsInsert, dsEdit] then begin
+             with ttmp do begin
+                  sql.clear;
+                  sql.add('select Pais_Origem');
+                  sql.add('      ,Modalidade');
+                  sql.add('      ,Pais_Aquisicao');
+                  sql.add('      ,Modalidade');
+                  sql.add('      ,Via_Transporte');
+                  sql.add('      ,Local_Embarque');
+                  sql.add('      ,Moeda_Frete');
+                  sql.add('      ,Moeda_Seguro');
+                  sql.add('      ,Frete_PrePaid');
+                  sql.add('      ,Frete_Collect');
+                  sql.add('from Invoice');
+                  sql.add('where Processo = :pProc');
+                  parambyname('pProc').value := cProcesso.Text;
+                  //sql.SaveToFile('c:\temp\Atlasweb_Invoice.sql');
+                  open;
+             end;
+             fieldbyname('Pais_Procedencia').Value := ttmp.fieldbyname('Pais_Origem').asinteger;
+             fieldbyname('Modalidade').Value       := ttmp.fieldbyname('Modalidade').asinteger;
+             fieldbyname('Via_Transporte').Value   := ttmp.fieldbyname('Via_Transporte').value;
+             fieldbyname('Local_Embarque').Value   := ttmp.fieldbyname('Local_Embarque').Value;
+             fieldbyname('Moeda_Frete').Value      := ttmp.fieldbyname('Moeda_Frete').Value;
+             fieldbyname('Moeda_Seguro').Value     := ttmp.fieldbyname('Moeda_Seguro').Value;
+             fieldbyname('Frete_PrePaid').Value    := ttmp.fieldbyname('Frete_PrePaid').Value;
+             fieldbyname('Frete_Collect').Value    := ttmp.fieldbyname('Frete_Collect').Value;
+          end;
+     end;
 end;
+
+{
+procedure TfDespRegistroDUIMP.cProcessoExit(Sender: TObject);
+var
+   Q: TFDQuery;
+   procedure CopiarCampo(pOrigem, pDestino: string);
+   var
+      mOrigem : TField;
+      mDestino: TField;
+   begin
+        mOrigem  := Q.FindField(pOrigem);
+        mDestino := DUIMP.FindField(pDestino);
+        if (mOrigem = nil) or (mDestino = nil) then Exit;
+        if mOrigem.IsNull then Exit;
+        if not mDestino.IsNull then Exit;
+        mDestino.Value := mOrigem.Value;
+   end;
+begin
+     if not (DUIMP.State in [dsInsert, dsEdit]) then Exit;
+     if DUIMP.FieldByName('Processo').IsNull then Exit;
+     Q := TFDQuery.Create(nil);
+     try
+        Q.Connection := uniMainModule.Conecta;
+        with Q.SQL do begin
+             Clear;
+             Add('select top (2) Registro');
+             Add('      ,Empresa');
+             Add('      ,Processo');
+             Add('      ,Peso_Bruto');
+             Add('      ,Peso_Liquido');
+             Add('      ,Moeda_Frete');
+             Add('      ,Moeda_Seguro');
+             Add('      ,URF_Despacho');
+             Add('      ,Via_Transporte');
+             Add('      ,Recinto_Aduaneiro');
+             Add('from ProcessosImp');
+             Add('where Processo = :Processo');
+             Add('order by Registro');
+        end;
+
+        Q.ParamByName('Processo').AsString := DUIMP.FieldByName('Processo').AsString;
+        Q.Open;
+        if Q.Eof then raise Exception.Create('Processo de importação não encontrado.');
+
+        // Evita utilizar um processo incorreto se houver
+        // números de processo repetidos.
+        Q.Next;
+        if not Q.Eof then
+           raise Exception.Create('Existe mais de um processo com esse número.');
+        Q.First;
+
+        // Preenche somente campos ainda vazios.
+        CopiarCampo('Empresa'          , 'Empresa');
+        CopiarCampo('Peso_Bruto'       , 'Peso_Bruto');
+        CopiarCampo('Peso_Liquido'     , 'Peso_Liquido');
+        CopiarCampo('Moeda_Frete'      , 'Moeda_Frete');
+        CopiarCampo('Moeda_Seguro'     , 'Moeda_Seguro');
+        CopiarCampo('URF_Despacho'     , 'URF_Despacho');
+        CopiarCampo('Via_Transporte'   , 'Via_Transporte');
+        CopiarCampo('Recinto_Aduaneiro', 'Recinto_Aduaneiro');
+     finally
+        Q.Free;
+     end;
+end;
+}
 
 procedure TfDespRegistroDUIMP.cRegistroChange(Sender: TObject);
 begin

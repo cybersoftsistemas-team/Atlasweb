@@ -4,7 +4,6 @@ object fConfigSis: TfConfigSis
   Width = 1085
   Height = 917
   OnCreate = uniFrameCreate
-  OnDestroy = uniFrameDestroy
   TabOrder = 0
   object pBarraNav: TUniPanel
     Left = 0
@@ -34,52 +33,8 @@ object fConfigSis: TfConfigSis
       Align = alLeft
       TabOrder = 1
     end
-    object bAdicionar: TUniSpeedButton
-      Left = 140
-      Top = 0
-      Width = 41
-      Height = 35
-      Hint = 'Adicionar novo registro.'
-      Enabled = False
-      Caption = ''
-      ParentColor = False
-      IconAlign = iaCenter
-      Images = UniMainModule.imgBotoes
-      ImageIndex = 0
-      TabOrder = 2
-      OnClick = bAdicionarClick
-    end
-    object bEditar: TUniSpeedButton
-      Left = 181
-      Top = 0
-      Width = 41
-      Height = 35
-      Hint = 'Editar registro corrente.'
-      Caption = ''
-      ParentColor = False
-      IconAlign = iaCenter
-      Images = UniMainModule.imgBotoes
-      ImageIndex = 1
-      TabOrder = 3
-      OnClick = bEditarClick
-    end
-    object bExcluir: TUniSpeedButton
-      Left = 143
-      Top = 0
-      Width = 41
-      Height = 35
-      Hint = 'Excluir registro corrente.'
-      Caption = ''
-      Align = alLeft
-      ParentColor = False
-      IconAlign = iaCenter
-      Images = UniMainModule.imgBotoes
-      ImageIndex = 2
-      TabOrder = 4
-      OnClick = bExcluirClick
-    end
     object bCancelar: TUniSpeedButton
-      Left = 225
+      Left = 184
       Top = 0
       Width = 41
       Height = 35
@@ -90,11 +45,11 @@ object fConfigSis: TfConfigSis
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
       ImageIndex = 3
-      TabOrder = 6
+      TabOrder = 3
       OnClick = bCancelarClick
     end
     object bGravar: TUniSpeedButton
-      Left = 184
+      Left = 143
       Top = 0
       Width = 41
       Height = 35
@@ -105,11 +60,11 @@ object fConfigSis: TfConfigSis
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
       ImageIndex = 4
-      TabOrder = 5
+      TabOrder = 2
       OnClick = bSalvarClick
     end
     object bFechar: TUniSpeedButton
-      Left = 352
+      Left = 311
       Top = 0
       Width = 41
       Height = 35
@@ -120,11 +75,11 @@ object fConfigSis: TfConfigSis
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
       ImageIndex = 7
-      TabOrder = 7
+      TabOrder = 4
       OnClick = bFecharClick
     end
     object bDLL: TUniButton
-      Left = 266
+      Left = 225
       Top = 0
       Width = 86
       Height = 35
@@ -133,7 +88,7 @@ object fConfigSis: TfConfigSis
       ParentShowHint = False
       Caption = 'Vers'#227'o DLL'
       Align = alLeft
-      TabOrder = 8
+      TabOrder = 5
       OnClick = bDLLClick
     end
   end
@@ -143,7 +98,7 @@ object fConfigSis: TfConfigSis
     Width = 1085
     Height = 882
     Hint = ''
-    ActivePage = TabSheet13
+    ActivePage = TabSheet12
     Align = alClient
     TabOrder = 0
     object TabSheet1: TUniTabSheet
@@ -437,6 +392,25 @@ object fConfigSis: TfConfigSis
               FieldLabelAlign = laTop
               FieldLabelSeparator = ' '
             end
+          end
+          object UniDBComboBox1: TUniDBComboBox
+            Left = 336
+            Top = 28
+            Width = 345
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Aparencia'
+            DataSource = dsConfig
+            Style = csDropDownList
+            Items.Strings = (
+              'Neptune'
+              'Glass Dark')
+            TabOrder = 3
+            FieldLabel = 'Apar'#234'ncia'
+            FieldLabelSeparator = ' '
+            ClearButton = True
+            IconItems = <>
           end
         end
       end
@@ -768,7 +742,6 @@ object fConfigSis: TfConfigSis
                 'Q'
                 'V'
                 'P')
-              OnClick = cRateio_DespesasClick
             end
             object cRateio_COFINS: TUniDBRadioGroup
               Left = 675
@@ -1776,6 +1749,7 @@ object fConfigSis: TfConfigSis
               Hint = ''
               ShowHint = True
               ListField = 'Codigo;Descricao'
+              ListSource = dsRamos
               KeyField = 'Codigo'
               ListFieldIndex = 1
               BorderStyle = ubsInset
@@ -1851,7 +1825,6 @@ object fConfigSis: TfConfigSis
               Hint = ''
               ShowHint = True
               ListField = 'Nome'
-              ListSource = UniMainModule.dsMeses
               KeyField = 'Mes'
               ListFieldIndex = 0
               BorderStyle = ubsInset
@@ -5513,6 +5486,7 @@ object fConfigSis: TfConfigSis
     ConfirmButtonText = 'OK'
     CancelButtonText = 'Cancel'
     Padding = 20
-    Left = 432
+    Left = 320
+    Top = 96
   end
 end

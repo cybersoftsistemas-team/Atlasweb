@@ -6,15 +6,12 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms, uniGUITypes, uniGUIAbstractClasses, uniGUIClasses, uniGUIFrame, UniPageControl, uniDBGrid, uniPanel, uniDBLookUpComboBox,
   uniDBCheckBox, uniScrollBox, uniSpeedButton, uniDateTimePicker, uniDBDateTimePicker, uniButton, uniBitBtn, uniDBNavigator, uniEdit, uniDBEdit, uniDBMemo, uniBasicGrid, uniGUIBaseClasses, 
   FireDAC.Comp.Client, Funcoes, Data.DB, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async,
-  FireDAC.DApt, FireDAC.Comp.DataSet, uniMemo, uniComboBox, uniMultiItem, uniDBComboBox, uniRadioGroup, uniDBRadioGroup, uniCheckBox, uniGroupBox, uniLabel, FireDAC.Stan.StorageBin, uniSweetAlert;
+  FireDAC.DApt, FireDAC.Comp.DataSet, uniMemo, uniComboBox, uniMultiItem, uniDBComboBox, uniRadioGroup, uniDBRadioGroup, uniCheckBox, uniGroupBox, uniLabel, FireDAC.Stan.StorageBin, uniSweetAlert, uniFileUpload, uniListBox, uniDBListBox;
 
 type
   TfConfigSis = class(TUniFrame)
     pBarraNav: TUniPanel;
     Navega: TUniDBNavigator;
-    bAdicionar: TUniSpeedButton;
-    bEditar: TUniSpeedButton;
-    bExcluir: TUniSpeedButton;
     bGravar: TUniSpeedButton;
     bCancelar: TUniSpeedButton;
     bFechar: TUniSpeedButton;
@@ -319,22 +316,17 @@ type
     cCOFINS_ContaCodigo: TUniDBLookupComboBox;
     UniContainerPanel1: TUniContainerPanel;
     bDLL: TUniButton;
+    UniDBComboBox1: TUniDBComboBox;
     procedure UniFrameCreate(Sender: TObject);
-    procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado:boolean);
     procedure bGravarClick(Sender: TObject);
-    procedure bExcluirClick(Sender: TObject);
-    procedure UniFrameDestroy(Sender: TObject);
-    procedure bAdicionarClick(Sender: TObject);
-    procedure bEditarClick(Sender: TObject);
     procedure bFecharClick(Sender: TObject);
     procedure ConfigBeforePost(DataSet: TDataSet);
-    procedure ConfigBeforeDelete(DataSet: TDataSet);
     procedure bSalvarClick(Sender: TObject);
     procedure bMinimoClick(Sender: TObject);
     procedure cAFRMM_CalcularClick(Sender: TObject);
     procedure bDLLClick(Sender: TObject);
-    procedure cRateio_DespesasClick(Sender: TObject);
+    procedure bCancelarClick(Sender: TObject);
   private
     { Private declarations }
   public
@@ -347,56 +339,15 @@ implementation
 
 uses MainModule, Main, NFe_Util_2G_TLB;
 
-procedure TfConfigSis.bAdicionarClick(Sender: TObject);
-begin
-      with Config do begin
-           try
-               LigaBotoes(false);
-               Append;
-           except
-               Showmessage('Não pode adicionar um novo registro!');
-           end;
-      end;
-end;
-
-procedure TfConfigSis.bExcluirClick(Sender: TObject);
-begin
-      with Config do begin
-          MessageDlg('Deseja realmente excluir estes dados?'+#13+#13+FieldByName('cSite').AsString, mtConfirmation,mbYesNo,
-                    procedure(Comp:TComponent; ARes: Integer)
-                    begin
-                          if ARes = mrYes then begin
-                             Delete;
-                             Alerta.Text := 'Registro excluído do banco de dados!';
-                             Alerta.Execute;
-                          end;
-                    end);
-     end;
-end;
-
 procedure TfConfigSis.bGravarClick(Sender: TObject);
 begin
       with Config do begin
-           if (State = dsInsert) and (Existe(Config, 'cSite', FieldByName('cSite').AsString)) then begin
-              MessageDlg('Já existe um "cSite" cadastrado com esse codigo!'+#13+#13, mtError, [mbOK]);
-              cSite.SetFocus;
-              Abort;
-           end;
-           if Trim(FieldByName('cSite').AsString) = '' then begin
-              MessageDlg('O campo "cSite" não pode ficar em branco!', mtError, [mbOK]);
-              cSite.SetFocus;
-              Abort;
-           end;
-           if Trim(FieldByName('cSite').AsString) = '' then begin
-              MessageDlg('O campo "cSite" não pode ficar em branco!', mtError, [mbOK]);
-              cSite.SetFocus;
-              Abort;
-           end;
            try
-               Post;
+               post;
                LigaBotoes(true);
                Alerta.Text := 'Registro salvo no banco de dados!';
                Alerta.Execute;
+               edit;
            except
                Showmessage('Falha desconhecida, não pode salvar o registro corrente!');
            end;
@@ -405,8 +356,9 @@ end;
 
 procedure TfConfigSis.bCancelarClick(Sender: TObject);
 begin
-      Config.Cancel;
+      Config.cancel;
       LigaBotoes(true);
+      Config.edit;
 end;
 
 procedure TfConfigSis.bDLLClick(Sender: TObject);
@@ -418,29 +370,6 @@ begin
      Util := nil;
 end;
 
-procedure TfConfigSis.bEditarClick(Sender: TObject);
-begin
-     try
-         LigaBotoes(false);
-         Config.Edit;
-         cSite.setfocus;
-     except
-         Showmessage('Não pode editar o registro corrente!');
-     end;
-end;
-
-procedure TfConfigSis.UniFrameDestroy(Sender: TObject);
-var
-   i:integer;
-begin
-     // Fecha todas as tabelas do form.
-     for i := 0 to pred(ComponentCount) do begin
-         if Components[i] is TFDQuery then begin
-            TFDQuery(Components[i]).close;
-         end;
-     end;
-end;
-
 procedure TfConfigSis.bFecharClick(Sender: TObject);
 begin
      MainForm.PagePrincipal.Pages[MainForm.PagePrincipal.ActivePageIndex].free;
@@ -448,11 +377,10 @@ end;
 
 procedure TfConfigSis.LigaBotoes(Estado:boolean);
 begin
-     Navega.Enabled        := Estado;
-     bEditar.Enabled       := Estado;
-     bExcluir.Enabled      := Estado;
-     bCancelar.Enabled     := not Estado;
-     bGravar.Enabled       := not Estado;
+     Navega.Enabled    := Estado;
+     bCancelar.Enabled := not Estado;
+     bGravar.Enabled   := not Estado;
+     {
      pFicha1.Enabled       := not Estado;
      uniPanel2.Enabled     := not Estado;
      uniPanel3.Enabled     := not Estado;
@@ -466,6 +394,7 @@ begin
      uniPanel10.Enabled    := not Estado;
      uniPanel12.Enabled    := not Estado;
      uniPanel14.Enabled    := not Estado;
+     }
      Pasta.ActivePageIndex := 0;
 end;
 
@@ -489,6 +418,7 @@ begin
            sql.clear;
            sql.add('select top 1 * from Config');
            open;
+           edit;
       end;
       with Plano do begin
            sql.clear;
@@ -578,17 +508,7 @@ begin
 end;
 procedure TfConfigSis.ConfigBeforePost(DataSet: TDataSet);
 begin
-      LogDados(DataSet, DataSet.FieldByName('cSite').AsString, 'Edit');
-end;
-
-procedure TfConfigSis.ConfigBeforeDelete(DataSet: TDataSet);
-begin
-      LogDados(DataSet, DataSet.FieldByName('Nome').AsString,'Delete');
-end;
-
-procedure TfConfigSis.cRateio_DespesasClick(Sender: TObject);
-begin
-      cRateio_DespesasValor.Enabled := cRateio_Despesas.ItemIndex = 1;
+      LogDados(DataSet, '', 'Edit');
 end;
 
 procedure TfConfigSis.bSalvarClick(Sender: TObject);
@@ -598,6 +518,7 @@ begin
           Config.Post;
           LigaBotoes(true);
           Refresh;
+          Config.edit;
       except
           Showmessage('Falha desconhecida, não pode salvar o registro corrente!');
           Abort;

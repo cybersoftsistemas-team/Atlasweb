@@ -5,10 +5,11 @@ interface
 uses
   Winapi.Windows, System.SysUtils, System.Classes, Data.DB, FireDAC.Comp.Client, Math, System.Variants, Vcl.Dialogs, uniGUIClasses, uniGUIBaseClasses, uniGUIFrame, uniPanel,
   uniPageControl, uniDBGrid, uniDBNavigator, uniDBEdit, uniDBMemo, uniDBCheckBox, uniDBComboBox, uniDBDateTimePicker, uniDBLookUpComboBox, uniButton, uniSpeedButton, uniLabel,
-  uniGroupBox, uniMemo, uniEdit, uniDateTimePicker, uniCheckBox, uniComboBox, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, 
+  uniGroupBox, uniMemo, uniEdit, uniDateTimePicker, uniCheckBox, uniComboBox, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
   FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, uniBitBtn, uniBasicGrid, uniMultiItem, Vcl.Controls, Vcl.Forms, CalcExpress,
-  Graphics, uniRadioGroup, uniStringGrid, uniSweetAlert, System.Diagnostics, uniSpinEdit, uniSplitter, ppDB, ppDBPipe, ppParameter, ppVar, ppBands, ppDesignLayer, ppCtrls, ppReport, ppStrtch, ppSubRpt, Vcl.Imaging.pngimage, ppPrnabl, ppClass, ppCache,
-  ppComm, ppRelatv, ppProd, ppMemo;
+  Graphics, uniRadioGroup, uniStringGrid, uniSweetAlert, System.Diagnostics, uniSpinEdit, uniSplitter, ppDB, ppDBPipe, ppParameter, ppVar, ppBands, ppDesignLayer, ppCtrls,
+  ppReport, ppStrtch, ppSubRpt, Vcl.Imaging.pngimage, ppPrnabl, ppClass, ppCache, ppComm, ppRelatv, ppProd, ppMemo, maskUtils, XlsxNativo, System.IOUtils, Excel2000,
+  Vcl.OleServer, uniRadioButton;
 
 type
   TfComexSimulacaoImp = class(TUniFrame)
@@ -247,7 +248,6 @@ type
     bExcluirDesp: TUniSpeedButton;
     bSalvarDesp: TUniSpeedButton;
     bCancelarDesp: TUniSpeedButton;
-    bCalcular: TUniSpeedButton;
     bImprimir: TUniButton;
     bExcel: TUniButton;
     bDuplicar: TUniButton;
@@ -815,30 +815,10 @@ type
     ppParameterList4: TppParameterList;
     pSimulacao: TppDBPipeline;
     pEmpresas: TppDBPipeline;
-    pDespesas: TppDBPipeline;
-    pDespesasppField1: TppField;
-    pDespesasppField2: TppField;
-    pDespesasppField3: TppField;
-    pDespesasppField4: TppField;
-    pDespesasppField5: TppField;
-    pDespesasppField6: TppField;
-    pDespesasppField7: TppField;
-    pDespesasppField8: TppField;
-    pDespesasppField9: TppField;
-    pDespesasppField10: TppField;
+    pDespesasEnt: TppDBPipeline;
     pProdutos: TppDBPipeline;
     pDespesaAdm: TppDBPipeline;
     pDespesaSai: TppDBPipeline;
-    pDespesaSaippField1: TppField;
-    pDespesaSaippField2: TppField;
-    pDespesaSaippField3: TppField;
-    pDespesaSaippField4: TppField;
-    pDespesaSaippField5: TppField;
-    pDespesaSaippField6: TppField;
-    pDespesaSaippField7: TppField;
-    pDespesaSaippField8: TppField;
-    pDespesaSaippField9: TppField;
-    pDespesaSaippField10: TppField;
     pDespesaMar: TppDBPipeline;
     pDespesaMarppField1: TppField;
     pDespesaMarppField2: TppField;
@@ -1292,6 +1272,11 @@ type
     dsDespesasSai: TDataSource;
     dsDespesasAdm: TDataSource;
     dsDespesasMar: TDataSource;
+    bCalcular: TUniButton;
+    cMod1: TUniCheckBox;
+    cMod2: TUniCheckBox;
+//    Excel: TExcelApplication;
+//    mPlan: TExcelWorksheet;
     procedure NavegaClick(Sender: TObject; Button: TNavigateBtn);
     procedure NavegaBeforeAction(Sender: TObject; Button: TNavigateBtn);
     procedure bRemoveTudoClick(Sender: TObject);
@@ -1302,7 +1287,6 @@ type
     procedure NavegaProdutosBeforeAction(Sender: TObject;Button: TNavigateBtn);
     procedure cNumeroChange(Sender: TObject);
     procedure CalculaEntrada;
-    procedure bCalcularClick(Sender: TObject);
     procedure lICMSSaiCalc(Sender: TObject; var Value: Variant);
     procedure lIPISaiCalc(Sender: TObject; var Value: Variant);
     procedure bExcelClick(Sender: TObject);
@@ -1320,7 +1304,6 @@ type
     procedure bPesqClick(Sender: TObject);
     procedure bPISCOFINSClick(Sender: TObject);
     procedure bDuplicarItemClick(Sender: TObject);
-    procedure CalculoSaida;
     procedure CarregarDados;
     procedure UniFrameCreate(Sender: TObject);
     procedure bFecharClick(Sender: TObject);
@@ -1344,9 +1327,13 @@ type
     procedure cUnitarioMEChange(Sender: TObject);
     procedure cQuantidadeChange(Sender: TObject);
     procedure bImprimirClick(Sender: TObject);
+    procedure bCalcularClick(Sender: TObject);
+    procedure cMod1Change(Sender: TObject);
+    procedure cMod2Change(Sender: TObject);
   private
     procedure TotalizaItens;
     procedure Filtra;
+    procedure ExportaEXCEL;
   public
     mUnitario
    ,mTotal
@@ -1426,7 +1413,6 @@ begin
      with SimulaImp do begin
           sql.clear;
           sql.add('select s.*');
-//          sql.add('      ,Pais_OrigemNome = po.Nome');
           sql.add('      ,Pais_DestinoNome = pd.Nome');
           sql.add('      ,Modal_Nome = m.Descricao');
           sql.add('      ,Beneficio_Nome = b.Nome');
@@ -1549,36 +1535,19 @@ begin
      // Cursor VCL não utilizado em uniGUI;
 end;
 
-{
-procedure TfComexSimulacaoImp.gDespesasCellClick(Column: TColumn);
-begin
-     begin
-          ClassificacaoFinanceira.Locate('Descricao', SimulaDespesas.FieldByName('Despesa').asstring, []);
-          cDespesa.KeyValue := ClassificacaoFinanceiraCodigo.asstring;
-          cDespNac.Value    := SimulaDespesas.FieldByName('Valor').ascurrency;
-          cValorME.Value    := SimulaDespesas.FieldByName('Valor_ME').ascurrency;
-          cTaxa.Value       := SimulaDespesas.FieldByName('Taxa').asfloat;
-     end;
-end;
-}
-
 procedure TfComexSimulacaoImp.lICMSSaiCalc(Sender: TObject; var Value: Variant);
 begin
-      begin
-           Value := (Itens.FieldByName('Quantidade').AsFloat * Itens.FieldByName('Valor_ICMSSaida').AsCurrency);
-      end;
+     Value := (Itens.FieldByName('Quantidade').AsFloat * Itens.FieldByName('Valor_ICMSSaida').AsCurrency);
 end;
 
 procedure TfComexSimulacaoImp.lIPISaiCalc(Sender: TObject; var Value: Variant);
 begin
-      begin
-           Value := (Itens.FieldByName('Quantidade').AsFloat * Itens.FieldByName('Valor_IpiSai').AsCurrency);
-      end;
+     Value := (Itens.FieldByName('Quantidade').AsFloat * Itens.FieldByName('Valor_IpiSai').AsCurrency);
 end;
 
 procedure TfComexSimulacaoImp.NavegaClick(Sender: TObject;Button: TNavigateBtn);
 Var
-    i : Integer;
+  i: Integer;
 begin
 {
       If (Button = nbEdit) or (Button = nbInsert) then begin
@@ -1825,7 +1794,17 @@ end;
 
 procedure TfComexSimulacaoImp.cDespesaCloseUp(Sender: TObject);
 begin
-      PegaValor;
+     PegaValor;
+end;
+
+procedure TfComexSimulacaoImp.cMod1Change(Sender: TObject);
+begin
+     cMod2.Checked := not cMod1.Checked;
+end;
+
+procedure TfComexSimulacaoImp.cMod2Change(Sender: TObject);
+begin
+     cMod1.Checked := not cMod2.Checked;
 end;
 
 procedure TfComexSimulacaoImp.bMarinhaClick(Sender: TObject);
@@ -2476,32 +2455,6 @@ begin
 }     
 end;
 
-procedure TfComexSimulacaoImp.bCalcularClick(Sender: TObject);
-var
-   s: boolean;
-begin
-     cLog.lines.clear;
-     gFormula.RowCount := 1;
-     s := ValoresEnt.State in[dsEdit, dsInsert];
-     if not s then begin
-        ValoresEnt.edit;
-        ValoresSai.edit;
-     end;
-     gFormula.Cells[0, gFormula.RowCount-1] := '=========[ ENTRADA ]==========';
-     gFormula.RowCount := gFormula.RowCount+1;
-     CalculaSimulacao(SimulaImpOperacao_Entrada.asinteger, 'Item', gFormula, cLog, ValoresEnt, self);
-
-     gFormula.RowCount := gFormula.RowCount+1;
-     gFormula.Cells[0, gFormula.RowCount-1] := '===========[  SAÍDA  ]===========';
-     gFormula.RowCount := gFormula.RowCount+1;
-     CalculaSimulacao(SimulaImpOperacao_Saida.asinteger  , 'Item', gFormula, cLog, ValoresSai, self);
-
-     if not s then begin
-        ValoresEnt.post;
-        ValoresSai.post;
-     end;
-end;
-
 procedure TfComexSimulacaoImp.TotalizaItens;
 begin
      // Totaliza os campos de total dos itens.
@@ -2525,6 +2478,32 @@ begin
           mTotalCBS         := Fieldbyname('Valor_CBS').AsCurrency         * Fieldbyname('Quantidade').asfloat;
           mTotalIBS         := Fieldbyname('Valor_IBS').AsCurrency         * Fieldbyname('Quantidade').asfloat;
           mTotalIS          := Fieldbyname('Valor_IS').AsCurrency          * Fieldbyname('Quantidade').asfloat;
+     end;
+end;
+
+procedure TfComexSimulacaoImp.bCalcularClick(Sender: TObject);
+var
+   s: boolean;
+begin
+     cLog.lines.clear;
+     gFormula.RowCount := 1;
+     s := ValoresEnt.State in[dsEdit, dsInsert];
+     if not s then begin
+        ValoresEnt.edit;
+        ValoresSai.edit;
+     end;
+     gFormula.Cells[0, gFormula.RowCount-1] := '=========[ ENTRADA ]==========';
+     gFormula.RowCount := gFormula.RowCount+1;
+     CalculaSimulacao(SimulaImpOperacao_Entrada.asinteger, 'Item', gFormula, cLog, ValoresEnt, self);
+
+     gFormula.RowCount := gFormula.RowCount+1;
+     gFormula.Cells[0, gFormula.RowCount-1] := '===========[  SAÍDA  ]===========';
+     gFormula.RowCount := gFormula.RowCount+1;
+     CalculaSimulacao(SimulaImpOperacao_Saida.asinteger  , 'Item', gFormula, cLog, ValoresSai, self);
+
+     if not s then begin
+        ValoresEnt.post;
+        ValoresSai.post;
      end;
 end;
 
@@ -2788,8 +2767,8 @@ end;
 
 procedure TfComexSimulacaoImp.bExcelClick(Sender: TObject);
 begin
-      // ReportBuilder: impressão adiada.
-      // Exportacao XLSX pendente: nao usar automacao COM no servidor.
+     Filtra;
+     ExportaExcel;
 end;
 
 procedure TfComexSimulacaoImp.bExcluirDespClick(Sender: TObject);
@@ -2836,230 +2815,34 @@ var
 begin
      Filtra;
      ArquivoPDF := UniServerModule.LocalCachePath+NomeComputador+'_Simulacao_'+SimulaImpSimulacao.asstring+'.pdf';
-     with rModelo1 do begin
-          DeviceType       := 'PDF';
-          TextFileName     := ArquivoPDF;
-          ShowPrintDialog  := false;
-          ShowCancelDialog := false;
-          PrinterSetup.PrinterName := 'Screen';
-          ilogo1.Picture.LoadFromFile(Empresas.fieldbyname('logo').asstring);
-//          iContato1.Picture.LoadFromFile(GetDLLPath+'files\images\Icones\Contato.png');
-//          iContato2.Picture.LoadFromFile(GetDLLPath+'files\images\Icones\Contato.png');
-          Print;
+     if cMod1.checked then begin
+        with rModelo1 do begin
+             DeviceType       := 'PDF';
+             TextFileName     := ArquivoPDF;
+             ShowPrintDialog  := false;
+             ShowCancelDialog := false;
+             PrinterSetup.PrinterName := 'Screen';
+             ilogo1.Picture.LoadFromFile(Empresas.fieldbyname('logo').asstring);
+             Print;
+        end;
      end;
      // Modelo desenhado para a RADAR e ROTTA.
-     {
-     with rModelo2 do begin
-          DeviceType       := 'PDF';
-          TextFileName     := ArquivoPDF;
-          ShowPrintDialog  := false;
-          ShowCancelDialog := false;
-          PrinterSetup.PrinterName := 'Screen';
-          ilogo2.Picture.LoadFromFile(Empresas.fieldbyname('logo').asstring);
-          iContato1.Picture.LoadFromFile(GetDLLPath+'files\images\Icones\Contato.png');
-          iContato2.Picture.LoadFromFile(GetDLLPath+'files\images\Icones\Contato.png');
-          Print;
+     if cMod2.checked then begin
+        with rModelo2 do begin
+             DeviceType       := 'PDF';
+             TextFileName     := ArquivoPDF;
+             ShowPrintDialog  := false;
+             ShowCancelDialog := false;
+             PrinterSetup.PrinterName := 'Screen';
+             ilogo2.Picture.LoadFromFile(Empresas.fieldbyname('logo').asstring);
+             iContato1.Picture.LoadFromFile(GetDLLPath+'files\images\Icones\Contato.png');
+             iContato2.Picture.LoadFromFile(GetDLLPath+'files\images\Icones\Contato.png');
+             Print;
+        end;
      end;
-     }
+
      url := UniServerModule.LocalCacheURL +NomeComputador+'_Simulacao_'+SimulaImpSimulacao.asstring+'.pdf';
      UniSession.AddJS('window.open("' + url + '", "_blank");');
-end;
-
-procedure TfComexSimulacaoImp.CalculoSaida;
-var
-   mTotalPIS
-  ,mTotalCOFINS
-  ,mTotalICMS
-  ,mTotalBCICMS
-  ,mTotalICMSST
-  ,mTotAliqPJ
-  ,mTotalCSLL
-  ,mProdutos
-  ,mDespesas
-  ,mValorST
-  ,mUnitImp
-  ,mTotalFOB
-  ,mTotalIPI: Real;
-begin
-     mTotalPIS    := 0;
-     mTotalCOFINS := 0;
-     mTotalICMS   := 0;
-     mTotalICMSST := 0;
-     mTotAliqPJ   := 0;
-     mTotalCSLL   := 0;
-     mProdutos    := 0;
-     mTotalIPI    := 0;
-     mTotalBCICMS := 0;
-(*
-     with Itens do begin
-          // Totaliza as despesas.
-          TipoNota.locate('Codigo', SimulaImpTipo_NotaSai.asinteger, [loCaseInsensitive]);
-
-          with tSomaDespesas do begin
-               sql.Clear;
-               sql.Clear;
-               sql.add('select Despesas_Entrada = sum(case when Custo       = 1 then Valor end)');
-               sql.add('      ,Despesas_Saida   = sum(case when Custo_Saida = 1 then Valor end)');
-               sql.add('from   SimulaDespesas');
-               sql.add('where  Simulacao = :pSimul');
-               ParamByName('pSimul').AsInteger := SimulaImpNumero.AsInteger;
-               Open;
-               cTotalDespesas.Value    := FieldByName('Despesas_Entrada').AsCurrency;
-               cTotalDespesasSai.Value := FieldByName('Despesas_Saida').AsCurrency;
-          end;
-          with tProdutos do begin
-               sql.Clear;
-               sql.add('select FOB = isnull(sum(Valor_UnitarioME*Quantidade), 0)');
-               sql.add('from   Itens');
-               sql.add('where  Simulacao = :pSimul');
-               ParamByName('pSimul').AsInteger := SimulaImpNumero.AsInteger;
-               Open;
-               mTotalFOB := FieldByName('FOB').AsCurrency;
-          end;
-
-          mFatorFrete  := 0;
-          mFatorSeguro := 0;
-          if (Incoterms.FieldByName('Frete').asBoolean) and (SimulaImp.FieldByName('Frete_Real').ascurrency > 0) then begin
-             mFatorFrete := SimulaImp.FieldByName('Frete_Real').ascurrency / SimulaImp.FieldByName('Peso_Liquido').asfloat;
-          end;
-          if (Incoterms.FieldByName('Seguro').asBoolean) and (SimulaImp.FieldByName('Seguro_Real').ascurrency > 0) then begin
-             mFatorSeguro  := SimulaImp.FieldByName('Seguro_Real').ascurrency / mTotalFOB;
-          end;
-
-          mFatorDespesa := tSomaDespesas.FieldByName('Despesas_Saida').AsCurrency / mTotalFOB;
-          mFatorPIS     := SimulaImp.FieldByName('Valor_PIS').ascurrency / mTotalFOB;
-          mFatorCOFINS  := SimulaImp.FieldByName('Valor_COFINS').ascurrency / mTotalFOB;
-
-          first;
-          while not eof do begin
-                mValor := roundto(FieldByName('Valor_UnitarioME').ascurrency * SimulaImp.FieldByName('Taxa_FOB').asfloat, -4);
-                mPeso  := FieldByName('Peso_Liquido').asfloat;
-                mII    := FieldByName('Valor_II').ascurrency;
-
-                edit;
-                   // Valor do produto.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_Mercadoria').asstring, 'PRODUTO - SAÍDA');
-                   mValor         := roundto(mMacro.Calc([0]), -4);
-                   FieldByName('Valor_UnitarioSaida').value := mValor;
-                   mValorTotal := mValor * FieldByName('Quantidade').asfloat;
-
-                   // Valor da BC IPI.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_BCIPI').asstring, 'B.C.IPI - SAÍDA');
-                   FieldByName('Valor_BCIPISai').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]) / FieldByName('Quantidade').asfloat, 0);
-
-                   // Valor do IPI.
-                   FieldByName('Valor_IPISai').value := FieldByName('Valor_BCIPISai').value * (FieldByName('Aliquota_IPI').asfloat/100);
-
-                   // Valor da B.C. ICMS Oper.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_BCICMS').asstring, 'B.C.ICMS OPERACIONAL - SAÍDA');
-                   FieldByName('Valor_BCICMS').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]) / FieldByName('Quantidade').asfloat, 0);
-
-                   // Valor do ICMS Oper.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_VlrICMS').asstring, 'VALOR DO ICMS OPERACIONAL - SAÍDA');
-                   FieldByName('Valor_ICMSSaida').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-
-                   // Valor da BC PIS/COFINS.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_BCPIS').asstring, 'B.C. PIS / COFINS - SAÍDA');
-                   FieldByName('Valor_BCPISSai').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-
-                   // Valor do PIS.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_PIS').asstring, 'VALOR DO PIS - SAÍDA');
-                   FieldByName('Valor_PISSai').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-
-                   // Valor do COFINS.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_COFINS').asstring, 'VALOR DA COFINS - SAÍDA');
-                   FieldByName('Valor_COFINSSai').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-
-                   // Valor da B.C. MVA.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_BCMVA').asstring, 'B.C.MVA - SAÍDA');
-                   FieldByName('Valor_BCMVA').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-
-                   // Valor do MVA.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_VlrMVA').asstring, 'VALOR DO MVA - SAÍDA');
-                   FieldByName('Valor_MVA').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-
-                   // Valor da B.C. ICMS ST.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_BCICMSSub').asstring, 'B.C.ICMS ST - SAÍDA');
-                   FieldByName('BCICMSST').value := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]) / FieldByName('Quantidade').asfloat, 0);
-
-                   // Valor do ICMS ST.
-                   mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_VlrICMSSub').asstring, 'VALOR DO ICMS ST - SAÍDA');
-                   FieldByName('Valor_ICMSST').value:= iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-
-                   // Valor do Produto com Impostos.
-                   memo1.lines.add('==[VALOR UNITARIO C/IMPOSTOS - SAÍDA]'+stringofchar('=', 58));
-                   mUnitImp := 0;
-                   if pos('Valor_TotalProdutos', TipoNota.FieldByName('Calculo_TotalPedido').asstring) > 0 then begin
-                      mUnitImp := mUnitImp + FieldByName('Valor_UnitarioSaida').ascurrency;
-                      memo1.Lines.Add('Produto...: '+formatfloat(',##0.00', FieldByName('Valor_UnitarioSaida').ascurrency));
-                   end;
-                   if pos('Valor_TotalIPI', TipoNota.FieldByName('Calculo_TotalPedido').asstring) > 0 then begin
-                      mUnitImp := mUnitImp + FieldByName('Valor_IPISai').ascurrency;
-                      memo1.Lines.add('IPI.......: '+formatfloat(',##0.00', FieldByName('Valor_IPISai').ascurrency));
-                   end;
-                   if pos('ValorICMS_Substitutivo', TipoNota.FieldByName('Calculo_TotalPedido').asstring) > 0 then begin
-                      mUnitImp := mUnitImp + FieldByName('Valor_ICMSST').ascurrency;
-                      memo1.Lines.Add('ICMS ST...: '+formatfloat(',##0.00', FieldByName('Valor_ICMSST').ascurrency));
-                   end;
-                   if pos('Valor_ICMS', TipoNota.FieldByName('Calculo_TotalPedido').asstring) > 0 then begin
-                      mUnitImp := mUnitImp + FieldByName('Valor_ICMSSaida').ascurrency;
-                      memo1.Lines.Add('ICMS OPER.: '+formatfloat(',##0.00', FieldByName('Valor_ICMSSaida').ascurrency));
-                   end;
-                   if pos('Valor_PIS', TipoNota.FieldByName('Calculo_TotalPedido').asstring) > 0 then begin
-                      mUnitImp := mUnitImp + FieldByName('Valor_PISSai').ascurrency;
-                      memo1.Lines.Add('PIS.......: '+formatfloat(',##0.00', FieldByName('Valor_PISSai').ascurrency));
-                   end;
-                   if pos('Valor_COFINS', TipoNota.FieldByName('Calculo_TotalPedido').asstring) > 0 then begin
-                      mUnitImp := mUnitImp + FieldByName('Valor_COFINSSai').ascurrency;
-                      memo1.Lines.Add('COFINS....: '+formatfloat(',##0.00', FieldByName('Valor_COFINSSai').ascurrency));
-                   end;
-                   memo1.Lines.Add('TOTAL.....: '+formatfloat(',##0.00', mUnitImp));
-                   memo1.lines.add('');
-
-                   FieldByName('Valor_UnitarioImpSai').value := mUnitImp;
-
-                   if FieldByName('Valor_PISSai').AsCurrency    = 0 then FieldByName('Aliquota_PISSai').value    := 0;
-                   if FieldByName('Valor_COFINSSai').AsCurrency = 0 then FieldByName('Aliquota_COFINSSai').value := 0;
-
-                   FieldByName('Fator').Value := (100 - (FieldByName('Aliquota_PISSai').AsFloat+
-                                                         FieldByName('Aliquota_COFINSSai').AsFloat+
-                                                         SimulaImpAliquota_ICMSSaida.AsFloat+
-                                                         SimulaImpTaxa_Adiministrativa.AsFloat+
-                                                         SimulaImpAliquota_CSLL.AsFloat+
-                                                         SimulaImpAliquota_IRPJ.AsFloat));
-                post;
-
-                mTotal       := mUnitario * FieldByName('Quantidade').asfloat;
-                mTotalIPI    := mTotalIPI + (FieldByName('Valor_IPISai').ascurrency * FieldByName('Quantidade').asfloat);
-                mTotalPIS    := mTotalPIS + FieldByName('Valor_PISSai').ascurrency;
-                mTotalCOFINS := mTotalCOFINS + FieldByName('Valor_COFINSSai').ascurrency;
-                mTotalBCICMS := mTotalBCICMS + (FieldByName('Valor_BCICMS').ascurrency * FieldByName('Quantidade').asfloat);
-                mTotalICMS   := mTotalICMS + (FieldByName('Valor_ICMSSaida').ascurrency * FieldByName('Quantidade').asfloat);
-                mTotalICMSST := mTotalICMSST + (FieldByName('Valor_ICMSST').ascurrency * FieldByName('Quantidade').asfloat);
-                mTotAliqPJ   := mTotAliqPJ + (mValor * ((SimulaImp.FieldByName('Aliquota_IRPJ').ascurrency/100)) * FieldByName('Quantidade').asfloat);
-                mTotalCSLL   := mTotalCSLL + (mValor * ((SimulaImp.FieldByName('Aliquota_CSLL').ascurrency/100)) * FieldByName('Quantidade').asfloat);
-                mProdutos    := mProdutos + (mValor * FieldByName('Quantidade').asfloat);
-
-                next;
-          end;
-          with SimulaImp do begin
-               edit;
-                  FieldByName('Total_Produtos').Value    := mProdutos;
-                  FieldByName('Valor_IPISai').Value      := mTotalIPI;
-                  FieldByName('Valor_PISSai').Value      := mTotalPIS;
-                  FieldByName('Valor_COFINSSai').Value   := mTotalCOFINS;
-                  FieldByName('Valor_CSLL').Value        := mTotalCSLL;
-                  FieldByName('Valor_IRPJ').Value        := mTotAliqPJ;
-                  FieldByName('Valor_DespesasSai').Value := tSomaDespesas.FieldByName('Despesas_Saida').AsCurrency;
-                  FieldByName('Valor_ICMSSaida').Value   := mTotalICMS;
-                  FieldByName('Valor_ICMSST').Value      := mTotalICMSST;
-
-                  mMacro.Formula := ConvFormula(TipoNota.FieldByName('Calculo_TotalPedido').asstring, 'TOTAL DO PEDIDO - SAÍDA');
-                  FieldByName('Total_NFSaida').value  := iif(mMacro.Calc([0]) > 0, mMacro.Calc([0]), 0);
-               post;
-          end;
-     end;
-*)
 end;
 
 procedure TfComexSimulacaoImp.Filtra;
@@ -3176,10 +2959,10 @@ begin
           sql.Add('      ,Total_Produtos          = sp.Valor_Unitario * sp.Quantidade');
           sql.Add('      ,Total_ICMSSai           = svs.Valor_ICMSOp * sp.Quantidade');
           sql.Add('      ,Total_ICMSSTSai         = svs.Valor_ICMSST * sp.Quantidade');
-          sql.Add('      ,Total_ICMSSTEnt         = 0');
+          sql.Add('      ,Total_ICMSSTEnt         = sve.Valor_ICMSST * sp.Quantidade');
           sql.Add('      ,Total_IIEnt             = sve.Valor_II * sp.Quantidade');
           sql.Add('      ,Total_IISai             = svs.Valor_II * sp.Quantidade');
-          sql.Add('      ,Total_IPI               = sve.Valor_IPI * sp.Quantidade');
+          sql.Add('      ,Total_IPIEnt            = sve.Valor_IPI * sp.Quantidade');
           sql.Add('      ,Total_IPISai            = svs.Valor_IPI * sp.Quantidade');
           sql.Add('      ,Total_IPISaiME          = (svs.Valor_IPI * sp.Quantidade) / si.Taxa_FOB');
           sql.Add('      ,Total_PISEnt            = sve.Valor_PIS * sp.Quantidade');
@@ -3268,6 +3051,787 @@ begin
      lTitulo.Caption    := 'SIMULAÇÃO Nº '+FormatFloat('00000', tSimula.FieldByName('Numero').asinteger);
      lTituloHor.Caption := 'SIMULAÇÃO Nº '+FormatFloat('00000', tSimula.FieldByName('Numero').asinteger);
      }
+end;
+
+// Envia informações para o excel.
+procedure TfComexSimulacaoImp.ExportaEXCEL;
+var
+  mLinha, l2: Integer;
+  mDesemb,mCIFReal,mCIFME,mImpostos,mDespesas: Real;
+  xls: TXlsxBook;
+  mArquivo, ls1, ls2: string;
+begin
+    xls := TXlsxBook.Create;
+    try
+       // Ajusta o tamanho de todas as colunas.
+       with xls do begin
+            SheetName := 'Simulação de Importação ('+SimulaImp.FieldByName('Simulacao').AsString+')'; // Atribui um nome a planilha
+
+            // Formatação geral da planilha
+            SetWidth('A1', 'R1', 12);
+            SetFontSize('A1', 'R300', 8);
+
+            // Cabecalho - Dados da Empresa.
+            if FileExists(Empresas.FieldByName('Logo').AsString) then begin
+               AddLogo(Empresas.FieldByName('Logo').AsString, 140, 80);  // Logo da Empresa.
+            end;
+
+            SetValue('A1', 'A1', Empresas.FieldByName('Razao_Social').AsString);
+            SetMerge('A1', 'R1', True);
+            SetFontSize('A1', 'R4', 14);
+            SetBold('A1', 'R4', true);
+            SetHAlign('A1', 'R4', 3);
+            SetVAlign('A1', 'R1000', 2);
+            SetValue('A2', 'A2', 'Simulação de Importação Nº '+FormatFloat('000000', SimulaImp.FieldByName('Simulacao').Asinteger));
+            SetMerge('A2', 'R2', True);
+            SetValue('A3', 'A3', SimulaImp.FieldByName('Modal_Nome').AsString);
+            SetMerge('A3', 'R3', True);
+            SetValue('A5', 'A5', 'CLIENTE');
+            SetMerge('A5', 'R5', True);
+            SetFill('A5', 'R5', clRed);
+            SetFontColor('A5', 'R5', clWhite);
+            SetFontSize('A5', 'R5', 8);
+            SetBold('A5', 'R5', true);
+
+            SetValue('A6', 'A6', 'NOME:');
+            SetValue('A7', 'A7', 'BENEFÍCIO:');
+            SetValue('A8', 'A8', 'FORNECEDOR:');
+            SetValue('A9', 'A9', 'PESO LIQUÍDO:');
+            SetFill('A6', 'A9', $00FAD3E6);
+            SetFontColor('A6', 'A9', clBlack);
+            SetFontSize('A6', 'A9', 8);
+            SetBold('A6', 'A9', false);
+            SetBorders('A6', 'A9', 1);
+            SetValue('B6', 'B6', SimulaImp.FieldByName('Cliente_ImpNome').AsString);
+            SetValue('B7', 'B7', SimulaImp.FieldByName('Beneficio').AsString);
+            SetValue('B8', 'B8', SimulaImp.FieldByName('Fornecedor').AsString);
+            SetValue('B9', 'B9', SimulaImp.FieldByName('Peso_Liquido').asfloat);
+            SetFormat('B9', 'B9', '#.##0,000');
+            SetBorders('A6', 'A9', 1);
+
+            SetValue('F6', 'F6', 'TIPO PRODUTO:');
+            SetValue('F7', 'F7', 'MOD.IMPORTAÇÃO:');
+            SetValue('F8', 'F8', 'ORIGEM::');
+            SetValue('F9', 'F9', 'PESO BRUTO:');
+            SetValue('G6', 'G6', SimulaImp.FieldByName('Tipo_Produto').AsString);
+            SetValue('G7', 'G7', SimulaImp.FieldByName('Modalidade').AsString);
+            SetValue('G8', 'G8', SimulaImp.FieldByName('Pais_OrigemNome').AsString);
+            SetValue('G9', 'G9', SimulaImp.FieldByName('Peso_Bruto').asfloat);
+            SetFormat('G9', 'G9', '#.##0,000');
+            SetFill('F6', 'F9', $00FAD3E6);
+            SetFontColor('F6', 'F9', clBlack);
+            SetFontSize('F6', 'F9', 8);
+            SetBold('F6', 'F9', false);
+            SetBorders('F6', 'F9', 1);
+            SetBorders('F6', 'F9', 1);
+
+            SetValue('K9', 'K9', 'CONTAINER:');
+            SetValue('L9', 'L9', SimulaImp.FieldByName('Tipo_Container').AsString);
+            SetFill('K9', 'K9', $00FAD3E6);
+            SetFontColor('K9', 'K9', clBlack);
+            SetFontSize('K9', 'K9', 8);
+            SetBold('K9', 'K9', false);
+            SetBorders('K9', 'K9', 1);
+            SetBorders('K9', 'K9', 1);
+
+            SetValue('A10', 'A10', 'PRODUTOS - ENTRADA');
+            SetMerge('A10', 'R10', True);
+            SetFill('A10', 'R10', clRed);
+            SetFontColor('A10', 'R10', clWhite);
+            SetFontSize('A10', 'R10', 8);
+            SetBold('A10', 'R10', true);
+
+            SetValue('A11', 'A11', 'DESCRIÇÃO');
+            SetMerge('A11', 'B11', True);
+            SetValue('C11', 'C11', 'NCM');
+            SetValue('D11', 'D11', 'RTDE');
+            SetValue('E11', 'E11', 'VLR.UNIT (ME)');
+            SetValue('F11', 'F11', 'VLR.UNIT (R$)');
+            SetValue('G11', 'G11', 'TOTAL');
+            SetValue('H11', 'H11', 'II');
+            SetMerge('H11', 'I11', True);
+            SetValue('J11', 'J11', 'IPI');
+            SetMerge('J11', 'K11', True);
+            SetValue('L11', 'L11', 'PIS');
+            SetMerge('L11', 'M11', True);
+            SetValue('N11', 'N11', 'COFINS');
+            SetMerge('N11', 'O11', True);
+            SetValue('P11', 'P11', 'ICMS ST');
+            SetMerge('P11', 'Q11', True);
+            SetValue('R11', 'R11', 'VLR.C/IMP');
+
+            SetFill('A11', 'R11', clSilver);
+            SetHAlign('A11', 'R11', 3);
+            SetBorders('A11', 'R11', 1);
+            SetBorders('A11', 'R11', 1);
+
+            mLinha := 12;
+            with Produtos do begin
+                 first;
+                 while not eof do begin
+                       ls1 := inttostr(mLinha);
+
+                       SetMerge('A'+ls1, 'B'+ls1, True);
+
+                       SetValue('A'+ls1, 'A'+ls1, FieldByName('Produto').asstring);
+                       SetValue('C'+ls1, 'C'+ls1, FormatMaskText('####\.##\.##;0;', FieldByName('NCM').asstring));
+                       SetValue('D'+ls1, 'D'+ls1, FieldByName('Quantidade').asfloat);
+                       SetValue('E'+ls1, 'E'+ls1, FieldByName('Valor_UnitarioME').asfloat);
+                       SetValue('F'+ls1, 'F'+ls1, FieldByName('Valor_Unitario').asfloat);
+                       SetValue('G'+ls1, 'G'+ls1, FieldByName('Valor_Unitario').asfloat * FieldByName('Quantidade').asfloat);
+                       SetValue('H'+ls1, 'H'+ls1, FieldByName('Aliquota_II').asfloat);
+                       SetValue('I'+ls1, 'I'+ls1, FieldByName('Total_IIEnt').ascurrency);
+                       SetValue('J'+ls1, 'J'+ls1, FieldByName('Aliquota_IPI').asfloat);
+                       SetValue('K'+ls1, 'K'+ls1, FieldByName('Total_IPIEnt').ascurrency);
+                       SetValue('L'+ls1, 'L'+ls1, FieldByName('Aliquota_PIS').asfloat);
+                       SetValue('M'+ls1, 'M'+ls1, FieldByName('Total_PISEnt').ascurrency);
+                       SetValue('N'+ls1, 'N'+ls1, FieldByName('Aliquota_COFINS').asfloat);
+                       SetValue('O'+ls1, 'O'+ls1, FieldByName('Total_COFINSEnt').ascurrency);
+                       SetValue('P'+ls1, 'P'+ls1, FieldByName('Aliquota_ICMSST').asfloat);
+                       SetValue('Q'+ls1, 'Q'+ls1, FieldByName('Total_ICMSSTEnt').ascurrency);
+                       SetFormula('R'+ls1, 'R'+ls1, '=SUM(G'+ls1+'+I'+ls1+'+K'+ls1+'+M'+ls1+'+O'+ls1+'+Q'+ls1+')');
+
+                       next;
+                       inc(mLinha);
+                 end;
+                 ls1 := inttostr(mLinha-1);
+                 ls2 := inttostr(mLinha);
+
+                 SetBorders('A12', 'R'+ls1, 1);
+                 SetHAlign('C12', 'C'+ls2, 3);
+                 SetFormat('D12', 'D12', '#.##0,000');
+                 SetFormat('E12', 'E'+ls2, '#.##0,0000');
+                 SetFormat('F12', 'F'+ls2, '#.##0,0000');
+                 SetFormat('G12', 'R'+ls2, '#.##0,00');
+                 SetBorders('G'+ls2, 'R'+ls2, 1);
+                 SetFill('G'+ls2, 'R'+ls2, $00FAD3E6);
+                 SetBorders('G'+ls2, 'R'+ls2, 1);
+                 SetFormula('G'+ls2, 'G'+ls2, '=SUM(G12:G'+ls1+')');
+                 SetFormula('I'+ls2, 'I'+ls2, '=SUM(I12:I'+ls1+')');
+                 SetFormula('K'+ls2, 'K'+ls2, '=SUM(K12:K'+ls1+')');
+                 SetFormula('M'+ls2, 'M'+ls2, '=SUM(M12:M'+ls1+')');
+                 SetFormula('O'+ls2, 'O'+ls2, '=SUM(O12:O'+ls1+')');
+                 SetFormula('Q'+ls2, 'Q'+ls2, '=SUM(Q12:Q'+ls1+')');
+                 SetFormula('R'+ls2, 'R'+ls2, '=SUM(R12:R'+ls1+')');
+                 SetFormat('G'+ls2, 'G'+ls2, '#.##0,00');
+                 inc(mLinha);
+            end;
+
+            inc(mLinha);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'VALORES NA ENTRADA');
+            SetMerge('A'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFill('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clRed);
+            SetFontColor('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clWhite);
+            SetFontSize('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 8);
+            SetBold('A'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+            SetHAlign('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            inc(mLinha);
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'VALOR');
+            SetValue('F'+inttostr(mLinha), 'F'+inttostr(mLinha), 'MOEDA');
+            SetMerge('F'+inttostr(mLinha), 'J'+inttostr(mLinha), True);
+            SetValue('K'+inttostr(mLinha), 'K'+inttostr(mLinha), 'TAXA');
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), 'VALOR ME');
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), 'VALOR R$');
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha+3), 1);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha+3), 1);
+            SetFill('E'+inttostr(mLinha), 'R'+inttostr(mLinha), clSilver);
+            SetHAlign('E'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+            inc(mLinha);
+
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'FOB:');
+            SetValue('F'+inttostr(mLinha), 'F'+inttostr(mLinha), SimulaImp.FieldByName('Moeda_FOB').AsString);
+            SetMerge('F'+inttostr(mLinha), 'J'+inttostr(mLinha), True);
+            SetValue('K'+inttostr(mLinha), 'K'+inttostr(mLinha), SimulaImp.FieldByName('Taxa_FOB').Asfloat);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImp.FieldByName('FOB').Asfloat);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImp.FieldByName('FOB_Real').Asfloat);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+
+            SetValue('E'+inttostr(mLinha+1), 'E'+inttostr(mLinha+1), 'FRETE:');
+            SetValue('F'+inttostr(mLinha+1), 'F'+inttostr(mLinha+1), SimulaImp.FieldByName('Moeda_Frete').AsString);
+            SetMerge('F'+inttostr(mLinha+1), 'J'+inttostr(mLinha+1), True);
+            SetValue('K'+inttostr(mLinha+1), 'K'+inttostr(mLinha+1), SimulaImp.FieldByName('Taxa_Frete').Asfloat);
+            SetValue('L'+inttostr(mLinha+1), 'L'+inttostr(mLinha+1), SimulaImp.FieldByName('Frete_Internacional').Asfloat);
+            SetMerge('L'+inttostr(mLinha+1), 'M'+inttostr(mLinha+1), True);
+            SetValue('N'+inttostr(mLinha+1), 'N'+inttostr(mLinha+1), SimulaImp.FieldByName('Frete_Real').Asfloat);
+            SetMerge('N'+inttostr(mLinha+1), 'R'+inttostr(mLinha+1), True);
+
+            SetValue('E'+inttostr(mLinha+2), 'E'+inttostr(mLinha+2), 'SEGURO:');
+            SetValue('F'+inttostr(mLinha+2), 'F'+inttostr(mLinha+2), SimulaImp.FieldByName('Moeda_Seguro').Asstring);
+            SetMerge('F'+inttostr(mLinha+2), 'J'+inttostr(mLinha+2), True);
+            SetValue('K'+inttostr(mLinha+2), 'K'+inttostr(mLinha+2), SimulaImp.FieldByName('Taxa_Seguro').Asfloat);
+            SetValue('L'+inttostr(mLinha+2), 'L'+inttostr(mLinha+2), SimulaImp.FieldByName('Seguro_PremioValor').Asfloat);
+            SetMerge('L'+inttostr(mLinha+2), 'M'+inttostr(mLinha+2), True);
+            SetValue('N'+inttostr(mLinha+2), 'N'+inttostr(mLinha+2), SimulaImp.FieldByName('Seguro_Real').Asfloat);
+            SetMerge('N'+inttostr(mLinha+2), 'R'+inttostr(mLinha+2), True);
+
+            SetFill('E'+inttostr(mLinha), 'E'+inttostr(mLinha+2), $00FAD3E6);
+            SetFontColor('E'+inttostr(mLinha), 'E'+inttostr(mLinha+2), clBlack);
+            SetFontSize('E'+inttostr(mLinha), 'E'+inttostr(mLinha+2), 8);
+            SetBold('E'+inttostr(mLinha), 'E'+inttostr(mLinha+2), false);
+            SetFormat('K'+inttostr(mLinha), 'K'+inttostr(mLinha+2), '#.##0,0000');
+            SetFormat('L'+inttostr(mLinha), 'L'+inttostr(mLinha+2), '#.##0,00');
+            SetFormat('N'+inttostr(mLinha), 'N'+inttostr(mLinha+2), '#.##0,00');
+
+            mCIFReal := SimulaImp.FieldByName('FOB_Real').ascurrency;
+            mCIFME   := SimulaImp.FieldByName('FOB').ascurrency;
+            if Incoterms.FieldByName('Frete').asboolean then begin
+               mCIFME   := mCIFME   + SimulaImpFrete_Internacional.AsCurrency;
+               mCIFReal := mCIFReal + SimulaImpFrete_Real.AsCurrency;
+            end;
+            if Incoterms.FieldByName('Seguro').asboolean then begin
+               mCIFME   := mCIFME   + SimulaImpSeguro_PremioValor.AsCurrency;
+               mCIFReal := mCIFReal + SimulaImpSeguro_Real.AsCurrency;
+            end;
+
+            inc(mLinha, 3);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), mCIFME);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), mCIFReal);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), $00FAD3E6);
+            SetFontColor('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clBlack);
+            SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            inc(mLinha,2);
+            SetFill('E'+inttostr(mLinha), 'E'+inttostr(mLinha+4), $00FAD3E6);
+            SetFontColor('E'+inttostr(mLinha), 'R'+inttostr(mLinha+4), clBlack);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha+4), 1);
+            SetBorders('E'+inttostr(mLinha), 'E'+inttostr(mLinha+4), 1);
+            SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha+4), 1);
+
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'II:');
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImp.FieldByName('Valor_II').asfloat / SimulaImp.FieldByName('Taxa_FOB').asfloat);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImp.FieldByName('Valor_II').asfloat);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            inc(mLinha);
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'IPI:');
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImp.FieldByName('Valor_IPI').asfloat / SimulaImp.FieldByName('Taxa_FOB').asfloat);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImp.FieldByName('Valor_IPI').asfloat);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            inc(mLinha);
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'PIS:');
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImp.FieldByName('Valor_PIS').asfloat / SimulaImp.FieldByName('Taxa_FOB').asfloat);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImp.FieldByName('Valor_PIS').asfloat);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            inc(mLinha);
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'COFINS:');
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImp.FieldByName('Valor_COFINS').asfloat / SimulaImp.FieldByName('Taxa_FOB').asfloat);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImp.FieldByName('Valor_COFINS').asfloat);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            inc(mLinha);
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'ICMS:');
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImp.FieldByName('Valor_ICMSEntrada').asfloat / SimulaImp.FieldByName('Taxa_FOB').asfloat);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImp.FieldByName('Valor_ICMSEntrada').asfloat);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            inc(mLinha);
+            SetFormat('L'+inttostr(mLinha), 'L'+inttostr(mLinha), '#.##0,00');
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetFormula('L'+inttostr(mLinha), 'L'+inttostr(mLinha), '=SUM(L'+trim(inttostr(mLinha-5))+':L'+trim(inttostr(mLinha-1))+')');
+            SetFormat('N'+inttostr(mLinha), 'N'+inttostr(mLinha), '#.##0,00');
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFormula('N'+inttostr(mLinha), 'N'+inttostr(mLinha), '=SUM(N'+trim(inttostr(mLinha-5))+':N'+trim(inttostr(mLinha-1))+')');
+            SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), $00FAD3E6);
+            SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+
+            inc(mLinha, 2);
+            mDespesas := 0;
+            with DespesasEnt do begin
+                 ls1 := inttostr(mLinha);
+
+                 SetValue('A'+ls1, 'A'+ls1, 'DESPESAS NA ENTRADA');
+                 SetValue('L'+ls1, 'L'+ls1, 'TAXA');
+                 SetValue('N'+ls1, 'N'+ls1, 'VALOR ME');
+                 SetValue('P'+ls1, 'P'+ls1, 'VALOR R$');
+                 SetMerge('A'+ls1, 'K'+ls1, True);
+                 SetMerge('L'+ls1, 'M'+ls1, True);
+                 SetMerge('N'+ls1, 'O'+ls1, True);
+                 SetMerge('P'+ls1, 'R'+ls1, True);
+                 SetFill('A'+ls1, 'K'+ls1, clRed);
+
+                 SetFontColor('A'+ls1, 'R'+ls1, clWhite);
+                 SetFontSize('A'+ls1, 'R'+ls1, 8);
+                 SetBold('A'+ls1, 'R'+ls1, true);
+                 SetHAlign('A'+ls1, 'R'+ls1, 1);
+                 SetFill('L'+ls1, 'R'+ls1, clSilver);
+                 SetFontColor('L'+ls1, 'R'+ls1, clBlack);
+                 SetHAlign('L'+ls1, 'R'+ls1, 3);
+                 inc(mLinha);
+                 l2 := mLinha;
+
+                 First;
+                 while not eof do begin
+                       ls1 := inttostr(mLinha);
+                       SetMerge('A'+ls1, 'K'+ls1, True);
+                       SetMerge('L'+ls1, 'M'+ls1, True);
+                       SetMerge('N'+ls1, 'O'+ls1, True);
+                       SetMerge('P'+ls1, 'R'+ls1, True);
+                       SetFormat('L'+ls1, 'L'+ls1, '#.##0,0000');
+                       SetFormat('P'+ls1, 'P'+ls1, '#.##0,00');
+                       SetValue('A'+ls1, 'A'+ls1, FieldByName('Descricao').asstring);
+                       SetValue('L'+ls1, 'L'+ls1, FieldByName('Taxa').asfloat);
+                       SetValue('N'+ls1, 'N'+ls1, FieldByName('Valor_ME').asfloat);
+                       SetValue('P'+ls1, 'P'+ls1, FieldByName('Valor_Real').ascurrency);
+                       mDespesas := mDespesas + FieldByName('Valor_Real').ascurrency;
+                       next;
+                       inc(mLinha);
+                 end;
+                 ls1 := inttostr(mLinha);
+
+                 SetBorders('A'+inttostr(l2), 'R'+inttostr(mLinha-1), 1);
+                 SetMerge('L'+ls1, 'M'+ls1, True);
+                 SetMerge('N'+ls1, 'O'+ls1, True);
+                 SetMerge('P'+ls1, 'R'+ls1, True);
+                 SetFormula('N'+ls1, 'N'+ls1, '=SuM(N'+inttostr(l2)+':O'+inttostr(mLinha-1)+')');
+                 SetFormula('P'+ls1, 'P'+ls1, '=SuM(P'+inttostr(l2)+':R'+inttostr(mLinha-1)+')');
+                 SetFormat('N'+ls1, 'N'+ls1, '#.##0,00');
+                 SetFormat('P'+ls1, 'P'+ls1, '#.##0,00');
+                 SetFill('L'+ls1, 'R'+ls1, $00FAD3E6);
+                 SetBorders('L'+ls1, 'R'+ls1, 1);
+                 inc(mLinha);
+            end;
+            with DespesasAdm do begin
+                 if RecordCount > 0 then begin
+                    inc(mLinha);
+                    SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'DESPESAS ADMINISTRATIVAS');
+                    SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), 'TAXA');
+                    SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), 'VALOR ME');
+                    SetValue('P'+inttostr(mLinha), 'P'+inttostr(mLinha), 'VALOR R$');
+                    SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                    SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                    SetMerge('N'+inttostr(mLinha), 'O'+inttostr(mLinha), True);
+                    SetMerge('P'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                    SetFill('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clRed);
+                    SetFontColor('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clWhite);
+                    SetFontSize('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 8);
+                    SetBold('A'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+                    SetHAlign('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                    SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clSilver);
+                    SetFontColor('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clBlack);
+                    SetHAlign('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+                    SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha+3), 1);
+                    SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                    inc(mLinha);
+                    l2  := mLinha;
+                    First;
+                    while not eof do begin
+                          ls1 := inttostr(mLinha);
+                          SetMerge('A'+ls1, 'K'+ls1, True);
+                          SetMerge('L'+ls1, 'M'+ls1, True);
+                          SetMerge('N'+ls1, 'O'+ls1, True);
+                          SetMerge('P'+ls1, 'R'+ls1, True);
+                          SetFormat('L'+ls1, 'L'+ls1, '#.##0,0000');
+                          SetFormat('P'+ls1, 'P'+ls1, '#.##0,00');
+                          SetValue('A'+ls1, 'A'+ls1, FieldByName('Descricao').asstring);
+                          SetValue('L'+ls1, 'L'+ls1, FieldByName('Taxa').asfloat);
+                          SetValue('N'+ls1, 'N'+ls1, FieldByName('Valor_ME').asfloat);
+                          SetValue('P'+ls1, 'P'+ls1, FieldByName('Valor_Real').ascurrency);
+                          next;
+                          inc(mLinha);
+                    end;
+                    ls1 := inttostr(mLinha);
+                    ls2 := inttostr(mLinha-1);
+
+                    SetBorders('A'+inttostr(l2), 'R'+ls2, 1);
+                    SetMerge('L'+ls1, 'M'+ls1, True);
+                    SetMerge('N'+ls1, 'O'+ls1, True);
+                    SetMerge('P'+ls1, 'R'+ls1, True);
+                    SetFormula('N'+ls1, 'N'+ls1, '=SUM(N'+inttostr(l2)+':O'+ls2+')');
+                    SetFormula('P'+ls1, 'P'+ls1, '=SUM(P'+inttostr(l2)+':R'+ls2+')');
+                    SetFormat('L'+ls1, 'R'+ls1, '#.##0,00');
+                    SetFill('L'+ls1, 'R'+ls1, $00FAD3E6);
+                    SetBorders('L'+ls1, 'R'+ls1, 1);
+                    inc(mLinha);
+                 end;
+            end;
+            with DespesasSai do begin
+                 open;
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'DESPESAS NA SAÍDA');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), 'TAXA');
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), 'VALOR ME');
+                 SetValue('P'+inttostr(mLinha), 'P'+inttostr(mLinha), 'VALOR R$');
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'O'+inttostr(mLinha), True);
+                 SetMerge('P'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 SetFill('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clRed);
+                 SetFontColor('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clWhite);
+                 SetFontSize('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 8);
+                 SetBold('A'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+                 SetHAlign('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                 SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clSilver);
+                 SetFontColor('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clBlack);
+                 SetHAlign('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+                 SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha+3), 1);
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                 inc(mLinha);
+                 l2 := mLinha;
+                 First;
+                 while not eof do begin
+                       SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                       SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                       SetMerge('N'+inttostr(mLinha), 'O'+inttostr(mLinha), True);
+                       SetMerge('P'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                       SetFormat('N'+inttostr(mLinha), 'N'+inttostr(mLinha), '#.##0,0000');
+                       SetFormat('P'+inttostr(mLinha), 'P'+inttostr(mLinha), '#.##0,00');
+                       SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), FieldByName('Descricao').asstring);
+                       SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), FieldByName('Taxa').asfloat);
+                       SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), FieldByName('Valor_ME').asfloat);
+                       SetValue('P'+inttostr(mLinha), 'P'+inttostr(mLinha), FieldByName('Valor_Real').ascurrency);
+                       mDespesas := mDespesas + FieldByName('Valor_Real').ascurrency;
+                       next;
+                       inc(mLinha);
+                 end;
+
+                 SetBorders('A'+inttostr(l2), 'R'+inttostr(mLinha-1), 1);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'O'+inttostr(mLinha), True);
+                 SetMerge('P'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 SetFormula('N'+inttostr(mLinha), 'N'+inttostr(mLinha), '=SUM(N'+inttostr(l2)+':O'+inttostr(mLinha-1)+')');
+                 SetFormula('P'+inttostr(mLinha), 'P'+inttostr(mLinha), '=SUM(P'+inttostr(l2)+':R'+inttostr(mLinha-1)+')');
+                 SetFormat('N'+inttostr(mLinha), 'N'+inttostr(mLinha), '#.##0,00');
+                 SetFormat('P'+inttostr(mLinha), 'P'+inttostr(mLinha), '#.##0,00');
+                 SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), $00FAD3E6);
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                 inc(mLinha);
+            end;
+
+            inc(mLinha);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'CUSTO IMPORTAÇÃO');
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), 'VALOR ME');
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), 'VALOR R$');
+            SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFill('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clRed);
+            SetFontColor('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clWhite);
+            SetFontSize('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 8);
+            SetBold('A'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+            SetHAlign('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+
+            SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clSilver);
+            SetFontColor('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clBlack);
+            SetHAlign('l'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+            SetBorders('E'+inttostr(mLinha), 'R'+inttostr(mLinha+3), 1);
+            SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+
+            inc(mLinha);
+            l2 := mLinha;
+
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'DESEMBOLSO NA NACIONALIZAÇÃO');
+
+            mDesemb := SimulaImpFOB_Real.AsCurrency +
+                       SimulaImpFrete_Real.AsCurrency +
+                       SimulaImpSeguro_Real.AsCurrency +
+                       SimulaImpValor_II.AsCurrency +
+                       SimulaImpValor_IPI.AsCurrency +
+                       SimulaImpValor_PIS.AsCurrency +
+                       SimulaImpValor_COFINS.AsCurrency +
+                       SimulaImpValor_ICMSEntrada.AsCurrency+
+                       mDespesas;
+
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), mDesemb);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), mDesemb / SimulaImp.FieldByName('Taxa_FOB').asfloat);
+            SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+            inc(mLinha);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_IPI.AsCurrency * -1);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), (SimulaImpValor_IPI.AsCurrency / SimulaImp.FieldByName('Taxa_FOB').asfloat) * -1);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'IPI');
+            SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+            inc(mLinha);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_PIS.AsCurrency * -1);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), (SimulaImpValor_PIS.AsCurrency / SimulaImp.FieldByName('Taxa_FOB').asfloat) * -1);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'PIS');
+            SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+            inc(mLinha);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_COFINS.AsCurrency * -1);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), (SimulaImpValor_COFINS.AsCurrency / SimulaImp.FieldByName('Taxa_FOB').asfloat) * -1);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'COFINS');
+            SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+            inc(mLinha);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_ICMSEntrada.AsCurrency * -1);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), (SimulaImpValor_ICMSEntrada.AsCurrency / SimulaImp.FieldByName('Taxa_FOB').asfloat) * -1);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'ICMS');
+            SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+            inc(mLinha);
+            SetBorders('A'+inttostr(l2), 'R'+inttostr(mLinha-1), 1);
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetFormula('L'+inttostr(mLinha), 'L'+inttostr(mLinha), '=SUM(L'+inttostr(l2)+':L'+inttostr(mLinha-1)+')');
+            SetFormula('N'+inttostr(mLinha), 'N'+inttostr(mLinha), '=SUM(N'+inttostr(l2)+':N'+inttostr(mLinha-1)+')');
+            SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+            SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), $00FAD3E6);
+            SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+
+            //[ SAÍDA ]---------------------------------------------------------------------------------------------------------------------------------------//
+            inc(mLinha,2);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'NOTA FISCAL DE SAÍDA');
+            SetMerge('A'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetHAlign('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+            SetFill('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clBlue);
+            SetFontColor('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clYellow);
+            SetFontSize('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 8);
+            SetBold('A'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+            inc(mLinha);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'PRODUTOS SAÍDA');
+            SetMerge('A'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+            SetHAlign('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            SetFill('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clRed);
+            SetFontColor('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clwhite);
+            SetFontSize('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 8);
+            SetBold('A'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+            inc(mLinha);
+            SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'DESCRIÇÃO');
+            SetMerge('A'+inttostr(mLinha), 'B'+inttostr(mLinha), True);
+            SetValue('C'+inttostr(mLinha), 'C'+inttostr(mLinha), 'NCM');
+            SetValue('D'+inttostr(mLinha), 'D'+inttostr(mLinha), 'FATOR');
+            SetValue('D'+inttostr(mLinha), 'D'+inttostr(mLinha), 'RTDE');
+            SetValue('E'+inttostr(mLinha), 'E'+inttostr(mLinha), 'VLR.UNIT ME');
+            SetValue('F'+inttostr(mLinha), 'F'+inttostr(mLinha), 'VLR.UNIT R$');
+            SetValue('G'+inttostr(mLinha), 'G'+inttostr(mLinha), 'TOTAL');
+            SetValue('H'+inttostr(mLinha), 'H'+inttostr(mLinha), 'ICMS');
+            SetMerge('H'+inttostr(mLinha), 'I'+inttostr(mLinha), True);
+            SetValue('J'+inttostr(mLinha), 'J'+inttostr(mLinha), 'IPI');
+            SetMerge('J'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+            SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), 'PIS');
+            SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+            SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), 'COFINS');
+            SetMerge('N'+inttostr(mLinha), 'O'+inttostr(mLinha), True);
+            SetValue('P'+inttostr(mLinha), 'P'+inttostr(mLinha), 'ICMS ST');
+            SetMerge('P'+inttostr(mLinha), 'Q'+inttostr(mLinha), True);
+            SetValue('R'+inttostr(mLinha), 'R'+inttostr(mLinha), 'VLR.C/IMP');
+            SetFill('A'+inttostr(mLinha), 'R'+inttostr(mLinha), clSilver);
+            SetHAlign('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+            SetBorders('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            SetBorders('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+
+            inc(mLinha);
+            l2 := mLinha;
+            with Produtos do begin
+                 first;
+                 while not eof do begin
+                       ls1 := inttostr(mLinha);
+
+                       SetMerge('A'+ls1, 'B'+ls1, True);
+                       SetValue('A'+ls1, 'A'+ls1, FieldByName('Produto').asstring);
+                       SetValue('C'+ls1, 'C'+ls1, FormatMaskText('####\.##\.##;0;', FieldByName('NCM').asstring));
+                       SetValue('D'+ls1, 'D'+ls1, FieldByName('Quantidade').asfloat);
+                       SetValue('E'+ls1, 'E'+ls1, FieldByName('Valor_UnitarioME').asfloat);
+                       SetValue('F'+ls1, 'F'+ls1, FieldByName('Valor_Unitario').asfloat);
+                       SetValue('G'+ls1, 'G'+ls1, FieldByName('Valor_Unitario').asfloat * FieldByName('Quantidade').asfloat);
+                       SetValue('H'+ls1, 'H'+ls1, FieldByName('Aliquota_ICMSOp').asfloat);
+                       SetValue('I'+ls1, 'I'+ls1, FieldByName('Total_ICMSSai').ascurrency);
+                       SetValue('J'+ls1, 'J'+ls1, FieldByName('Aliquota_IPI').asfloat);
+                       SetValue('K'+ls1, 'K'+ls1, FieldByName('Total_IPISai').ascurrency);
+                       SetValue('L'+ls1, 'L'+ls1, FieldByName('Aliquota_PIS').asfloat);
+                       SetValue('M'+ls1, 'M'+ls1, FieldByName('Total_PISSai').ascurrency);
+                       SetValue('N'+ls1, 'N'+ls1, FieldByName('Aliquota_COFINS').asfloat);
+                       SetValue('O'+ls1, 'O'+ls1, FieldByName('Total_COFINSSai').ascurrency);
+                       SetValue('P'+ls1, 'P'+ls1, FieldByName('Aliquota_ICMSST').asfloat);
+                       SetValue('Q'+ls1, 'Q'+ls1, FieldByName('Total_ICMSSTSai').ascurrency);
+                       SetFormula('R'+ls1, 'R'+ls1, '=SUM(G'+ls1+'+I'+ls1+'+K'+ls1+'+M'+ls1+'+O'+ls1+'+Q'+ls1+')');
+
+                       next;
+                       inc(mLinha);
+                 end;
+                 ls1 := inttostr(mLinha-1);
+                 ls2 := inttostr(mLinha);
+
+                 SetBorders('A'+inttostr(l2), 'R'+ls1, 1);
+                 SetHAlign('C12', 'C'+ls2, 3);
+                 SetFormat('D12', 'D12', '#.##0,000');
+                 SetFormat('E12', 'E'+ls2, '#.##0,0000');
+                 SetFormat('F12', 'F'+InttoStr(mLinha), '#.##0,0000');
+                 SetFormat('G12', 'R'+ls2, '#.##0,00');
+                 SetBorders('G'+ls2, 'R'+ls2, 1);
+                 SetFill('G'+ls2, 'R'+ls2, $00FAD3E6);
+                 SetBorders('G'+ls2, 'R'+ls2, 1);
+                 SetFormula('G'+ls2, 'G'+ls2, '=SUM(G'+inttostr(l2)+':G'+ls1+')');
+                 SetFormula('I'+ls2, 'I'+ls2, '=SUM(I'+inttostr(l2)+':I'+ls1+')');
+                 SetFormula('K'+ls2, 'K'+ls2, '=SUM(K'+inttostr(l2)+':K'+ls1+')');
+                 SetFormula('M'+ls2, 'M'+ls2, '=SUM(M'+inttostr(l2)+':M'+ls1+')');
+                 SetFormula('O'+ls2, 'O'+ls2, '=SUM(O'+inttostr(l2)+':O'+ls1+')');
+                 SetFormula('Q'+ls2, 'Q'+ls2, '=SUM(Q'+inttostr(l2)+':Q'+ls1+')');
+                 SetFormat('G'+ls2, 'G'+ls2, '#.##0,00');
+
+                 //[ SAÍDA ]---------------------------------------------------------------------------------------------------------------------------------------//
+                 inc(mLinha, 2);
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), 'VALOR ME');
+                 SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clRed);
+                 SetFontColor('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clWhite);
+                 SetHAlign('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), 'VALOR R$');
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clSilver);
+                 SetFontColor('L'+inttostr(mLinha), 'R'+inttostr(mLinha), clBlack);
+                 SetHAlign('l'+inttostr(mLinha), 'R'+inttostr(mLinha), 3);
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha+3), 1);
+                 SetBold('L'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                 inc(mLinha);
+                 l2 := mLinha;
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'TAXA DMINISTRATIVA - '+FormatFloat(',##0.00%', SimulaImp.fieldByName('Taxa_Adiministrativa').asfloat));
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), ((SimulaImpTotal_NFSaida.ascurrency - SimulaImpValor_IPISai.ascurrency) * (SimulaImp.fieldByName('Taxa_Adiministrativa').asfloat/100)) / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), (SimulaImpTotal_NFSaida.ascurrency - SimulaImpValor_IPISai.ascurrency) * (SimulaImp.fieldByName('Taxa_Adiministrativa').asfloat/100));
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'PIS');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpValor_PISSai.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_PISSai.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'COFINS');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpValor_COFINSSai.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_COFINSSai.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 inc(mLinha) ;
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'ICMS OPERACIONAL');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpValor_ICMSSaida.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_ICMSSaida.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'ICMS SUBSTITUTIVO');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpValor_ICMSST.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_ICMSST.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'IRPJ');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpValor_IRPJ.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_IRPJ.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'CSLL');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpValor_CSLL.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_CSLL.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'IPI');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpValor_IPISai.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpValor_IPISai.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 SetBorders('A'+inttostr(mLinha-7), 'R'+inttostr(mLinha), 1);
+                 SetFormat('L'+inttostr(mLinha-7), 'R'+inttostr(mLinha), '#.##0,00');
+                 SetFontColor('A'+inttostr(mLinha-7), 'R'+inttostr(mLinha), clBlack);
+                 SetFontSize('A'+inttostr(mLinha-7), 'R'+inttostr(mLinha), 8);
+                 SetBold('A'+inttostr(mLinha-7), 'R'+inttostr(mLinha), true);
+                 inc(mLinha);
+                 SetFormula('L'+inttostr(mLinha), 'L'+inttostr(mLinha), '=SUM(L'+inttostr(l2)+':L'+inttostr(mLinha-1)+')');
+                 SetFormula('N'+inttostr(mLinha), 'N'+inttostr(mLinha), '=SUM(N'+inttostr(l2)+':N'+inttostr(mLinha-1)+')');
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                 SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), $00FAD3E6);
+                 SetBold('L'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+                 SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+
+                 // TOTAIS FINAIS.
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'TOTAL DA NF SAÍDA');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), SimulaImpTotal_NFSaida.ascurrency / SimulaImp.fieldByName('Taxa_FOB').asfloat);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpTotal_NFSaida.ascurrency);
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 SetFill('A'+inttostr(mLinha), 'A'+inttostr(mLinha), $00FAD3E6);
+                 SetBorders('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                 SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), $00FAD3E6);
+                 SetBold('L'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+                 SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+
+                 with DespesasAdm do begin
+                      sql.Clear;
+                      sql.Add('select Valor_ME = sum(Valor_ME)');
+                      sql.Add('from SimulaDespesas');
+                      sql.Add('where Simulacao = :pSimulacao');
+                      sql.Add('and   isnull(Custo_Entrada, 0) = 0');
+                      sql.Add('and   isnull(Custo_Saida, 0) = 0');
+                      ParamByName('pSimulacao').AsInteger := SimulaImp.FieldByName('Simulacao').asinteger;
+                      //sql.savetofile('c:\temp\AtlasWeb_Simula_DespesasAdm_Total.sql');
+                      Open;
+                 end;
+
+                 inc(mLinha);
+                 SetValue('A'+inttostr(mLinha), 'A'+inttostr(mLinha), 'FECHAMENTO DO PROCESSO (COM DESPESAS ADMINISTRATIVAS)');
+                 SetValue('L'+inttostr(mLinha), 'L'+inttostr(mLinha), DespesasAdm.FieldByName('Valor_ME').AsCurrency);
+                 SetValue('N'+inttostr(mLinha), 'N'+inttostr(mLinha), SimulaImpTotal_NFSaida.ascurrency + (DespesasAdm.fieldbyname('Valor_ME').AsCurrency * SimulaImp.fieldByName('Taxa_FOB').asfloat));
+                 SetMerge('A'+inttostr(mLinha), 'K'+inttostr(mLinha), True);
+                 SetMerge('L'+inttostr(mLinha), 'M'+inttostr(mLinha), True);
+                 SetMerge('N'+inttostr(mLinha), 'R'+inttostr(mLinha), True);
+                 SetFill('A'+inttostr(mLinha), 'A'+inttostr(mLinha), $00FAD3E6);
+
+                 SetBorders('A'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+                 SetFill('L'+inttostr(mLinha), 'R'+inttostr(mLinha), $00FAD3E6);
+                 SetBold('L'+inttostr(mLinha), 'R'+inttostr(mLinha), true);
+                 SetFormat('L'+inttostr(mLinha), 'R'+inttostr(mLinha), '#.##0,00');
+                 SetBorders('L'+inttostr(mLinha), 'R'+inttostr(mLinha), 1);
+            end;
+
+            // Ajusto as larguras das colunas aqui para evitar sobreposição.
+            // Valor unitario.
+            SetWidth('E'+inttostr(mLinha), 'F'+inttostr(mLinha), 16);
+
+            // Alíquotas / Valores dos itens
+            SetWidth('I'+inttostr(mLinha), 'R'+inttostr(mLinha), 16);
+
+            SetWidth('H'+inttostr(mLinha), 'H'+inttostr(mLinha), 8);
+            SetWidth('J'+inttostr(mLinha), 'J'+inttostr(mLinha), 8);
+            SetWidth('L'+inttostr(mLinha), 'L'+inttostr(mLinha), 8);
+            SetWidth('N'+inttostr(mLinha), 'N'+inttostr(mLinha), 8);
+            SetWidth('P'+inttostr(mLinha), 'P'+inttostr(mLinha), 8);
+       end;
+       mArquivo := IncludeTrailingPathDelimiter(System.IOUtils.TPath.GetTempPath) + 'Simulacao_' + SimulaImp.FieldByName('Simulacao').AsString + '_' + TGUID.NewGuid.ToString.Replace('{','').Replace('}','') + '.xlsx';
+       xls.Save(mArquivo);
+       UniSession.SendFile(mArquivo, 'Simulacao_Importacao.xlsx');
+    finally
+       xls.Free;
+    end;
 end;
 
 

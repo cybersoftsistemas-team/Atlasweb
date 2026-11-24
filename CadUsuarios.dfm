@@ -133,10 +133,6 @@ object fCadUsuarios: TfCadUsuarios
     object aLista: TUniTabSheet
       Hint = ''
       Caption = 'Lista'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniDBGrid1: TUniDBGrid
         Left = 0
         Top = 27
@@ -247,7 +243,7 @@ object fCadUsuarios: TfCadUsuarios
         Left = 0
         Top = 0
         Width = 1063
-        Height = 768
+        Height = 770
         Hint = ''
         Align = alClient
         ClientEvents.UniEvents.Strings = (
@@ -255,9 +251,11 @@ object fCadUsuarios: TfCadUsuarios
             'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'    config.cl' +
             's = '#39'Pasta'#39#13#10'}')
         TabOrder = 0
+        ExplicitLeft = 3
+        ExplicitTop = 3
         DesignSize = (
           1044
-          766)
+          768)
         ScrollHeight = 1008
         ScrollWidth = 647
         object pFicha: TUniPanel
@@ -431,7 +429,6 @@ object fCadUsuarios: TfCadUsuarios
                   'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
                   '= '#39'CaixaSimples'#39';'#13#10'}')
               OnMouseEnter = iFotoMouseEnter
-              ExplicitHeight = 120
             end
             object bFoto: TUniFileUploadButton
               Left = 3
@@ -452,7 +449,6 @@ object fCadUsuarios: TfCadUsuarios
               Messages.MaxFilesError = 'You can upload maximum %d files.'
               ShowUploadingMsg = False
               OnCompleted = bFotoCompleted
-              ExplicitTop = 3
             end
           end
           object UniPanel4: TUniPanel
@@ -462,18 +458,19 @@ object fCadUsuarios: TfCadUsuarios
             Width = 342
             Height = 562
             Hint = ''
+            Margins.Bottom = 0
             ShowHint = True
             TabOrder = 8
             BorderStyle = ubsSolid
-            TitleVisible = True
             TitleAlign = taCenter
             Title = 'Permiss'#245'es'
             Caption = ''
             object tMenu: TUniTreeView
-              Left = 0
-              Top = 32
-              Width = 342
-              Height = 530
+              AlignWithMargins = True
+              Left = 3
+              Top = 35
+              Width = 336
+              Height = 524
               Hint = ''
               ShowHint = True
               ParentShowHint = False
@@ -488,10 +485,12 @@ object fCadUsuarios: TfCadUsuarios
               Align = alClient
               TabOrder = 1
               Color = clWindow
-              BorderStyle = ubsSingle
+              BorderStyle = ubsInset
+              Title = 'PERMISS'#213'ES'
               UseCheckBox = True
               UseArrows = True
               OnClick = tMenuClick
+              ExplicitTop = 43
             end
             object UniPanel5: TUniPanel
               Left = 0

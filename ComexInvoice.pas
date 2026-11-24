@@ -71,7 +71,7 @@ type
     pFicha: TUniPanel;
     cData: TUniDBDateTimePicker;
     cMoeda: TUniDBLookupComboBox;
-    cPaisOrigem: TUniDBLookupComboBox;
+    cPais_Origem: TUniDBLookupComboBox;
     cNumero: TUniDBEdit;
     cExportador: TUniDBLookupComboBox;
     cLocal_Embarque: TUniDBEdit;
@@ -91,9 +91,9 @@ type
     cTaxaCambio: TUniDBEdit;
     cBL: TUniDBEdit;
     cPO: TUniDBLookupComboBox;
-    RxDBLookupCombo1: TUniDBLookupComboBox;
-    DBEdit10: TUniDBEdit;
-    RxDBLookupCombo2: TUniDBLookupComboBox;
+    cINCOTERMS: TUniDBLookupComboBox;
+    cLocal_Condicao: TUniDBEdit;
+    cMetodo_Valoracao: TUniDBLookupComboBox;
     cCoberturaCambial: TUniDBComboBox;
     RxDBLookupCombo3: TUniDBLookupComboBox;
     cMotivoCambial: TUniDBLookupComboBox;
@@ -114,6 +114,47 @@ type
     MetodoVal: TFDQuery;
     dsMetodoVal: TDataSource;
     UniContainerPanel1: TUniContainerPanel;
+    Itens: TFDQuery;
+    dsItens: TDataSource;
+    Fichaitens: TUniPanel;
+    pFichaItem: TUniContainerPanel;
+    cQtde: TUniDBEdit;
+    cValor_UnitarioME: TUniDBEdit;
+    cProduto: TUniDBLookupComboBox;
+    cPeso_Liquido: TUniDBEdit;
+    cPeso_Bruto: TUniDBEdit;
+    cIndicador: TUniDBRadioGroup;
+    cCertNum: TUniDBEdit;
+    cCertTipo: TUniDBComboBox;
+    cCertQtde: TUniDBEdit;
+    UniPanel2: TUniPanel;
+    NavegaItens: TUniDBNavigator;
+    bAddItem: TUniSpeedButton;
+    bAltItem: TUniSpeedButton;
+    bExcItem: TUniSpeedButton;
+    bCancItem: TUniSpeedButton;
+    bSalvaItem: TUniSpeedButton;
+    GradeItens: TUniDBGrid;
+    Grade3: TUniDBGrid;
+    cInvoice: TUniDBEdit;
+    cEmpresa: TUniDBLookupComboBox;
+    cModalidade: TUniDBLookupComboBox;
+    UniPanel3: TUniPanel;
+    cTotalPesoLiquido: TUniFormattedNumberEdit;
+    cTotalPesoBruto: TUniFormattedNumberEdit;
+    cTotalFaturaME: TUniFormattedNumberEdit;
+    cTotalFaturaReal: TUniFormattedNumberEdit;
+    ItensLPCO: TFDQuery;
+    dsItensLPCO: TDataSource;
+    bItens: TUniButton;
+    bLPCO: TUniButton;
+    ItensLPCORegistro: TFDAutoIncField;
+    ItensLPCOInvoice: TStringField;
+    ItensLPCOCodigo_Mercadoria: TSmallintField;
+    ItensLPCOOrgao_Anuente: TSmallintField;
+    ItensLPCOLPCO: TIntegerField;
+    ItensLPCOOrgao_Nome: TStringField;
+    ItensLPCOLPCO_Numero: TStringField;
     InvoiceRegistro: TIntegerField;
     InvoiceEmpresa: TStringField;
     InvoiceNumero: TStringField;
@@ -123,13 +164,14 @@ type
     InvoiceImportador: TSmallintField;
     InvoiceExportador: TSmallintField;
     InvoiceINCOTERMS: TStringField;
-    InvoicePais_Origem: TStringField;
-    InvoicePais_Destino: TStringField;
+    InvoicePais_Origem: TSmallintField;
+    InvoicePais_Destino: TSmallintField;
+    InvoicePais_Aquisicao: TSmallintField;
     InvoiceDestino: TStringField;
     InvoiceCondicao_Venda: TMemoField;
     InvoiceCondicao_Cambio: TSmallintField;
     InvoiceMoeda: TSmallintField;
-    InvoiceTaxa_Cambio: TFloatField;
+    InvoiceTaxa_Cambio: TFMTBCDField;
     InvoiceLocal_Embarque: TStringField;
     InvoiceData_Embarque: TDateField;
     InvoiceLocal_Chegada: TStringField;
@@ -137,14 +179,14 @@ type
     InvoiceDados_Bancarios: TMemoField;
     InvoiceNotificar: TMemoField;
     InvoiceDestinatario: TMemoField;
-    InvoicePeso_Liquido: TFloatField;
-    InvoicePeso_Bruto: TFloatField;
-    InvoiceVolumes_Quantidade: TFloatField;
+    InvoicePeso_Liquido: TFMTBCDField;
+    InvoicePeso_Bruto: TFMTBCDField;
+    InvoiceVolumes_Quantidade: TFMTBCDField;
     InvoiceVolumes_Numero: TStringField;
-    InvoiceMetro_Cubico: TFloatField;
-    InvoiceTotal_Fatura: TCurrencyField;
-    InvoiceTotal_FaturaME: TCurrencyField;
-    InvoiceQuantidade_Total: TFloatField;
+    InvoiceMetro_Cubico: TFMTBCDField;
+    InvoiceTotal_Fatura: TFMTBCDField;
+    InvoiceTotal_FaturaME: TFMTBCDField;
+    InvoiceQuantidade_Total: TFMTBCDField;
     InvoiceObservacoes: TMemoField;
     InvoiceData_Vencimento: TDateField;
     InvoiceData_BL: TDateField;
@@ -166,19 +208,19 @@ type
     InvoiceTipo_Embalagem: TStringField;
     InvoiceVolume: TStringField;
     InvoicePallets: TSmallintField;
-    InvoiceComissao_Recebida: TFloatField;
-    InvoiceComissao_Paga: TFloatField;
-    InvoiceQuantidade_Unidade: TFloatField;
-    InvoiceFator: TFloatField;
+    InvoiceComissao_Recebida: TFMTBCDField;
+    InvoiceComissao_Paga: TFMTBCDField;
+    InvoiceQuantidade_Unidade: TFMTBCDField;
+    InvoiceFator: TFMTBCDField;
     InvoiceMoeda_Exp: TSmallintField;
-    InvoiceCotacao_Exp: TFloatField;
+    InvoiceCotacao_Exp: TFMTBCDField;
     InvoiceMoeda_Imp: TSmallintField;
-    InvoiceCotacao_Imp: TFloatField;
-    InvoiceFrete_PrePaid: TCurrencyField;
+    InvoiceCotacao_Imp: TFMTBCDField;
+    InvoiceFrete_PrePaid: TFMTBCDField;
     InvoiceMoeda_Frete: TSmallintField;
-    InvoiceCotacao_Frete: TFloatField;
-    InvoiceIRPJ: TFloatField;
-    InvoiceCSLL: TFloatField;
+    InvoiceCotacao_Frete: TFMTBCDField;
+    InvoiceIRPJ: TFMTBCDField;
+    InvoiceCSLL: TFMTBCDField;
     InvoiceBase_Comissao: TStringField;
     InvoiceLocal_Entrega: TStringField;
     InvoiceRecinto_Aduaneiro: TStringField;
@@ -190,78 +232,37 @@ type
     InvoiceMotivo_SemCobertura: TSmallintField;
     InvoiceAplicacao: TStringField;
     InvoiceCondicao_Mercadoria: TStringField;
-    InvoiceSeguro: TFloatField;
+    InvoiceSeguro: TFMTBCDField;
     InvoiceMoeda_Seguro: TSmallintField;
+    InvoiceModalidade: TSmallintField;
     InvoiceTransportador: TSmallintField;
-    InvoiceFrete_Collect: TCurrencyField;
+    InvoiceFrete_Collect: TFMTBCDField;
     InvoiceCondicao_Frete: TStringField;
     InvoiceNumero_ROF: TStringField;
-    InvoiceValor_CoberturaCambial: TCurrencyField;
-    InvoiceItens: TFDQuery;
-    dsInvoiceItens: TDataSource;
-    InvoiceItensRegistro: TLargeintField;
-    InvoiceItensEmpresa: TStringField;
-    InvoiceItensInvoice: TStringField;
-    InvoiceItensCodigo_Mercadoria: TIntegerField;
-    InvoiceItensUnidade_Quantidade: TStringField;
-    InvoiceItensUnidade_Peso: TStringField;
-    InvoiceItensUnidade: TStringField;
-    InvoiceItensQuantidade: TFloatField;
-    InvoiceItensValor_Unitario: TFloatField;
-    InvoiceItensPeso_Liquido: TFloatField;
-    InvoiceItensPeso_Bruto: TFloatField;
-    InvoiceItensValor_UnitarioME: TFloatField;
-    InvoiceItensItem: TSmallintField;
-    InvoiceItensNCM: TStringField;
-    InvoiceItensImp_Exp: TStringField;
-    InvoiceItensFabricante: TSmallintField;
-    InvoiceItensPO: TStringField;
-    InvoiceItensVinculo_CompVend: TStringField;
-    InvoiceItensCertificado_MercoSulTipo: TStringField;
-    InvoiceItensCertificado_MercoSulNumero: TStringField;
-    InvoiceItensCertificado_MercoSulQtde: TFloatField;
-    Fichaitens: TUniPanel;
-    pFichaItem: TUniContainerPanel;
-    cQtde: TUniDBEdit;
-    cValor_UnitarioME: TUniDBEdit;
-    cProduto: TUniDBLookupComboBox;
-    cPeso_Liquido: TUniDBEdit;
-    cPeso_Bruto: TUniDBEdit;
-    cIndicador: TUniDBRadioGroup;
-    cCertNum: TUniDBEdit;
-    cCertTipo: TUniDBComboBox;
-    cCertQtde: TUniDBEdit;
-    UniPanel2: TUniPanel;
-    NavegaItens: TUniDBNavigator;
-    bAddItem: TUniSpeedButton;
-    bAltItem: TUniSpeedButton;
-    bExcItem: TUniSpeedButton;
-    bCancItem: TUniSpeedButton;
-    bSalvaItem: TUniSpeedButton;
-    GradeItens: TUniDBGrid;
-    Grade3: TUniDBGrid;
-    InvoiceItensDescricao: TStringField;
-    cInvoice: TUniDBEdit;
-    cEmpresa: TUniDBLookupComboBox;
-    InvoiceModalidade: TSmallintField;
-    cModalidade: TUniDBLookupComboBox;
-    InvoicePais_Aquisicao: TStringField;
-    UniPanel3: TUniPanel;
-    cTotalPesoLiquido: TUniFormattedNumberEdit;
-    cTotalPesoBruto: TUniFormattedNumberEdit;
-    cTotalFaturaME: TUniFormattedNumberEdit;
-    cTotalFaturaReal: TUniFormattedNumberEdit;
-    ItensLPCO: TFDQuery;
-    dsItensLPCO: TDataSource;
-    bItens: TUniButton;
-    bLPCO: TUniButton;
-    ItensLPCORegistro: TFDAutoIncField;
-    ItensLPCOInvoice: TStringField;
-    ItensLPCOCodigo_Mercadoria: TSmallintField;
-    ItensLPCOOrgao_Anuente: TSmallintField;
-    ItensLPCOLPCO: TIntegerField;
-    ItensLPCOOrgao_Nome: TStringField;
-    ItensLPCOLPCO_Numero: TStringField;
+    InvoiceValor_CoberturaCambial: TFMTBCDField;
+    InvoiceFUNDAP: TBooleanField;
+    InvoiceMultiModal: TBooleanField;
+    ItensRegistro: TLargeintField;
+    ItensEmpresa: TStringField;
+    ItensInvoice: TStringField;
+    ItensImp_Exp: TStringField;
+    ItensItem: TSmallintField;
+    ItensCodigo_Mercadoria: TIntegerField;
+    ItensUnidade_Quantidade: TStringField;
+    ItensUnidade_Peso: TStringField;
+    ItensUnidade: TStringField;
+    ItensQuantidade: TFMTBCDField;
+    ItensValor_Unitario: TFMTBCDField;
+    ItensPeso_Liquido: TFMTBCDField;
+    ItensPeso_Bruto: TFMTBCDField;
+    ItensValor_UnitarioME: TFMTBCDField;
+    ItensNCM: TStringField;
+    ItensFabricante: TSmallintField;
+    ItensPO: TStringField;
+    ItensVinculo_CompVend: TStringField;
+    ItensCertificado_MercoSulTipo: TStringField;
+    ItensCertificado_MercoSulNumero: TStringField;
+    ItensCertificado_MercoSulQtde: TFMTBCDField;
     procedure UniFrameCreate(Sender: TObject);
     procedure NavegaBeforeAction(Sender: TObject; Button: TNavigateBtn);
     procedure cExportadorExit(Sender: TObject);
@@ -295,6 +296,7 @@ type
     procedure bCancItemClick(Sender: TObject);
     procedure bExcItemClick(Sender: TObject);
     procedure bAltItemClick(Sender: TObject);
+    procedure cProcessoExit(Sender: TObject);
   private
     procedure PegaItens;
     procedure Totaliza;
@@ -315,7 +317,7 @@ procedure TfComexInvoice.bLPCOClick(Sender: TObject);
 var
   Frm: TfComexInvoiceLPCO;
 begin
-     Frm := TfComexInvoiceLPCO.Create(UniApplication, InvoiceItensInvoice.value, invoiceItensCodigo_Mercadoria.value);
+     Frm := TfComexInvoiceLPCO.Create(UniApplication, ItensInvoice.value, ItensCodigo_Mercadoria.value);
      Frm.ShowModal;
 end;
 
@@ -352,15 +354,12 @@ begin
      end;
      with Fornecedores do begin
           sql.Clear;
-          sql.Add('select Codigo, CNPJ, Nome from Destinatarios where Estado = ''EX'' order by Nome');
+          sql.Add('select Codigo, CNPJ, Nome from Destinatarios where Exportador = 1 order by Nome');
           Open;
      end;
      with Transportador do begin
           sql.Clear;
-          sql.Add('select Codigo, CNPJ, Nome');
-          sql.Add('from Destinatarios ');
-          sql.Add('where Transportador = 1');
-          sql.Add('order by Nome');
+          sql.Add('select Codigo, CNPJ, Nome from Destinatarios where Transportador = 1 order by Nome');
           Open;
      end;
      with Paises do begin
@@ -380,11 +379,10 @@ begin
      end;
      with Invoice do begin
           sql.Clear;
-          sql.Add('select * from Invoice where Imp_Exp = :pImpExp order by Numero');
-          ParamByName('pImpExp').value := 'I';
+          sql.Add('select * from Invoice where Imp_Exp = ''I'' order by Numero');
           Open;
      end;
-     with InvoiceItens do begin
+     with Itens do begin
           sql.Clear;
           sql.Add('select * from InvoiceItens order by Item');
           Open;
@@ -840,6 +838,16 @@ begin
 *)
 end;
 
+procedure TfComexInvoice.cProcessoExit(Sender: TObject);
+begin
+     with PO do begin
+          sql.Clear;
+          sql.Add('select Numero from PO where Processo = :pProc');
+          ParamByName('pProc').asstring := InvoiceProcesso.AsString;
+          Open;
+     end;
+end;
+
 procedure TfComexInvoice.cPOClick(Sender: TObject);
 begin
 (*
@@ -894,19 +902,19 @@ end;
 
 procedure TfComexInvoice.bAddItemClick(Sender: TObject);
 begin
-      with InvoiceItens do begin
-           try
-               LigaBotoesItens(false);
-               Append;
-                    InvoiceItensInvoice.Value          := InvoiceNumero.value;
-                    InvoiceItensEmpresa.Value          := InvoiceEmpresa.value;
-                    InvoiceItensVinculo_CompVend.value := 'NAO_HA_VINCULACAO';
-                    InvoiceItensImp_Exp.Value          := 'I';
-               cProduto.SetFocus;
-           except on E: Exception do
-               MessageDlgN('Falha desconhecida, não pode adicionar um novo registro!'+#13+E.Message, mtError, [mbOK]);
-           end;
-      end;
+     with Itens do begin
+          try
+              LigaBotoesItens(false);
+              Append;
+                   ItensInvoice.Value          := InvoiceNumero.value;
+                   ItensEmpresa.Value          := InvoiceEmpresa.value;
+                   ItensVinculo_CompVend.value := 'NAO_HA_VINCULACAO';
+                   ItensImp_Exp.Value          := 'I';
+              cProduto.SetFocus;
+          except on E: Exception do
+              MessageDlgN('Falha desconhecida, não pode adicionar um novo registro!'+#13+E.Message, mtError, [mbOK]);
+          end;
+     end;
 end;
 
 procedure TfComexInvoice.bAdicionarClick(Sender: TObject);
@@ -916,7 +924,7 @@ begin
                Pasta.ActivePageIndex := 1;
                LigaBotoes(false);
                Append;
-                    InvoicePais_Destino.Value := '1058';
+                    InvoicePais_Destino.Value := 1058;
                     InvoiceImp_Exp.Value      := 'I';
                     InvoiceEmpresa.Value      := UniMainModule.mEmpresaAtiva;
                     
@@ -931,7 +939,7 @@ procedure TfComexInvoice.bAltItemClick(Sender: TObject);
 begin
      try
          LigaBotoesItens(false);
-         InvoiceItens.Edit;
+         Itens.Edit;
          cProduto.setfocus;
      except on E: Exception do
          MessageDlgN('Falha desconhecida, não pode editar o registro corrente!'+#13+E.Message, mtError, [mbOK]);
@@ -940,8 +948,8 @@ end;
 
 procedure TfComexInvoice.bExcItemClick(Sender: TObject);
 begin
-     with InvoiceItens do begin
-          MessageDlg('Deseja realmente excluir este item?'+#13+#13+'Item: '+InvoiceItensItem.asstring, mtConfirmation,mbYesNo,
+     with Itens do begin
+          MessageDlg('Deseja realmente excluir este item?'+#13+#13+'Item: '+ItensItem.asstring, mtConfirmation,mbYesNo,
                      procedure(Comp:TComponent; ARes: Integer)
                      begin
                            if ARes = mrYes then begin
@@ -967,7 +975,7 @@ begin
                               try
                                  with ttmp do begin 
                                       sql.clear;
-                                      sql.add('delete from InvoiceItens where Empresa = :Empresa and Invoice = :Invoice');
+                                      sql.add('delete from Itens where Empresa = :Empresa and Invoice = :Invoice');
                                       parambyname('Empresa').value := InvoiceEmpresa.value;
                                       parambyname('Invoice').value := InvoiceNumero.value;
                                       execute;
@@ -985,7 +993,7 @@ end;
 
 procedure TfComexInvoice.bSalvaItemClick(Sender: TObject);
 begin
-      with InvoiceItens do begin              
+      with Itens do begin
            if CampoVazio(cProduto         , 'Produto')             then Abort;
            if CampoVazio(cQtde            , 'Quantidade')          then Abort;
            if CampoVazio(cValor_UnitarioME, 'Valor Unitario (ME)') then Abort;
@@ -1003,20 +1011,19 @@ begin
            end;
            
            try
-               // Gera o registro em caso de inclusão.
-               if State = dsInsert then begin
-                  InvoiceItensRegistro.value := GeraCodigo('InvoiceItens', 'Registro');
-               end;
-               with ttmp do begin 
+               {
+               with ttmp do begin
                     sql.clear;
                     sql.add('select isnull(max(Item), 0)+1 as Item from InvoiceItens where Empresa = :Empresa and Invoice = :Invoice');
                     parambyname('Empresa').value := InvoiceEmpresa.value;
                     parambyname('Invoice').value := InvoiceNumero.value;
                     open;
                end;
-               InvoiceItensItem.value    := ttmp.fieldbyname('Item').value;
-               InvoiceItensNCM.Value     := Produtos.fieldbyname('NCM').value;
-               InvoiceItensUnidade.Value := Produtos.fieldbyname('UM').value;
+               ItensItem.value    := ttmp.fieldbyname('Item').value;
+               }
+               ItensItem.value    := GeraItem('InvoiceItens', 'Item', 'Empresa = '+quotedstr(InvoiceEmpresa.AsString)+ ' and Invoice = '+quotedstr(INvoiceNumero.asstring));
+               ItensNCM.Value     := Produtos.fieldbyname('NCM').value;
+               ItensUnidade.Value := Produtos.fieldbyname('UM').value;
                Post;
 
                Totaliza;
@@ -1066,7 +1073,7 @@ begin
                        Parambyname('Data').value     := InvoiceData.value;
                        Parambyname('Forn').value     := InvoiceExportador.Value;
                        Parambyname('Cond').value     := InvoiceCondicao_Cambio.value;
-                       Parambyname('Total').value    := InvoiceTotal_FaturaME.value;
+                       Parambyname('Total').value    := InvoiceTotal_FaturaME.AsCurrency;
                        Parambyname('DataBL').value   := InvoiceData_BL.value;
                        Parambyname('DocCarga').value := InvoiceBL.value;
                        execute;
@@ -1097,7 +1104,7 @@ end;
 
 procedure TfComexInvoice.bCancItemClick(Sender: TObject);
 begin
-     InvoiceItens.Cancel;
+     Itens.Cancel;
      LigaBotoesitens(true);
 end;
 

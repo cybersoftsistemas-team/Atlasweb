@@ -133,7 +133,7 @@ object fCadDestinatarios: TfCadDestinatarios
     Height = 966
     Hint = ''
     BodyRTL = False
-    ActivePage = aLista
+    ActivePage = UniTabSheet1
     Align = alClient
     TabOrder = 1
     ScreenMask.Message = 'AGUARDE. . .'
@@ -337,7 +337,7 @@ object fCadDestinatarios: TfCadDestinatarios
           object cCodigo: TUniDBEdit
             Left = 21
             Top = 19
-            Width = 247
+            Width = 200
             Height = 25
             Hint = ''
             Enabled = False
@@ -365,7 +365,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 2
+            TabOrder = 3
             FieldLabel = 'Nome'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -383,7 +383,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 3
+            TabOrder = 4
             FieldLabel = 'Nome Fantasia'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -401,7 +401,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 4
+            TabOrder = 5
             FieldLabel = 'Rua'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -419,7 +419,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 5
+            TabOrder = 6
             FieldLabel = 'N'#250'mero'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -437,7 +437,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 6
+            TabOrder = 7
             FieldLabel = 'Complemento'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -455,7 +455,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 7
+            TabOrder = 8
             FieldLabel = 'Bairro'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -478,7 +478,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 8
+            TabOrder = 9
             Color = clWindow
             FieldLabel = 'Munic'#237'pio'
             FieldLabelWidth = 120
@@ -502,7 +502,7 @@ object fCadDestinatarios: TfCadDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
             AnyMatch = True
-            TabOrder = 9
+            TabOrder = 10
             Color = clWindow
             FieldLabel = 'Estado'
             FieldLabelWidth = 120
@@ -521,7 +521,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 10
+            TabOrder = 11
             FieldLabel = 'CEP'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -539,7 +539,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 11
+            TabOrder = 12
             FieldLabel = 'Telefone'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -557,7 +557,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 12
+            TabOrder = 13
             FieldLabel = 'Telefone'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -575,7 +575,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 13
+            TabOrder = 14
             FieldLabel = 'Contato'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
@@ -583,9 +583,9 @@ object fCadDestinatarios: TfCadDestinatarios
             BorderStyle = ubsInset
           end
           object cData_Cadastro: TUniDBDateTimePicker
-            Left = 273
-            Top = 20
-            Width = 243
+            Left = 396
+            Top = 19
+            Width = 188
             Height = 25
             Hint = ''
             ShowHint = True
@@ -594,12 +594,12 @@ object fCadDestinatarios: TfCadDestinatarios
             DateTime = 43643.000000000000000000
             DateFormat = 'dd/MM/yyyy'
             TimeFormat = 'HH:mm:ss'
-            TabOrder = 14
+            TabOrder = 15
             ParentFont = False
             Font.Style = [fsBold]
             BorderStyle = ubsInset
-            FieldLabel = 'Data do Cadastro'
-            FieldLabelWidth = 120
+            FieldLabel = 'Data Cadastro'
+            FieldLabelWidth = 80
             FieldLabelSeparator = ' '
           end
           object gPerfil: TUniGroupBox
@@ -610,7 +610,7 @@ object fCadDestinatarios: TfCadDestinatarios
             Hint = ''
             ShowHint = True
             Caption = 'Perfil / Caracter'#237'sticas'
-            TabOrder = 15
+            TabOrder = 16
             ClientEvents.UniEvents.Strings = (
               
                 'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
@@ -1056,7 +1056,7 @@ object fCadDestinatarios: TfCadDestinatarios
             Hint = ''
             ShowHint = True
             Caption = 'Registros / Inscri'#231#245'es (Pessoa Juridica)'
-            TabOrder = 16
+            TabOrder = 17
             ClientEvents.UniEvents.Strings = (
               
                 'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
@@ -1225,7 +1225,7 @@ object fCadDestinatarios: TfCadDestinatarios
             Hint = ''
             ShowHint = True
             Caption = 'Org'#227'o P'#250'blico'
-            TabOrder = 17
+            TabOrder = 18
             ClientEvents.UniEvents.Strings = (
               
                 'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
@@ -1307,7 +1307,7 @@ object fCadDestinatarios: TfCadDestinatarios
             BorderStyle = ubsInset
             DataField = 'Pais'
             DataSource = dsDestinatarios
-            TabOrder = 18
+            TabOrder = 19
             Color = clWindow
             FieldLabel = 'Pa'#237's'
             FieldLabelWidth = 120
@@ -1330,7 +1330,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 19
+            TabOrder = 20
             Color = clWindow
             FieldLabel = 'Ramo de Atividade'
             FieldLabelWidth = 120
@@ -1353,7 +1353,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
-            TabOrder = 20
+            TabOrder = 21
             Color = clWindow
             FieldLabel = 'Tipo de Produto'
             FieldLabelWidth = 120
@@ -1368,7 +1368,7 @@ object fCadDestinatarios: TfCadDestinatarios
             Hint = ''
             ShowHint = True
             Caption = 'Registros / Inscri'#231#245'es (Pessoa F'#237'sica)'
-            TabOrder = 21
+            TabOrder = 22
             ClientEvents.UniEvents.Strings = (
               
                 'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
@@ -1427,6 +1427,25 @@ object fCadDestinatarios: TfCadDestinatarios
               SelectOnFocus = True
               BorderStyle = ubsInset
             end
+          end
+          object UniDBEdit26: TUniDBEdit
+            Left = 225
+            Top = 19
+            Width = 167
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Codigo_Ref'
+            DataSource = dsDestinatarios
+            ParentFont = False
+            Font.Style = [fsBold]
+            TabOrder = 2
+            FieldLabel = 'Ref.Cliente'
+            FieldLabelWidth = 60
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChangeValue = cCodigoChangeValue
           end
         end
       end
@@ -4975,63 +4994,63 @@ object fCadDestinatarios: TfCadDestinatarios
   end
   object dsDestinatarios: TDataSource
     DataSet = Destinatarios
-    Left = 120
+    Left = 128
     Top = 71
   end
   object dsClassDupl: TDataSource
     DataSet = ClassDupl
-    Left = 120
-    Top = 114
+    Left = 128
+    Top = 124
   end
   object dsDesoneracao: TDataSource
     DataSet = Desoneracao
-    Left = 120
-    Top = 158
+    Left = 128
+    Top = 177
   end
   object dsEstados: TDataSource
     DataSet = Estados
-    Left = 120
-    Top = 202
+    Left = 128
+    Top = 230
   end
   object dsMunicipios: TDataSource
     DataSet = Municipios
-    Left = 120
-    Top = 246
+    Left = 128
+    Top = 283
   end
   object dsPaises: TDataSource
     DataSet = Paises
-    Left = 120
-    Top = 293
+    Left = 128
+    Top = 337
   end
   object dsPlanoContas: TDataSource
     DataSet = PlanoContas
-    Left = 120
-    Top = 338
+    Left = 128
+    Top = 391
   end
   object dsRamo: TDataSource
     DataSet = Ramo
-    Left = 120
-    Top = 383
+    Left = 128
+    Top = 445
   end
   object dsModalImp: TDataSource
     DataSet = ModalImp
-    Left = 120
-    Top = 429
+    Left = 128
+    Top = 498
   end
   object dsIndicadorIE: TDataSource
     DataSet = IndicadorIE
-    Left = 120
-    Top = 476
+    Left = 128
+    Top = 553
   end
   object dsTipoProduto: TDataSource
     DataSet = TipoProduto
-    Left = 120
-    Top = 521
+    Left = 128
+    Top = 606
   end
   object dsRegioes: TDataSource
     DataSet = Regioes
-    Left = 120
-    Top = 567
+    Left = 128
+    Top = 660
   end
   object Destinatarios: TFDQuery
     BeforePost = DestinatariosBeforePost
@@ -5054,7 +5073,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM Estados')
     Left = 40
-    Top = 204
+    Top = 230
   end
   object ClassDupl: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5063,7 +5082,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM ClassificacaoDuplicata')
     Left = 40
-    Top = 114
+    Top = 124
   end
   object Municipios: TFDQuery
     Filtered = True
@@ -5078,7 +5097,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM Municipios')
     Left = 40
-    Top = 247
+    Top = 283
   end
   object Paises: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5087,7 +5106,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM Paises')
     Left = 40
-    Top = 291
+    Top = 337
   end
   object Desoneracao: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5096,7 +5115,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM Desoneracao')
     Left = 40
-    Top = 159
+    Top = 177
   end
   object PlanoContas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5108,7 +5127,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM PlanoContas')
     Left = 40
-    Top = 338
+    Top = 391
   end
   object Ramo: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5117,7 +5136,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM RamoAtividade')
     Left = 40
-    Top = 383
+    Top = 445
   end
   object ModalImp: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5126,7 +5145,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM ModalidadeImportacao')
     Left = 40
-    Top = 428
+    Top = 498
   end
   object IndicadorIE: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5135,7 +5154,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM IndicadorIE')
     Left = 40
-    Top = 475
+    Top = 553
   end
   object Regioes: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5144,7 +5163,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM Regioes')
     Left = 40
-    Top = 566
+    Top = 660
   end
   object TipoProduto: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5153,7 +5172,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM TipoProduto')
     Left = 40
-    Top = 520
+    Top = 606
   end
   object Pedidos: TFDQuery
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
@@ -5161,7 +5180,7 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM Pedidos ORDER BY Pedido')
     Left = 39
-    Top = 666
+    Top = 766
   end
   object Notas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5169,8 +5188,8 @@ object fCadDestinatarios: TfCadDestinatarios
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM NotasFiscais ORDER BY Chave')
-    Left = 191
-    Top = 79
+    Left = 199
+    Top = 71
   end
   object OrigemContas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5178,8 +5197,8 @@ object fCadDestinatarios: TfCadDestinatarios
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM OrigemContas')
-    Left = 120
-    Top = 667
+    Left = 128
+    Top = 766
   end
   object Empresas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -5188,12 +5207,12 @@ object fCadDestinatarios: TfCadDestinatarios
     SQL.Strings = (
       'SELECT * FROM Notas ORDER BY NFe_Chave')
     Left = 39
-    Top = 616
+    Top = 713
   end
   object dsEmrpesas: TDataSource
     DataSet = Regioes
-    Left = 120
-    Top = 616
+    Left = 128
+    Top = 713
   end
   object UniScreenMask1: TUniScreenMask
     AttachedControl = Navega
@@ -5221,7 +5240,7 @@ object fCadDestinatarios: TfCadDestinatarios
       'SELECT * '
       'FROM DestinatariosModalidades dm')
     Left = 40
-    Top = 716
+    Top = 820
     object DestModalDestinatario: TIntegerField
       FieldName = 'Destinatario'
       Origin = 'Destinatario'
@@ -5273,7 +5292,7 @@ object fCadDestinatarios: TfCadDestinatarios
   end
   object dsDestModal: TDataSource
     DataSet = DestModal
-    Left = 120
-    Top = 717
+    Left = 128
+    Top = 820
   end
 end

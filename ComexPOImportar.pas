@@ -3,13 +3,11 @@ unit ComexPOImportar;
 interface
 
 uses
-  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms, uniGUITypes, uniGUIAbstractClasses, uniGUIClasses, comObj,
-  uniGUIFrame, UniPageControl, uniDBGrid, uniPanel, uniDBLookUpComboBox, uniDBCheckBox, uniScrollBox, uniSpeedButton, uniDateTimePicker,
-  REST.Authenticator.OAuth, REST.Types, REST.Client, REST.Response.Adapter, System.JSON, MaskUtils, uniGUIForm, uniDBDateTimePicker, uniButton, uniBitBtn, uniDBNavigator, 
-  uniEdit, uniDBEdit, uniDBMemo, uniBasicGrid, uniGUIBaseClasses, uniComboBox, UniGroupBox, uniSpinEdit, unimToggle, FireDAC.Comp.Client, Funcoes, Data.DB, uniSweetAlert, 
-  FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, 
-  Data.Bind.Components, Data.Bind.ObjectScope, Vcl.Menus, uniMainMenu, FireDAC.Comp.DataSet, Datasnap.DBClient, uniMemo, uniStringGrid, uniCheckBox, uniProgressBar, 
-  uniFileUpload, uniScreenMask, uniMultiItem, uniDBComboBox, uniListBox, System.Net.URLClient, System.Net.HttpClient, REST.Authenticator.OAuth.WebForm.Win;
+  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms, uniGUITypes, uniGUIAbstractClasses, uniGUIClasses, comObj, UniPageControl, uniDBGrid, uniPanel,
+  uniSpeedButton, REST.Authenticator.OAuth, REST.Client, REST.Response.Adapter, System.JSON, MaskUtils, uniGUIForm, uniButton, uniEdit, uniBasicGrid, uniGUIBaseClasses,
+  uniComboBox, uniSpinEdit, FireDAC.Comp.Client, Data.DB, uniSweetAlert, FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS,
+  FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, Vcl.Menus, uniMainMenu, FireDAC.Comp.DataSet, Datasnap.DBClient, uniMemo, uniStringGrid, uniProgressBar,
+  uniFileUpload, uniScreenMask, uniListBox, System.IOUtils, REST.Types, REST.Authenticator.OAuth.WebForm.Win, Data.Bind.Components, Data.Bind.ObjectScope, uniMultiItem, uniCheckBox, uniBitBtn;
 
 type
   THackControl = class(TUniControl);
@@ -145,14 +143,11 @@ type
     tPlanCliOrgao_AnuenteExp: TSmallintField;
     tPlanCliFornecedor_Nome: TStringField;
     cApagarPO: TUniCheckBox;
-    tProd: TFDQuery;
-    tReg: TFDQuery;
-    tCampos: TFDQuery;
+    tmp: TFDQuery;
     bImportarCli: TUniButton;
     blayout: TUniButton;
     LayImp: TFDQuery;
     dsLayInp: TDataSource;
-    tCodigo: TFDQuery;
     dstNCM: TDataSource;
     vConv: TRESTResponseDataSetAdapter;
     tNCM: TFDMemTable;
@@ -175,7 +170,7 @@ type
     RAutentica: TOAuth2Authenticator;
     tNCMLI: TBooleanField;
     TabSheet3: TUniTabSheet;
-    Memo1: TUniMemo;
+    cLog: TUniMemo;
     LayoutImportacao: TFDQuery;
     NCM: TFDQuery;
     POItens: TFDQuery;
@@ -197,13 +192,11 @@ type
     dsEComm: TDataSource;
     bSair: TUniSpeedButton;
     cArqPO: TUniEdit;
-    UniScreenMask1: TUniScreenMask;
     UniFileUpload1: TUniFileUpload;
     UniPanel1: TUniPanel;
     cArqProd: TUniEdit;
     bArqProd: TUniFileUploadButton;
     cLinhaIniCli: TUniSpinEdit;
-    cApagarCli: TUniCheckBox;
     cCodigo: TUniCheckBox;
     cLinhaFimCli: TUniSpinEdit;
     UniPanel2: TUniPanel;
@@ -213,9 +206,8 @@ type
     UniPanel4: TUniPanel;
     bAdicionar: TUniSpeedButton;
     bExcluir: TUniSpeedButton;
-    DBGrid1: TUniDBGrid;
-    cLog: TUniMemo;
-    procedure cArquivoPOChange(Sender: TObject);
+    GradeProd: TUniDBGrid;
+    cApagarCli: TUniCheckBox;
     procedure cApagarPOClick(Sender: TObject);
     procedure bImportarCliClick(Sender: TObject);
     procedure cApagarCliClick(Sender: TObject);
@@ -226,7 +218,6 @@ type
 //    procedure LigaBotoes(Estado:boolean);
 //    procedure bSalvarClick(Sender: TObject);
     procedure bExcluirClick(Sender: TObject);
-    procedure UniFrameDestroy(Sender: TObject);
     procedure bAdicionarClick(Sender: TObject);
 //    procedure bEditarClick(Sender: TObject);
     procedure bFecharClick(Sender: TObject);
@@ -249,22 +240,24 @@ type
     function BuscaJson(NCM: string): boolean;
     procedure AbrirPlanilha(AStream: TStream);
     procedure LerExcelParaGrid(const Arquivo: string; Grid: TuniStringGrid);
-    procedure UniFormActivate(Sender: TObject);
     procedure cCamposDblClick(Sender: TObject);
+    procedure UniFormCreate(Sender: TObject);
   private
     { Private declarations }
 //    procedure AbrePlanilhaPO;
     FMenuCampos: TUniPopupMenu;
+    procedure LimpaCampos;
   public
     Excel: Variant;
     mColuna: integer;
+    mRegistro, mExport: Integer;
   end;
 
 function fComexPOImportar: TfComexPOImportar;
 
 implementation
 
-uses MainModule, Main, ServerModule;
+uses MainModule, Main, ServerModule, AtlasLeitorXLSX, Funcoes;
 
 {$R *.dfm}
 
@@ -275,100 +268,54 @@ end;
 
 procedure TfComexPOImportar.UniFileUpload1Completed(Sender: TObject; AStream: TFileStream);
 var
-  Arquivo : string;
+  Arquivo: string;
 begin
-  Arquivo := UniServerModule.FilesFolderPath + UniFileUpload1.FileName;
-  AStream.Position := 0;
-  with TFileStream.Create(Arquivo, fmCreate) do
-     try
-       CopyFrom(AStream, 0);
-     finally
-       Free;
-     end;
-
+    Arquivo := UniServerModule.FilesFolderPath + UniFileUpload1.FileName;
+    AStream.Position := 0;
+    with TFileStream.Create(Arquivo, fmCreate) do begin
+         try
+            CopyFrom(AStream, 0);
+         finally
+            Free;
+         end;
+    end;
 end;
 
-procedure TfComexPOImportar.UniFormActivate(Sender: TObject);
+procedure TfComexPOImportar.UniFormCreate(Sender: TObject);
 var
   i:integer;
 begin
-      Pasta.ActivePageIndex := 0;
-      clog.Clear;
-      cCampos.text := '';
-      with POItens do begin
-           open;
-           for i := 0 to pred(FieldCount) do begin
-               cCampos.Items.Add(fields[i].FieldName);
-           end;
-      end;
-      // Purchase order.
-      with tPlanPO do begin
-           close;
-           CreateDataSet;
-           Open;
-      end;
-      // Produtos do Clientes.
-      cLinhaIniCli.value := 3;
-      cLinhaFimCli.value := 5;
-      with tPlanCli do begin
-           close;
-           CreateDataSet;
-           Open;
-      end;
-      with LayImp do begin
-           sql.Clear;
-           sql.Add('select * from LayoutImportacao');
-           sql.Add('where  Tabela = ''POItens'' ');
-           sql.Add('order  BY Coluna');
-           //sql.SaveToFile('c:\temp\Importa_Excel.sql');
-           Open;
-      end;
-end;
-
-procedure TfComexPOImportar.LerExcelParaGrid(const Arquivo: string; Grid: TuniStringGrid);
-var
-   Excel 
-  ,Workbook
-  ,Sheet: OleVariant;
-   Dados: Variant;
-   Linha
-  ,Coluna
-  ,UltLinha
-  ,UltColuna: Integer;
-begin
-     Excel := CreateOleObject('Excel.Application');
-     try
-        Excel.Visible       := False;
-        Excel.DisplayAlerts := False;
-        Workbook            := Excel.WorkBooks.Open(Arquivo);
-        Sheet               := Workbook.WorkSheets[1];
-        UltLinha            := Sheet.UsedRange.Rows.Count;
-        UltColuna           := Sheet.UsedRange.Columns.Count;
-        Dados               := Sheet.UsedRange.Value;
-        Grid.ColCount       := UltColuna;
-        Grid.RowCount       := UltLinha;
-        for Linha := (cLinhaIniCli.value+1) to UltLinha do begin
-            for Coluna := 1 to UltColuna do begin
-                Grid.Cells[Coluna-1, Linha-cLinhaIniCli.value] := VarToStr(Dados[Linha, Coluna]);
-            end;
-        end;
-        Workbook.Close(False);
-     finally
-        Excel.Quit;
-        Excel := Unassigned;
+     Pasta.ActivePageIndex := 0;
+     clog.Clear;
+     cCampos.text := '';
+     with POItens do begin
+          open;
+          for i := 0 to pred(FieldCount) do begin
+              cCampos.Items.Add(fields[i].FieldName);
+          end;
      end;
-end;
-
-procedure TfComexPOImportar.cArquivoPOChange(Sender: TObject);
-begin
-(*
-      if Trim(cArquivoPO.Text) <> '' then begin
-         Screen.Cursor := crAppStart;
-         AbrePlanilhaProd;
-         bImportarPO.Enabled := tPlanPO.RecordCount > 0 ;
-         Screen.Cursor := crDefault;
-      end;
-*)
+     // Purchase order.
+     with tPlanPO do begin
+          close;
+          CreateDataSet;
+          Open;
+     end;
+     // Produtos do Clientes.
+     with tPlanCli do begin
+          close;
+          CreateDataSet;
+          Open;
+     end;
+     with LayImp do begin
+          sql.Clear;
+          sql.Add('select * from LayoutImportacao');
+          sql.Add('where Tabela = ''POItens'' ');
+          sql.Add('order by Coluna');
+          //sql.SaveToFile('c:\temp\Importa_Excel.sql');
+          Open;
+          cLinhaIniCli.value := fieldbyname('LinhaIni').asinteger;
+          cLinhaFimCli.value := fieldbyname('LinhaFim').asinteger;
+     end;
 end;
 
 procedure TfComexPOImportar.cArquivoPOCompleted(Sender: TObject; AStream: TFileStream);
@@ -387,13 +334,6 @@ begin
      if cLinhaFimPO.Value < cLinhaIniPO.value then begin
         cLinhaFimPO.value := cLinhaIniPO.Value;
      end;
-end;
-
-procedure TfComexPOImportar.bArqProdCompleted(Sender: TObject; AStream: TFileStream);
-begin
-      cArqProd.text := UniServerModule.FilesFolderPath + bArqProd.FileName;
-      LerExcelParaGrid(cArqProd.text, Grade);
-      cCampos.Enabled := true;
 end;
 
 procedure TfComexPOImportar.AbrirPlanilha(AStream: TStream);
@@ -436,61 +376,6 @@ begin
 end;
 
 // Carrega os dados da planilha do EXCEL.
-(*
-procedure TfComexPOImportar.AbrePlanilhaProd;
-var
-   mLin,mItem: integer;
-   mdir: string;
-begin
-      mDir               := UniServerModule.FilesFolderPath + bArqProd.FileName;
-{
-      Progresso.Visible  := true;
-      Progresso.Position := 0;
-
-  mDir := 'C:\Projetos\Atlasweb\files\Produtos.xlsx';
-  if not FileExists(mDir) then begin
-    ShowMessage('Arquivo não encontrado');
-    Exit;
-  end;
-
-  mPlan := CreateOleObject('Excel.Application');
-  mPlan.Visible := True;
-  mPlan.WorkBooks.Open(mDir);
-}
-//      mPlan              := CreateOleObject('Excel.Application');
-//      mPlan.Visible      := false;
-//      mPlan.WorkBooks.Open(mDir);
-
-      mItem := 1;
-
-      tPlanPO.Open;
-      tPlanPO.EmptyDataSet;
-
-      for mLin := cLinhaIniPO.value to cLinhaFimPO.value do begin
-          tPlanPO.append;
-                  tPlanPOItem.value              := mItem;
-                  tPlanPOCodigo_Mercadoria.value := Excel.Cells.Item[mLin, 1].value;
-                  tPlanPODescricao.value         := Excel.Cells.Item[mLin, 2].value;
-                  tPlanPONCM.value               := Excel.Cells.Item[mLin, 7].value;
-                  tPlanPOPackage_Type.value      := Excel.Cells.Item[mLin, 8].value;
-                  tPlanPOQty_Pkgs.value          := Excel.Cells.Item[mLin,10].value;
-                  tPlanPONet_Qty.value           := Excel.Cells.Item[mLin,12].value;
-                  tPlanPOUnidade.value           := Excel.Cells.Item[mLin,14].value;
-                  tPlanPOTotal_Qty.value         := Excel.Cells.Item[mLin,15].value;
-                  tPlanPOUnit_Price.value        := Excel.Cells.Item[mLin,16].value;
-                  tPlanPOTotal.value             := Excel.Cells.Item[mLin,17].value;
-          tPlanPO.post;
-          
-          inc(mItem);
-          Progresso.Position := Progresso.Position + 1;
-          Application.ProcessMessages;
-      end;
-      Progresso.Visible := false;
-      Excel.Quit;
-end;
-*)
-
-// Carrega os dados da planilha do EXCEL.
 procedure TfComexPOImportar.AbrePlanilhaProd;
 var
    mLin: integer;
@@ -509,7 +394,7 @@ begin
                   if trim(Excel.Cells.Item[mLin, 5].value) = '' then 
                      break;
 
-                  with tProd do begin
+                  with tmp do begin
                        if trim(Excel.Cells.Item[mLin, 02].value) <> '' then begin
                           sql.Clear;
                           sql.Add('select Codigo from Produtos where Codigo_Fabricante = '+Excel.Cells.Item[mLin, 02].value);
@@ -521,8 +406,8 @@ begin
                        end;
                   end;
                   append;
-                       if tprod.RecordCount > 0 then begin
-                          fieldbyname('Codigo').Value := tProd.FieldByName('Codigo').asinteger;
+                       if tmp.RecordCount > 0 then begin
+                          fieldbyname('Codigo').Value := tmp.FieldByName('Codigo').asinteger;
                        end else begin
                           fieldbyname('Codigo').Value := Excel.Cells.Item[mLin, 01].value;
                        end;
@@ -577,8 +462,8 @@ begin
             ShowMessage('Erro ao abrir Excel: ' + E.Message);
          end;
       end;
-      //Progresso.Visible := false;
-      
+      Progresso.Visible := false;
+
       Excel.Quit;
 end;
 
@@ -592,7 +477,7 @@ begin
            if RecordCount > 0 then begin
               while not Eof do begin
                     Grade.Cells[fieldbyname('Coluna').asinteger, 0] := fieldbyname('Campo').AsString;
-clog.lines.add(fieldbyname('Campo').AsString);
+//clog.lines.add(fieldbyname('Campo').AsString);
                     next;
               end;
            end;
@@ -605,18 +490,12 @@ end;
 
 procedure TfComexPOImportar.bImportarCliClick(Sender: TObject);
 begin
-(*
-      if MessageDlg('Deseja realmente importar estes itens para o PO?', mtConfirmation, [mbYes, mbNo], 0) = mryes then begin
-         ImportarCli;
-      end;
-*)
+     ImportarCli;
 end;
 
 procedure TfComexPOImportar.blayoutClick(Sender: TObject);
 begin
-(*
      SalvaLayout;
-*)
 end;
 
 procedure TfComexPOImportar.ImportarPO;
@@ -695,225 +574,185 @@ end;
 
 procedure TfComexPOImportar.ImportarCli;
 Var
-    mLin,
-    i,
-    mCol: Integer;
-    mDesc,
-    erro,
-    mCodigo: String;
-//    js: TMemo;
-    mPISNFE,
-    mPISNFs,
-    mCOFINSNFE,
-    mCOFINSNFS: real;
+   mLin
+  ,i
+  ,mCol
+  ,mCodMoe
+  ,mCodExp: Integer;
+   erro
+  ,mExp
+  ,mMoe: String;
+//   mPISNFE,
+//   mPISNFs,
+//   mCOFINSNFE,
+//   mCOFINSNFS: real;
 begin
-(*
-      //Processo_POImportaItens.Enabled := false;
-      Progresso.Max      := Grade.RowCount-cLinhaIniCli.AsInteger;
-      Progresso.Position := 0;
+     bImportarCli.Enabled := false;
 
-   begin
-          sql.Clear;
-          sql.Add('select reg  = (select isnull(max(Registro), 0)+1 from POiIens)');
-          sql.Add('      ,Item = (select isnull(max(Item), 0)+1     from POItens where PO = '+QuotedStr(PO.FieldByName('Numero').AsString)+')');
-
-           if cApagarCli.Checked then begin
-             sql.Clear;
-             sql.Add('delete from POItens where PO = :pPO');
-             ParamByName('pPO').AsString := PONumero.AsString;
-             Execute;
-             sql.Clear;
-             sql.Add('select * from POItens where PO = :pPO');
-             ParamByName('pPO').AsString := PONumero.AsString;
-           end;
-
-           // Cadastra ou Modifica o produto caso não exista.
-           for mLin := 2 to pred(Grade.RowCount) do begin
-               if Grade.Cells[PegaColuna('Descricao'), mLin] <> '' then begin;
-                  // Fazer busca do "NCM" no site da "Infoconsult/ F5 / Tecwin / TECWEB / IOB"...
-                  if BuscaJson(Grade.Cells[PegaColuna('NCM'), mLin]) then begin
-                     // Cadastra a NCM casa não exista no banco de dados ou atualiza se ja existe.
-                     with NCM do begin
-                          // Busca as aliquotas de pis e cofins da saida na tabela de pis e cofins.
-                          with Majoracao do begin
-                               sql.Clear;
-                               sql.Add('select *');
-                               sql.Add('from Majoracao');
-                               sql.Add('where Descricao = ''PIS'' ');
-                               sql.Add('and Tipo = ''M'' ');
-                               sql.Add('and Modalidade = :pModal');
-                               sql.Add('and Majorada = :pMaj');
-                               sql.Add('and Regime_Apuracao = :pReg ');
-                               ParamByName('pMaj').AsFloat     := tNCM.Fieldbyname('PIS').asfloat;
-                               ParamByName('pModal').AsInteger := PO.FieldByName('Modalidade_Importacao').Value;
-                               ParamByName('pReg').AsString    := EmpresasRegime.AsString;
-                               open;
-                               mPISNFE := FieldByName('Entrada').AsFloat;
-                               mPISNFS := FieldByName('Saida').AsFloat;
-
-                               sql.Clear;
-                               sql.Add('select *');
-                               sql.Add('from Majoracao');
-                               sql.Add('where Descricao = ''COFINS'' ');
-                               sql.Add('and Tipo = ''M'' ');
-                               sql.Add('and Modalidade = :pModal');
-                               sql.Add('and Majorada = :pMaj');
-                               sql.Add('and Regime_Apuracao = :pReg ');
-                               ParamByName('pMaj').AsFloat     := tNCM.Fieldbyname('COFINS').asfloat;
-                               ParamByName('pModal').AsInteger := PO.FieldByName('Modalidade_Importacao').Value;
-                               ParamByName('pReg').AsString    := EmpresasRegime.AsString;
-                               open;
-                               mCOFINSNFE := FieldByName('Entrada').AsFloat;
-                               mCOFINSNFS := FieldByName('Saida').AsFloat;
-                          end;
-
-                          sql.Clear;
-                          sql.Add('select * from NCM where NCM = :pNCM');
-                          ParamByName('pNCM').asstring := tNCM.FieldByName('NCM').AsString;
-                          open;
-                          if RecordCount = 0 then begin
-                             append;
-                                 fieldbyName('NCM').value := tNCM.FieldByName('NCM').AsString;
-                          end else begin
-                             edit;
-                          end;
-                                 fieldbyName('Produto').value           := tNCM.Fieldbyname('Texto').AsString;
-                                 fieldbyName('Unidade').value           := tNCM.Fieldbyname('UM').AsString;
-                                 fieldbyName('Enquadramento_IPI').value := '999';
-                                 fieldbyName('Genero').value            := copy(tNCM.fieldbyname('NCM').AsString, 1, 2);
-                                 fieldbyName('DNF').value               := false;
-                                 fieldbyName('CodigoTrib_TabA').value   := 1;
-                                 fieldbyName('II').value                := tNCM.Fieldbyname('II').asfloat;
-                                 fieldbyName('IPI').value               := tNCM.Fieldbyname('IPI').asfloat;
-                                 fieldbyName('IPI_Valor').value         := 0;
-                                 fieldbyName('PIS').value               := tNCM.Fieldbyname('PIS').asfloat;
-                                 fieldbyName('PIS_Nota').value          := mPISNFE;
-                                 fieldbyName('PIS_NotaSaida').value     := mPISNFS;
-                                 fieldbyName('COFINS').value            := tNCM.Fieldbyname('COFINS').asfloat;
-                                 fieldbyName('COFINS_Nota').value       := mCOFINSNFE;
-                                 fieldbyName('COFINS_NotaSaida').value  := mCOFINSNFS;
-                                 fieldbyName('Custo_Seletivo').value    := 0;
-                                 fieldbyName('PIS_Reducao').value       := 0;
-                                 fieldbyName('COFINS_Reducao').value    := 0;
-                                 fieldbyName('CodigoTrib_TabA2').value  := 0;
-                                 fieldbyName('ICMS_Imune').value        := 0;
-                                 fieldbyName('FCP').value               := 0;
-                                 fieldbyName('MVA_NaoReducao').value    := 0;
-                                 fieldbyName('CodigoTrib_TabA3').value  := 2;
-                                 fieldbyName('NALADI').value            := 0;
-                                 fieldbyName('Destaque').value          := 0;
-                                 fieldbyName('CEST').value              := 0;
-                             post
-                     end;
-
-                     // Cadastra o Produto casa não exista no banco de dados ou atualiza se ja existe.
-                     with Produtos do begin
-                          if trim(ApenasNumeros(Grade.Cells[PegaColuna('Codigo_Mercadoria'), mLin])) <> '' then begin
-                             sql.Clear;
-                             sql.Add('select * from produtos where Codigo = :pCod');
-                             paramByName('pCod').AsInteger := strtoint(trim(ApenasNumeros(Grade.Cells[PegaColuna('Codigo_Mercadoria'), mLin])));
-                             open;
-                             Edit;
-                          end else begin
-                             sql.Clear;
-                             sql.Add('select * from produtos where Codigo_Fabricante = :pCod');
-                             paramByName('pCod').Asstring := trim(Grade.Cells[PegaColuna('Codigo_Fabricante'), mLin]);
-                             open;
-                             if RecordCount <> 0 then begin
-                                Edit;
-                             end else begin
-     with tCodigo do begin
-                               sql.Clear;
-                               sql.Add('select isnull(max(Codigo),0)+1 as Codigo from Produtos');
-                               Open;
+     // Deleta os itens existentes caso selecionado.
+     if cApagarCli.Checked then begin
+        with tmp do begin
+             sql.clear;
+             sql.add('delete from POItens where Registro_PO = :pPO');
+             parambyname('pPO').value := mRegistro;
+             execsql;
+        end;
      end;
-                                Append;
-                                FieldByName('Codigo').value  :=FieldByName('Codigo').AsInteger;
-                             end;
-                          end;
 
-                              FieldByName('Codigo_Fabricante').value  := trim(Grade.Cells[PegaColuna('Codigo_Fabricante'), mLin]);
-                              FieldByName('NCM').value                := tNCM.FieldByName('NCM').value;
-                              FieldByName('Peso_Liquido').value       := 0;
-                              FieldByName('Peso_Bruto').value         := 0;
-                              FieldByName('Descricao').value          := iif( PegaColuna('Descricao') <> -1, Trim(Grade.Cells[PegaColuna('Descricao'), mLin]), '');
-                              FieldByName('Descricao_Reduzida').value := iif( PegaColuna('Descricao') <> -1, copy(Trim(Grade.Cells[PegaColuna('Descricao'), mLin]), 1, 60), '');
-                              FieldByName('Descricao_Ingles').value   := '';
-                              FieldByName('GTIN').value               := 'SEM GTIN';
-                              FieldByName('GTIN_Unidade').value       := 'SEM GTIN';
-                              FieldByName('Quantidade_Unidade').value := 1;
-                              FieldByName('Quantidade_Volumes').value := 1;
-                              FieldByName('Origem').value             := 'I';
-                              FieldByName('Selecionado').value        := false;
-                              FieldByName('Reciclavel').value         := false;
-                              FieldByName('Desativado').value         := false;
-                              FieldByName('Custo_Seletivo').value     := false;
-                              FieldByName('FCP').value                := false;
-                              FieldByName('Producao_Nacional').value  := false;
-                              FieldByName('Materia_Prima').value      := false;
-                              FieldByName('Servico').value            := false;
-                              FieldByName('Unidade').value            := tNCM.FieldByName('UM').Value;
-                              FieldByName('Unidade_Origem').value     := tNCM.FieldByName('UM').Value;
-                              FieldByName('Aliquota_IPI').value       := tNCM.FieldByName('IPI').value;
-                              FieldByName('Aliquota_II').value        := tNCM.FieldByName('II').value;
-                              FieldByName('Aliquota_PIS').value       := tNCM.FieldByName('PIS').value;
-                              FieldByName('PIS_Nota').value           := mPISNFE;
-                              FieldByName('PIS_NotaSaida').value      := mPISNFS;
-                              FieldByName('Aliquota_COFINS').value    := tNCM.FieldByName('COFINS').value;
-                              FieldByName('COFINS_Nota').value        := mCOFINSNFE;
-                              FieldByName('COFINS_NotaSaida').value   := mCOFINSNFS;
-                              FieldByName('Dumping').value            := tNCM.FieldByName('AntD').asboolean;
-                              FieldByName('Requer_LI').value          := tNCM.FieldByName('LI').asboolean;
-                          post;
-                     end;
+     // Produtos
+     with Produtos do begin
+          sql.clear;
+          sql.Add('select Codigo');
+          sql.add('      ,Codigo_Fabricante');
+          sql.add('      ,Fabricante');
+          sql.Add('      ,NCM');
+          sql.Add('      ,Peso_Liquido');
+          sql.Add('      ,Peso_Bruto');
+          sql.Add('      ,Descricao');
+          sql.Add('      ,Descricao_Reduzida');
+          sql.Add('      ,Descricao_Ingles');
+          sql.Add('      ,GTIN_Caixa');
+          sql.Add('      ,GTIN_Unidade');
+          sql.Add('      ,Quantidade_Unidade');
+          sql.Add('      ,Quantidade_Volumes');
+          sql.Add('      ,Origem');
+          sql.Add('      ,Selecionado');
+          sql.Add('      ,Reciclavel');
+          sql.Add('      ,Desativado');
+          sql.Add('      ,Custo_Seletivo');
+          sql.Add('      ,FCP');
+          sql.Add('      ,Producao_Nacional');
+          sql.Add('      ,Materia_Prima');
+          sql.Add('      ,Servico');
+          sql.Add('      ,UM');
+          sql.Add('      ,UM_Origem');
+          sql.Add('      ,Aliquota_IPI');
+          sql.Add('      ,Aliquota_II');
+          sql.Add('      ,Aliquota_PIS');
+          sql.Add('      ,Aliquota_COFINS');
+          sql.Add('      ,Dumping');
+          sql.Add('      ,Requer_LI');
+          sql.Add('from produtos');
+          sql.add('where Codigo_Fabricante = :Cod');
+          sql.add('and Fabricante = :Fab');
+          //sql.SaveToFile('c:\temp\Importar_PO_Produtos.sql');
+     end;
 
-                     // Importando os itens para o PO.
-                     with POItens do begin
-                          Erro := '';
-                          if trim(ApenasNumeros(Grade.Cells[PegaColuna('Valor'), mLin]))      = '' then Erro := '"Valor" do produto não informado na planilha.'+#13;
-                          if trim(Grade.Cells[PegaColuna('Descricao'), mLin])                 = '' then Erro := '"Descrição" do produtos nãoinformado na planilha.'+#13;
-                          if trim(ApenasNumeros(Grade.Cells[PegaColuna('Quantidade'), mLin])) = '' then Erro := '"Quantidade" do produtos nãoinformado na planilha.'+#13;
-                          if trim(ApenasNumeros(Grade.Cells[PegaColuna('NCM'), mLin]))        = '' then Erro := '"NCM" do produtos nãoinformado na planilha.'+#13;
+     mExp := '';
+     mMoe := '';
+     for mLin := cLinhaIniCli.Value+1 to pred(Grade.RowCount) do begin
+         if mExp <> Grade.Cells[PegaColuna('Exportador'), mLin] then begin
+            with tmp do begin
+                // Pegando o codigo do Fabricante pelo codigo de referencia.
+                sql.clear;
+                sql.add('select Codigo from Destinatarios where Codigo_Ref = :Ref');
+                parambyname('Ref').value := Grade.Cells[PegaColuna('Exportador'), mLin];
+                open;
+                mCodExp := fieldbyname('Codigo').asinteger;
+                mExp    := Grade.Cells[PegaColuna('Exportador'), mLin];
+            end;
+         end;
+         if mMoe <> Grade.Cells[PegaColuna('Moeda'), mLin] then begin
+            with tmp do begin
+                // Pegando o codigo da moeda.
+                sql.clear;
+                sql.add('select Codigo from Moedas where Simbolo = :Ref');
+                parambyname('Ref').value := Grade.Cells[PegaColuna('Moeda'), mLin];
+                open;
+                mCodMoe := fieldbyname('Codigo').asinteger;
+                mExp    := Grade.Cells[PegaColuna('Moeda'), mLin];
+            end;
+         end;
 
-                          if Erro = '' then begin
-                             if Locate('PO;Codigo_Mercadoria', VarArrayOf([PONumero.Value, Produtos.FieldByName('Codigo').AsInteger]), [loCaseInsensitive]) then begin
-                                Edit;
-                             end else begin
-                               sql.Clear;
-                               sql.Add('select Reg  = (select isnull(max(Registro), 0)+1 from POItens)');
-                               sql.Add('      ,Item = (select isnull(max(Item), 0)+1     from POItens where PO = '+QuotedStr(PO.FieldByName('Numero').AsString)+')');
-                               Open;
-                                Append;
-                                     FieldByName('Registro').value :=FieldByName('Reg').AsInteger;
-                                     FieldByName('Item').value     :=FieldByName('Item').AsInteger;
-                               Close;
-                             end;
+         if Grade.Cells[PegaColuna('Descricao'), mLin] <> '' then begin;
+            // Cadastra o Produto casa não exista no banco de dados ou atualiza se ja existe.
+            with Produtos do begin
+                 close;
+                 paramByName('Cod').value := trim(Grade.Cells[PegaColuna('Codigo_Fabricante'), mLin]);
+                 paramByName('Fab').value := mCodExp;
+                 open;
 
-                             FieldByName('PO').value                 := PO.FieldByName('Numero').AsString;
-                             FieldByName('Codigo_Mercadoria').value  := Produtos.FieldByName('Codigo').AsInteger;
-                             FieldByName('Valor').value              := strtocurr(Grade.Cells[PegaColuna('Valor'), mLin]);
-                             FieldByName('Quantidade').value         := strtofloat(Grade.Cells[PegaColuna('Quantidade'), mLin]);
-                             FieldByName('Quantidade_Unidade').value := 1;
-                             FieldByName('NCM').value                := ApenasNumeros((Grade.Cells[PegaColuna('NCM'), mLin]));
-                             FieldByName('Fabricante').value         := PO.FieldByName('Exportador').Asinteger;
-                             Post;
+                 // Se o produto ja esta cadastrado Altera se não Adiciona novo.
+                 if recordcount > 0 then begin
+                    Edit;
+                 end else begin
+                    Append;
+                 end;
+                     FieldByName('Codigo_Fabricante').value  := trim(Grade.Cells[PegaColuna('Codigo_Fabricante'), mLin]).ToUpper;
+                     FieldByName('Fabricante').value         := mCodExp;
+                     FieldByName('NCM').value                := trim(Grade.Cells[PegaColuna('NCM'), mLin]);
+                     FieldByName('Peso_Liquido').value       := strtofloat(trim(Grade.Cells[PegaColuna('Peso_Liquido'), mLin]));
+                     FieldByName('Peso_Bruto').value         := 0;
+                     FieldByName('Descricao').value          := iif(PegaColuna('Descricao') <> -1, Trim(Grade.Cells[PegaColuna('Descricao'), mLin]), '');
+                     FieldByName('Descricao_Reduzida').value := iif(PegaColuna('Descricao') <> -1, copy(Trim(Grade.Cells[PegaColuna('Descricao'), mLin]), 1, 60), '');
+                     FieldByName('Descricao_Ingles').value   := '';
+                     FieldByName('GTIN_Caixa').value         := 'SEM GTIN';
+                     FieldByName('GTIN_Unidade').value       := 'SEM GTIN';
+                     FieldByName('Quantidade_Unidade').value := 1;
+                     FieldByName('Quantidade_Volumes').value := 1;
+                     FieldByName('Origem').value             := 1;
+                     FieldByName('Selecionado').value        := false;
+                     FieldByName('Reciclavel').value         := false;
+                     FieldByName('Desativado').value         := false;
+                     FieldByName('Custo_Seletivo').value     := false;
+                     FieldByName('FCP').value                := false;
+                     FieldByName('Producao_Nacional').value  := false;
+                     FieldByName('Materia_Prima').value      := false;
+                     FieldByName('Servico').value            := false;
+                     FieldByName('UM').value                 := trim(Grade.Cells[PegaColuna('UM'), mLin]).ToUpper;
+                     FieldByName('UM_Origem').value          := trim(Grade.Cells[PegaColuna('UM'), mLin]).ToUpper();
+                     FieldByName('Aliquota_IPI').value       := 0;
+                     FieldByName('Aliquota_II').value        := 0;
+                     FieldByName('Aliquota_PIS').value       := 0;
+                     FieldByName('Aliquota_COFINS').value    := 0;
+                     FieldByName('Dumping').value            := false;
+                     FieldByName('Requer_LI').value          := false;
+                 post;
+            end;
 
-                             Progresso.Position := Progresso.Position + 1;
-                             Application.ProcessMessages;
-                          end else begin
-                             cMsg.Lines.Add('Registro contém erro e não sera importado: '+#13);
-                             cMsg.Lines.Add('      '+Produtos.FieldByName('Codigo').Asstring+': '+ Erro);
-                          end;
-                     end;
-                  end;
-               end;
-               Progresso.Position  := Progresso.Position + 1;
-               Application.ProcessMessages;
-           end;
-      end;
-      //Processo_POImportaItens.Enabled := true;
-      Showmessage('Importação da tabela de produtos concluída com sucesso!');
-*)
+            // Importando os itens para o PO.
+            with POItens do begin
+                 Erro := '';
+                 if trim(ApenasNumeros(Grade.Cells[PegaColuna('Valor_Unitario'), mLin])) = '' then Erro := '"Valor" do produto não informado na planilha.'+#13;
+                 if trim(Grade.Cells[PegaColuna('Descricao'), mLin])                     = '' then Erro := '"Descrição" do produtos nãoinformado na planilha.'+#13;
+                 if trim(ApenasNumeros(Grade.Cells[PegaColuna('Quantidade'), mLin]))     = '' then Erro := '"Quantidade" do produtos nãoinformado na planilha.'+#13;
+                 if trim(ApenasNumeros(Grade.Cells[PegaColuna('NCM'), mLin]))            = '' then Erro := '"NCM" do produtos nãoinformado na planilha.'+#13;
+
+                 if Erro = '' then begin
+                    if Locate('Registro_PO;Codigo_Mercadoria', VarArrayOf([mRegistro, Produtos.FieldByName('Codigo').AsInteger]), [loCaseInsensitive]) then begin
+                       edit;
+                    end else begin
+                       Append;
+                            FieldByName('Item').value        := GeraCodigo('POItens', 'Item');
+                    end;
+
+                    FieldByName('Registro_PO').value        := mRegistro;
+                    FieldByName('Codigo_Mercadoria').value  := Produtos.FieldByName('Codigo').AsInteger;
+                    FieldByName('Codigo_Fabricante').value  := Produtos.FieldByName('Codigo_Fabricante').asstring;
+                    FieldByName('Descricao').value          := Produtos.FieldByName('Descricao').asstring;
+                    FieldByName('Valor_Unitario').value     := strtocurr(Grade.Cells[PegaColuna('Valor_Unitario'), mLin]);
+                    FieldByName('Quantidade').value         := strtofloat(Grade.Cells[PegaColuna('Quantidade'), mLin]);
+                    FieldByName('Quantidade_Unidade').value := 1;
+                    FieldByName('Quantidade_Volumes').value := 1;
+                    FieldByName('Peso_Liquido').value       := strtofloat(Grade.Cells[PegaColuna('Peso_Liquido'), mLin]);
+                    FieldByName('NCM').value                := ApenasNumeros((Grade.Cells[PegaColuna('NCM'), mLin]));
+                    FieldByName('Fabricante').value         := mCodExp;
+                    FieldByName('Posicao').value            := Grade.Cells[PegaColuna('Posicao'), mLin];
+                    FieldByName('Ordem').value              := Grade.Cells[PegaColuna('Ordem'), mLin];
+                    FieldByName('UM').value                 := Grade.Cells[PegaColuna('UM'), mLin];
+                    FieldByName('Fatura').value             := Grade.Cells[PegaColuna('Fatura'), mLin];
+                    FieldByName('Data_Entrega').value       := Grade.Cells[PegaColuna('Data_Entrega'), mLin];
+                    FieldByName('Moeda').value              := mCodMoe;
+                    Post;
+                 end else begin
+                    cLog.Lines.Add('Registro contém erro e não sera importado: '+#13);
+                    cLog.Lines.Add('      '+Produtos.FieldByName('Codigo').Asstring+': '+ Erro);
+                 end;
+            end;
+         end;
+     end;
+     bImportarCli.Enabled   := true;
+     Showmessage('Importação do PO concluída com sucesso!');
 end;
 
 procedure TfComexPOImportar.cApagarCliClick(Sender: TObject);
@@ -1056,33 +895,30 @@ procedure TfComexPOImportar.SalvaLayout;
 Var
     mCol: Integer;
 begin
-(*
      with LayImp do begin
-    sql.Clear;
-    sql.Add('delete from LayoutImportacao where Tabela = ''POItens'' ');
-    Execute;
-    sql.Clear;
-    sql.Add('select * from LayoutImportacao');
-    sql.Add('where  Tabela = ''POItens'' ');
-    sql.Add('order by Coluna');
-    Open;
+          sql.Clear;
+          sql.Add('delete from LayoutImportacao where Tabela = ''POItens'' ');
+          Execsql;
+          sql.clear;
+          sql.Add('select * from LayoutImportacao');
+          sql.Add('where  Tabela = ''POItens'' ');
+          sql.Add('order by Coluna');
+          Open;
+          first;
+          for mCol := 0 to pred(Grade.ColCount) do begin
+              if Trim(Grade.Cells[mCol, 0]) <> '' then begin
+                 Append;
+                      FieldByName('Tabela').value     := 'POItens';
+                      FieldByName('Coluna').value     := inttostr(mCol);
+                      FieldByName('Campo').value      := Grade.Cells[mCol, 0];
+                      FieldByName('LinhaIni').value   := cLinhaIniCli.value;
+                      FieldByName('LinhaFim').value   := cLinhaFimCli.value;
+                      FieldByName('Apagar').value     := cApagarCli.Checked;
+                 Post;
+              end;
+          end;
+          Close;
      end;
-    First;
-
-     for mCol := 0 to pred(Grade.ColCount) do begin
-         if Trim(Grade.Cells[mCol, 0]) <> '' then begin
-           Append;
-                  FieldByName('Tabela').value     := 'POItens';
-                  FieldByName('Coluna').value     := PoeZero(2,mCol);
-                  FieldByName('Campo').value      := Grade.Cells[mCol, 0];
-                  FieldByName('LinhaIni').value   := cLinhaIniCli.AsInteger;
-                  FieldByName('LinhaFim').value   := cLinhaFimCli.AsInteger;
-                  FieldByName('Apagar').value     := cApagarCli.Checked;
-           Post;
-         end;
-     end;
-    Close;
-*)
 end;
 
 function TfComexPOImportar.PegaColuna(Campo: string): integer;
@@ -1125,18 +961,16 @@ begin
                 '_wB-6egbnIugw9DTnktB-kh_H5re2aoBavwOOsxCoNN9kjiVggR0PMhL2jVuRB91967FNHJqrWaccfxkdAY3WOsJcCTLQaT3XZJ935wZFZGgESyoedZVTHfXnDLT8gsEsusblEHfp1GrJEcLn2kOXCUakj1-Iz'+
                 'kLDUxAKZWeG1Nxe7KcSzm__m5HJWiLJR6vELHLRUbMq2OPHaDNs6-qNb5Exjm5GRHrzbjAI-PsjzAT0jt3kBbnNr0MktRJSCE3UF0NZ5l0A94_YBApwyhHISM40AuwM4';
      *)
-   begin
-          EComm.Open;
-          EComm.Locate('Servico', 'F5Legend', [loCaseInsensitive]);
+     EComm.Open;
+     EComm.Locate('Servico', 'F5Legend', [loCaseInsensitive]);
 
-          mToken                  := EComm.FieldByName('Token').asstring;
-          mSecret                 := EComm.FieldByName('Consumer_Secret').AsWideString;
-          mID                     := EComm.FieldByName('Consumer_Key').asstring;
-          murl                    := EComm.FieldByName('url').asstring;
-          RAutentica.AccessToken  := mToken;
-          RAutentica.ClientID     := mID;
-          RAutentica.ClientSecret := mSecret;
-     end;
+     mToken                  := EComm.FieldByName('Token').asstring;
+     mSecret                 := EComm.FieldByName('Consumer_Secret').AsWideString;
+     mID                     := EComm.FieldByName('Consumer_Key').asstring;
+     murl                    := EComm.FieldByName('url').asstring;
+     RAutentica.AccessToken  := mToken;
+     RAutentica.ClientID     := mID;
+     RAutentica.ClientSecret := mSecret;
 
      RClient.Params.AddHeader('Authorization', mToken);
 //     RClient.BaseURL := Concat('https://www.ncmweb.com.br/api/ncmweb/v1/subitens/', FormatMaskText('####.##.##;0; ', NCM), '?aliquotas=true&indicadores=true&excecoes=true');
@@ -1145,21 +979,21 @@ begin
      try
          RRequest.Execute;
          st := RResponse.Content;
-         memo1.Lines.Add('[ JSON ]-------------------------------------------------------------------------------------------------'+#13+st);
+         cLog.Lines.Add('[ JSON ]-------------------------------------------------------------------------------------------------'+#13+st);
      except
          begin
-              memo1.Lines.Add('[ ERRO NA CONEXÃO COM O SERVIÇO ]-------------------------------------------------------------------------'+#13+st);
-              memo1.lines.Clear;
-              memo1.Lines.Add('TOKEN  :'+#13+mToken);
-              memo1.Lines.Add('');
-              memo1.Lines.Add('SECRET :'+mSecret);
-              memo1.Lines.Add('');
-              memo1.Lines.Add('MID    :'+mid);
-              memo1.Lines.Add('');
-              memo1.Lines.Add('url    :'+murl);
-              memo1.Lines.Add('');
-              memo1.Lines.Add('Serviço:'+Concat(murl, 'subitens/', FormatMaskText('####.##.##;0; ', NCM), '?aliquotas=true&indicadores=true&excecoes=true'));
-              memo1.Lines.Add('');
+              cLog.Lines.Add('[ ERRO NA CONEXÃO COM O SERVIÇO ]-------------------------------------------------------------------------'+#13+st);
+              cLog.lines.Clear;
+              cLog.Lines.Add('TOKEN  :'+#13+mToken);
+              cLog.Lines.Add('');
+              cLog.Lines.Add('SECRET :'+mSecret);
+              cLog.Lines.Add('');
+              cLog.Lines.Add('MID    :'+mid);
+              cLog.Lines.Add('');
+              cLog.Lines.Add('url    :'+murl);
+              cLog.Lines.Add('');
+              cLog.Lines.Add('Serviço:'+Concat(murl, 'subitens/', FormatMaskText('####.##.##;0; ', NCM), '?aliquotas=true&indicadores=true&excecoes=true'));
+              cLog.Lines.Add('');
          end;
      end;
      jsonObj := TJSONObject.ParseJSONValue(TEncoding.ASCII.GetBytes(st), 0) as TJSONObject;
@@ -1269,18 +1103,9 @@ begin
         MessageDlgN('Falha desconhecida, não pode editar o registro corrente!'+#13+E.Message, mtError, [mbOK]);
      end;
 end;
-*) 
-procedure TfComexPOImportar.UniFrameDestroy(Sender: TObject);
-var
-   i:integer;
-begin
-      // Fecha todas as tabelas do form.
-      for i := 0 to pred(ComponentCount) do begin
-          if Components[i] is TFDQuery then begin
-             TFDQuery(Components[i]).close;
-          end;
-      end;
-end;
+*)
+
+
  (*
 procedure TfComexPOImportar.LigaBotoes(Estado:boolean);
 begin
@@ -1318,5 +1143,157 @@ procedure TfComexPOImportar.POBeforeDelete(DataSet: TDataSet);
 begin
 //      LogDados(DataSet, DataSet.FieldByName('Numero').AsString, 'Delete');
 end;
+
+procedure TfComexPOImportar.LerExcelParaGrid(const Arquivo: string; Grid: TUniStringGrid);
+begin
+     TAtlasLeitorXLSX.LerParaGrid(Arquivo, Grid, Trunc(cLinhaIniCli.Value), Trunc(cLinhaFimCli.Value));
+end;
+
+{
+procedure TfComexPOImportar.bArqProdCompleted(Sender: TObject; AStream: TFileStream);
+var
+   mArquivo,mLog: string;
+   mDestino: TFileStream;
+   procedure GravaLog(pTexto: string);
+   begin
+      TFile.AppendAllText(mLog, FormatDateTime('dd/mm/yyyy hh:nn:ss.zzz', Now) + ' - ' + pTexto + sLineBreak, TEncoding.UTF8);
+   end;
+begin
+     mLog := TPath.Combine(TPath.GetTempPath, 'Atlas_ImportacaoExcel.log');
+     try
+        GravaLog('INICIO DA IMPORTACAO');
+        GravaLog('Arquivo recebido: ' + bArqProd.FileName);
+        GravaLog('Tamanho do stream: ' + IntToStr(AStream.Size));
+
+        if not SameText(ExtractFileExt(bArqProd.FileName), '.xlsx') then begin
+           GravaLog('ERRO: Extensao invalida.');
+           Exit;
+        end;
+
+        mArquivo := TPath.Combine(UniServerModule.FilesFolderPath, TPath.GetFileNameWithoutExtension(bArqProd.FileName) + '_' + FormatDateTime('yyyymmddhhnnsszzz', Now) + '.xlsx');
+        GravaLog('Destino: ' + mArquivo);
+        AStream.Position := 0;
+        mDestino         := TFileStream.Create(mArquivo, fmCreate);
+        try
+           mDestino.CopyFrom(AStream, AStream.Size);
+        finally
+           mDestino.Free;
+        end;
+
+        GravaLog('Arquivo salvo. Tamanho: ' + IntToStr(TFile.GetSize(mArquivo)));
+        GravaLog('Iniciando leitura XLSX.');
+
+        cLinhaFimCli.Value := TAtlasLeitorXLSX.ObterUltimaLinha(mArquivo);
+
+        LerExcelParaGrid(mArquivo, Grade);
+
+        GravaLog('Leitura XLSX concluida.');
+        cArqProd.Text   := mArquivo;
+        cCampos.Enabled := True;
+        GravaLog('Linhas do grid: ' + IntToStr(Grade.RowCount));
+        GravaLog('Colunas do grid: ' + IntToStr(Grade.ColCount));
+        LimpaCampos;
+        AutoAjustarColunas(Grade);
+
+        cLog.Lines.Add('Planilha carregada.');
+     except
+        on E: Exception do begin
+           GravaLog('ERRO: ' + E.ClassName + ' - ' + E.Message);
+           cLog.Lines.Add('Erro ao importar: ' + E.Message);
+        end;
+     end;
+end;
+}
+
+procedure TfComexPOImportar.bArqProdCompleted(Sender: TObject; AStream: TFileStream);
+var
+   mArquivo, mLog, mPasta: string;
+   mDestino: TFileStream;
+   procedure GravaLog(pTexto: string);
+   begin
+        TFile.AppendAllText(mLog, FormatDateTime('dd/mm/yyyy hh:nn:ss.zzz', Now) + ' - ' + pTexto + sLineBreak, TEncoding.UTF8);
+   end;
+begin
+     mArquivo := '';
+     mLog     := TPath.Combine(TPath.GetTempPath, 'Atlas_ImportacaoExcel.log');
+
+     try
+        try
+           GravaLog('INICIO DA IMPORTACAO');
+           GravaLog('Arquivo recebido: ' + bArqProd.FileName);
+           GravaLog('Tamanho do stream: ' + IntToStr(AStream.Size));
+
+           if not SameText(ExtractFileExt(bArqProd.FileName), '.xlsx') then begin
+              GravaLog('ERRO: Extensao invalida.');
+              cLog.Lines.Add('Erro: somente arquivos XLSX são permitidos.');
+              Exit;
+           end;
+
+           mPasta := TPath.Combine(TPath.GetTempPath, 'AtlasWeb\Importacoes');
+           ForceDirectories(mPasta);
+           mArquivo := TPath.Combine(mPasta, TGUID.NewGuid.ToString + '.xlsx');
+
+           GravaLog('Destino: ' + mArquivo);
+           AStream.Position := 0;
+           mDestino         := TFileStream.Create(mArquivo, fmCreate);
+           try
+              mDestino.CopyFrom(AStream, AStream.Size);
+           finally
+              mDestino.Free;
+           end;
+
+           GravaLog('Arquivo salvo. Tamanho: ' + IntToStr(TFile.GetSize(mArquivo)));
+           GravaLog('Iniciando leitura XLSX.');
+           cLinhaFimCli.Value := TAtlasLeitorXLSX.ObterUltimaLinha(mArquivo);
+           LerExcelParaGrid(mArquivo, Grade);
+           GravaLog('Leitura XLSX concluida.');
+           cArqProd.Text   := bArqProd.FileName;
+           cCampos.Enabled := True;
+
+           GravaLog('Linhas do grid: ' + IntToStr(Grade.RowCount));
+           GravaLog('Colunas do grid: ' + IntToStr(Grade.ColCount));
+
+           LimpaCampos;
+           AutoAjustarColunas(Grade);
+           cLog.Lines.Add('Planilha carregada.');
+        except
+           on E: Exception do begin
+              GravaLog('ERRO: ' + E.ClassName + ' - ' + E.Message);
+              cLog.Lines.Add('Erro ao importar: ' + E.Message);
+           end;
+        end;
+     finally
+        if (mArquivo <> '') and FileExists(mArquivo) then begin
+           try
+              if DeleteFile(mArquivo) then
+                 GravaLog('Arquivo temporario excluido: ' + mArquivo)
+              else
+                 GravaLog('AVISO: Nao foi possivel excluir o arquivo: ' + mArquivo);
+           except
+              on E: Exception do
+                 cLog.Lines.Add('Aviso ao excluir arquivo temporário: ' + E.Message);
+           end;
+        end;
+     end;
+end;
+
+procedure TfComexPOImportar.LimpaCampos;
+var
+   i, mIndice: Integer;
+begin
+     with Grade do begin
+          for i := 0 to ColCount - 1 do begin
+              if Trim(Cells[i, 0]) <> '' then begin
+                 mIndice := cCampos.Items.IndexOf(Cells[i, 0]);
+                 if mIndice >= 0 then begin
+                    cCampos.Items.Delete(mIndice);
+                 end;
+              end;
+          end;
+     end;
+end;
+
+
+
 
 end.

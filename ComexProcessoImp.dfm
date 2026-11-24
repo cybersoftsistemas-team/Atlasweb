@@ -139,16 +139,12 @@ object fComexProcessoImp: TfComexProcessoImp
     Width = 1300
     Height = 1165
     Hint = ''
-    ActivePage = aLista
+    ActivePage = TabSheet3
     Align = alClient
     TabOrder = 0
     object aLista: TUniTabSheet
       Hint = ''
       Caption = 'Lista'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object pBarraPesq: TUniPanel
         Left = 0
         Top = 0
@@ -273,15 +269,11 @@ object fComexProcessoImp: TfComexProcessoImp
     object TabSheet1: TUniTabSheet
       Hint = ''
       Caption = 'Dados do Processo'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox2: TUniScrollBox
         Left = 0
         Top = 0
         Width = 1292
-        Height = 1135
+        Height = 1137
         Hint = ''
         Align = alClient
         ClientEvents.UniEvents.Strings = (
@@ -289,10 +281,9 @@ object fComexProcessoImp: TfComexProcessoImp
             'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
             '= '#39'Pasta'#39';'#13#10'}')
         TabOrder = 0
-        ExplicitHeight = 1137
         DesignSize = (
           1290
-          1133)
+          1135)
         ScrollHeight = 1081
         ScrollWidth = 1099
         object UniPanel1: TUniPanel
@@ -320,7 +311,7 @@ object fComexProcessoImp: TfComexProcessoImp
             Left = 618
             Top = 299
             Width = 500
-            Height = 514
+            Height = 529
             Hint = ''
             ShowHint = True
             TabOrder = 1
@@ -919,7 +910,7 @@ object fComexProcessoImp: TfComexProcessoImp
             Left = 10
             Top = 8
             Width = 602
-            Height = 805
+            Height = 820
             Hint = ''
             ShowHint = True
             TabOrder = 2
@@ -1109,7 +1100,7 @@ object fComexProcessoImp: TfComexProcessoImp
               Height = 25
               Hint = ''
               ShowHint = True
-              DataField = 'Processo_Abertura'
+              DataField = 'Data_Abertura'
               DataSource = dsProcessosImp
               DateTime = 45000.000000000000000000
               DateFormat = 'dd/MM/yyyy'
@@ -1129,7 +1120,7 @@ object fComexProcessoImp: TfComexProcessoImp
               Hint = ''
               Enabled = False
               ShowHint = True
-              DataField = 'Processo_Fechamento'
+              DataField = 'Data_Fechamento'
               DataSource = dsProcessosImp
               DateTime = 45000.000000000000000000
               DateFormat = 'dd/MM/yyyy'
@@ -1913,15 +1904,11 @@ object fComexProcessoImp: TfComexProcessoImp
       Hint = ''
       ImageIndex = 2
       Caption = 'Outras Informa'#231#245'es'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox3: TUniScrollBox
         Left = 0
         Top = 0
         Width = 1292
-        Height = 1135
+        Height = 1137
         Hint = ''
         Align = alClient
         ClientEvents.UniEvents.Strings = (
@@ -1929,10 +1916,9 @@ object fComexProcessoImp: TfComexProcessoImp
             'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
             '= '#39'Pasta'#39';'#13#10'}')
         TabOrder = 0
-        ExplicitHeight = 1137
         DesignSize = (
           1290
-          1133)
+          1135)
         ScrollHeight = 862
         object UniPanel3: TUniPanel
           Left = 96
@@ -2616,10 +2602,6 @@ object fComexProcessoImp: TfComexProcessoImp
       Hint = ''
       ImageIndex = 7
       Caption = 'Inf Compl'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox4: TUniScrollBox
         Left = 0
         Top = 0
@@ -2634,7 +2616,7 @@ object fComexProcessoImp: TfComexProcessoImp
         TabOrder = 0
         DesignSize = (
           1273
-          1133)
+          1135)
         ScrollHeight = 1625
         object UniPanel4: TUniPanel
           Left = 180
@@ -2688,10 +2670,6 @@ object fComexProcessoImp: TfComexProcessoImp
       Hint = ''
       ImageIndex = 7
       Caption = ' Financeiro'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox5: TUniScrollBox
         Left = 0
         Top = 0
@@ -2706,7 +2684,7 @@ object fComexProcessoImp: TfComexProcessoImp
         TabOrder = 0
         DesignSize = (
           1290
-          1133)
+          1135)
         ScrollHeight = 630
         object UniPanel5: TUniPanel
           Left = 80
@@ -3048,10 +3026,6 @@ object fComexProcessoImp: TfComexProcessoImp
       Hint = ''
       ImageIndex = 8
       Caption = 'Seriais'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox6: TUniScrollBox
         Left = 0
         Top = 0
@@ -3066,7 +3040,7 @@ object fComexProcessoImp: TfComexProcessoImp
         TabOrder = 0
         DesignSize = (
           1290
-          1133)
+          1135)
         ScrollHeight = 555
         object UniPanel6: TUniPanel
           Left = 0
@@ -3164,10 +3138,6 @@ object fComexProcessoImp: TfComexProcessoImp
       Hint = ''
       ImageIndex = 6
       Caption = 'Containers'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox7: TUniScrollBox
         Left = 0
         Top = 0
@@ -3182,7 +3152,7 @@ object fComexProcessoImp: TfComexProcessoImp
         TabOrder = 0
         DesignSize = (
           1290
-          1133)
+          1135)
         ScrollHeight = 564
         object UniPanel7: TUniPanel
           Left = 0
@@ -3306,10 +3276,6 @@ object fComexProcessoImp: TfComexProcessoImp
       Hint = ''
       ImageIndex = 3
       Caption = 'Hist'#243'rico'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox10: TUniScrollBox
         Left = 0
         Top = 0
@@ -3324,7 +3290,7 @@ object fComexProcessoImp: TfComexProcessoImp
         TabOrder = 0
         DesignSize = (
           1290
-          1133)
+          1135)
         ScrollHeight = 650
         object UniPanel10: TUniPanel
           Left = -2
@@ -3421,10 +3387,6 @@ object fComexProcessoImp: TfComexProcessoImp
     object TabSheet10: TUniTabSheet
       Hint = ''
       Caption = 'Documentos'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox9: TUniScrollBox
         Left = 0
         Top = 0
@@ -3439,7 +3401,7 @@ object fComexProcessoImp: TfComexProcessoImp
         TabOrder = 0
         DesignSize = (
           1290
-          1133)
+          1135)
         ScrollHeight = 629
         object UniPanel9: TUniPanel
           Left = 15
@@ -4183,14 +4145,6 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Cliente'
       Origin = 'Cliente'
     end
-    object ProcessosImpProcesso_Abertura: TDateField
-      FieldName = 'Processo_Abertura'
-      Origin = 'Processo_Abertura'
-    end
-    object ProcessosImpProcesso_Fechamento: TDateField
-      FieldName = 'Processo_Fechamento'
-      Origin = 'Processo_Fechamento'
-    end
     object ProcessosImpConta_Impostos: TStringField
       FieldName = 'Conta_Impostos'
       Origin = 'Conta_Impostos'
@@ -4791,6 +4745,14 @@ object fComexProcessoImp: TfComexProcessoImp
       Origin = 'Pais'
       FixedChar = True
       Size = 4
+    end
+    object ProcessosImpData_Abertura: TDateField
+      FieldName = 'Data_Abertura'
+      Origin = 'Data_Abertura'
+    end
+    object ProcessosImpData_Fechamento: TDateField
+      FieldName = 'Data_Fechamento'
+      Origin = 'Data_Fechamento'
     end
   end
   object dsProcessosImp: TDataSource

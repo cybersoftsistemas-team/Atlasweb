@@ -6,10 +6,9 @@ object fFatPedidoItensDUIMPItem: TfFatPedidoItensDUIMPItem
   Caption = 'fFatPedidoItensDUIMPItem'
   BorderStyle = bsNone
   OldCreateOrder = False
-  OnActivate = UniFormActivate
   MonitoredKeys.Keys = <>
-  PixelsPerInch = 96
-  TextHeight = 13
+  OnCreate = UniFormCreate
+  TextHeight = 15
   object UniPanel3: TUniPanel
     Left = 0
     Top = 620

@@ -27,9 +27,9 @@ object MainForm: TMainForm
     TabOrder = 0
     object PagePrincipal: TUniPageControl
       Left = 0
-      Top = 60
+      Top = 68
       Width = 1104
-      Height = 649
+      Height = 641
       Hint = ''
       ActivePage = pInicio
       Plain = True
@@ -66,7 +66,7 @@ object MainForm: TMainForm
           Left = 250
           Top = 200
           Width = 596
-          Height = 221
+          Height = 213
           Hint = ''
           Margins.Left = 250
           Margins.Top = 200
@@ -84,13 +84,40 @@ object MainForm: TMainForm
           PersistentCache = False
           FitWidth = True
         end
+        object UniButton2: TUniButton
+          Left = 20
+          Top = 114
+          Width = 115
+          Height = 47
+          Hint = ''
+          Visible = False
+          Caption = 'DUIMP TESTE'
+          TabOrder = 2
+          OnClick = UniButton2Click
+        end
+        object UniMemo1: TUniMemo
+          Left = 232
+          Top = 16
+          Width = 529
+          Height = 569
+          Hint = ''
+          Visible = False
+          Lines.Strings = (
+            'UniMemo1')
+          ParentFont = False
+          Font.Color = clLime
+          Font.Height = -16
+          Font.Name = 'Courier New'
+          Color = clBlack
+          TabOrder = 3
+        end
       end
     end
     object pAtalhos: TUniContainerPanel
       Left = 0
       Top = 0
       Width = 1104
-      Height = 60
+      Height = 68
       Hint = ''
       ParentColor = False
       Color = 4730899
@@ -462,13 +489,17 @@ object MainForm: TMainForm
         Height = 32
         Hint = ''
         BodyRTL = False
+        BorderStyle = ubsInset
         AllowTextDrop = True
         Text = ''
         ParentFont = False
         Align = alClient
         TabOrder = 1
         EmptyText = 'Pesquisa'
+        ClearButton = True
         FieldLabelWidth = 0
+        FieldLabelAlign = laTop
+        FieldLabelSeparator = ' '
         InputType = 'search'
         Images = ImgMenu
         OnChange = cPesquisaChange
@@ -481,6 +512,13 @@ object MainForm: TMainForm
       Height = 645
       Hint = ''
       Align = alClient
+      ClientEvents.ExtEvents.Strings = (
+        
+          'afterrender=function afterrender(sender, eOpts)'#13#10'{'#13#10'    var el =' +
+          ' sender.getEl();'#13#10#13#10'    el.on('#39'mouseenter'#39', function() {'#13#10'      ' +
+          '  ajaxRequest(sender, '#39'ExpandirMenu'#39', []);'#13#10'    });'#13#10#13#10'    el.on' +
+          '('#39'mouseleave'#39', function() {'#13#10'        ajaxRequest(sender, '#39'Recolh' +
+          'erMenu'#39', []);'#13#10'    });'#13#10'}')
       Items.FontData = {0100000000}
       LayoutConfig.Split = True
       SourceMenu = MenuPrincipal
@@ -560,11 +598,13 @@ object MainForm: TMainForm
     end
   end
   object ImgMenu: TUniNativeImageList
-    ImageFilesFolderName = '/'
+    Width = 24
+    Height = 24
+    ImageFilesFolderName = 'images/icones/'
     Left = 157
     Top = 158
     Images = {
-      11000000FFFFFF1F060C000000636F6D706F73653B66615F3BFFFFFF1F061200
+      12000000FFFFFF1F060C000000636F6D706F73653B66615F3BFFFFFF1F061200
       000077696E646F772D726573746F72653B66613BFFFFFF1F06090000006D6F6E
       65793B66613BFFFFFF1F06090000007072696E743B66613BFFFFFF1F060A0000
       007772656E63683B66613BFFFFFF1F0607000000636F673B66613BFFFFFF1F06
@@ -575,7 +615,7 @@ object MainForm: TMainForm
       615F3BFFFFFF1F0609000000747275636B3B66613BFFFFFF1F060E0000006272
       696566636173653B66615F3BFFFFFF1F060D000000636172742D706C75733B66
       613BFFFFFF1F0609000000736869703B66615F3BFFFFFF1F0609000000746167
-      733B66615F3B}
+      733B66615F3BFFFFFF1F0610000000686172642D6472697665723B66615F3B}
   end
   object tEmpresas: TFDQuery
     Connection = UniMainModule.Conecta

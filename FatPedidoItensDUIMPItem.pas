@@ -32,13 +32,13 @@ type
     bRemover: TUniSpeedButton;
     ttmp: TFDQuery;
     procedure bPesquisaClick(Sender: TObject);
-    procedure UniFormActivate(Sender: TObject);
     procedure bSalvarClick(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure cPesquisaChange(Sender: TObject);
     procedure bAdicionarClick(Sender: TObject);
     procedure bRemoverClick(Sender: TObject);
     procedure gItensRecordCount(Sender: TUniDBGrid; var RecCount: Integer);
+    procedure UniFormCreate(Sender: TObject);
   private
     procedure Filtra;
     { Private declarations }
@@ -206,7 +206,7 @@ begin
      cQtde.Enabled     := tSeriaisPed.recordcount = 0;
 end;
 
-procedure TfFatPedidoItensDUIMPItem.UniFormActivate(Sender: TObject);
+procedure TfFatPedidoItensDUIMPItem.UniFormCreate(Sender: TObject);
 begin
      Filtra;
      cQtdePerc.SetFocus;

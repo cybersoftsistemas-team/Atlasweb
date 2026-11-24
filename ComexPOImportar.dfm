@@ -2,20 +2,22 @@ object fComexPOImportar: TfComexPOImportar
   Left = 0
   Top = 0
   ClientHeight = 685
-  ClientWidth = 1116
-  Caption = ''
-  BorderStyle = bsDialog
+  ClientWidth = 1339
+  Caption = 'Importa'#231#227'o da Purchase Order (PO)'
+  BorderStyle = bsSingle
   OldCreateOrder = False
-  OnActivate = UniFormActivate
   MonitoredKeys.Keys = <>
+  ClientEvents.Enabled = False
   Font.Name = 'MS Sans Serif'
-  OnDestroy = uniFrameDestroy
+  ScreenMask.Enabled = True
+  ScreenMask.Message = 'Aguarde importando produtos...'
+  OnCreate = UniFormCreate
   TextHeight = 13
   object Panel1: TUniPanel
     AlignWithMargins = True
     Left = 3
     Top = 647
-    Width = 1110
+    Width = 1333
     Height = 35
     Hint = ''
     Align = alBottom
@@ -36,19 +38,23 @@ object fComexPOImportar: TfComexPOImportar
       TabOrder = 0
     end
     object bImportarCli: TUniButton
-      Left = 1002
+      Left = 1225
       Top = 1
       Width = 66
       Height = 33
       Hint = ''
-      Enabled = False
+      AutoLock = True
       Caption = '&Importar'
       Align = alRight
       TabOrder = 1
+      ScreenMask.Enabled = True
+      ScreenMask.WaitData = True
+      ScreenMask.Message = 'Aguarde..Importando produtos'
+      ScreenMask.Target = Owner
       OnClick = bImportarCliClick
     end
     object blayout: TUniButton
-      Left = 917
+      Left = 1140
       Top = 1
       Width = 85
       Height = 33
@@ -59,7 +65,7 @@ object fComexPOImportar: TfComexPOImportar
       OnClick = blayoutClick
     end
     object bSair: TUniSpeedButton
-      Left = 1068
+      Left = 1291
       Top = 1
       Width = 41
       Height = 33
@@ -77,28 +83,43 @@ object fComexPOImportar: TfComexPOImportar
     end
   end
   object Pasta: TUniPageControl
-    AlignWithMargins = True
-    Left = 3
-    Top = 3
-    Width = 1110
-    Height = 638
+    Left = 0
+    Top = 0
+    Width = 1339
+    Height = 644
     Hint = ''
+    Margins.Left = 10
+    Margins.Top = 10
+    Margins.Right = 10
+    Margins.Bottom = 10
     ActivePage = TabSheet2
     Align = alClient
+    ClientEvents.UniEvents.Strings = (
+      
+        'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+        '= '#39'Pasta'#39';'#13#10'}')
     TabOrder = 1
+    ExplicitLeft = 5
+    ExplicitTop = 10
+    ExplicitWidth = 1319
+    ExplicitHeight = 624
     object TabSheet2: TUniTabSheet
       Hint = ''
       ImageIndex = 1
       Caption = 'Produtos'
       ClientEvents.UniEvents.Strings = (
         
-          'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'    config.cl' +
-          's = '#39'FichaSSombra'#39';'#13#10'}')
+          'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+          '= '#39'FichaSSombra'#39';'#13#10'}')
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 1325
+      ExplicitHeight = 610
       object UniPanel1: TUniPanel
         AlignWithMargins = True
         Left = 3
         Top = 3
-        Width = 1096
+        Width = 1325
         Height = 93
         Hint = ''
         Align = alTop
@@ -106,6 +127,7 @@ object fComexPOImportar: TfComexPOImportar
         BorderStyle = ubsInset
         ShowCaption = False
         Caption = 'UniPanel1'
+        ExplicitWidth = 1319
         object cArqProd: TUniEdit
           Left = 5
           Top = 6
@@ -139,6 +161,10 @@ object fComexPOImportar: TfComexPOImportar
           Messages.MaxSizeError = 'O arquivo '#233' maior que o tamanho m'#225'ximo permitido.'
           Messages.MaxFilesError = 'Voc'#234' pode enviar no m'#225'ximo %d arquivos.'
           ShowUploadingMsg = False
+          ScreenMask.Enabled = True
+          ScreenMask.WaitData = True
+          ScreenMask.Message = 'Aguarde...Carregando planilha'
+          ScreenMask.Target = Owner
           OnCompleted = bArqProdCompleted
         end
         object cLinhaIniCli: TUniSpinEdit
@@ -159,16 +185,6 @@ object fComexPOImportar: TfComexPOImportar
           FieldLabelWidth = 70
           FieldLabelSeparator = ' '
         end
-        object cApagarCli: TUniCheckBox
-          Left = 188
-          Top = 39
-          Width = 147
-          Height = 17
-          Hint = ''
-          Caption = 'Apagar os itens existentes.'
-          TabOrder = 4
-          OnClick = cApagarCliClick
-        end
         object cCodigo: TUniCheckBox
           Left = 188
           Top = 62
@@ -178,7 +194,7 @@ object fComexPOImportar: TfComexPOImportar
           Visible = False
           Checked = True
           Caption = 'Utilizar c'#243'digo dos cadastros da planilha.'
-          TabOrder = 5
+          TabOrder = 4
         end
         object cLinhaFimCli: TUniSpinEdit
           Left = 5
@@ -189,7 +205,7 @@ object fComexPOImportar: TfComexPOImportar
           Value = 2
           MaxValue = 10000
           MinValue = 1
-          TabOrder = 6
+          TabOrder = 5
           Alignment = taRightJustify
           ParentFont = False
           Font.Name = 'MS Sans Serif'
@@ -198,65 +214,89 @@ object fComexPOImportar: TfComexPOImportar
           FieldLabelWidth = 70
           FieldLabelSeparator = ' '
         end
+        object cApagarCli: TUniCheckBox
+          Left = 188
+          Top = 39
+          Width = 147
+          Height = 17
+          Hint = ''
+          Caption = 'Apagar os itens existentes.'
+          TabOrder = 6
+          OnClick = cApagarCliClick
+        end
       end
       object UniPanel2: TUniPanel
         AlignWithMargins = True
         Left = 3
         Top = 102
-        Width = 1096
-        Height = 503
+        Width = 1325
+        Height = 511
         Hint = ''
         Align = alClient
         TabOrder = 1
+        ClientEvents.Enabled = False
+        ClientEvents.UniEvents.Strings = (
+          
+            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+            '= '#39'FichaSSombra'#39';'#13#10'}')
         BorderStyle = ubsInset
         Caption = 'UniPanel2'
+        ExplicitWidth = 1319
+        ExplicitHeight = 505
         object Grade: TUniStringGrid
           AlignWithMargins = True
           Left = 4
           Top = 4
-          Width = 859
-          Height = 262
+          Width = 1088
+          Height = 340
           Hint = ''
           ClientEvents.ExtEvents.Strings = (
             
               'cellcontextmenu=function cellcontextmenu(sender, td, cellIndex, ' +
               'record, tr, rowIndex, e, eOpts)'#13#10'{'#13#10'  e.preventDefault();'#13#10'}')
+          FixedColor = 9816831
           FixedCols = 0
           FixedRows = 2
           RowCount = 3
           ColCount = 2
           DefaultColWidth = 120
-          DefaultRowHeight = 18
+          DefaultRowHeight = 25
           Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSizing, goColSizing, goAlwaysShowEditor, goThumbTracking]
+          CustomizableCells = False
           Columns = <>
-          BorderStyle = ubsFrameRaised
+          BorderStyle = ubsInset
+          StripeRows = True
           Align = alClient
           TabOrder = 1
           ParentFont = False
           Font.Height = -13
           Font.Name = 'Calibri'
           Font.Style = [fsBold]
-          ExplicitHeight = 264
+          ExplicitLeft = 20
+          ExplicitTop = -23
+          ExplicitWidth = 1068
+          ExplicitHeight = 320
         end
         object UniPanel3: TUniPanel
           AlignWithMargins = True
-          Left = 869
+          Left = 1098
           Top = 4
           Width = 223
-          Height = 262
+          Height = 340
           Hint = ''
           Align = alRight
           TabOrder = 2
           BorderStyle = ubsInset
           ShowCaption = False
           Caption = 'UniPanel3'
-          ExplicitHeight = 264
+          ExplicitLeft = 1092
+          ExplicitHeight = 334
           object cCampos: TUniListBox
             AlignWithMargins = True
             Left = 4
             Top = 4
             Width = 215
-            Height = 218
+            Height = 294
             Hint = ''
             Align = alClient
             TabOrder = 1
@@ -269,11 +309,12 @@ object fComexPOImportar: TfComexPOImportar
             FieldLabel = 'Campos da tabela'
             FieldLabelAlign = laTop
             OnDblClick = cCamposDblClick
+            ExplicitHeight = 288
           end
           object UniPanel4: TUniPanel
             AlignWithMargins = True
             Left = 4
-            Top = 228
+            Top = 304
             Width = 215
             Height = 32
             Hint = ''
@@ -282,6 +323,7 @@ object fComexPOImportar: TfComexPOImportar
             BorderStyle = ubsInset
             ShowCaption = False
             Caption = 'UniPanel4'
+            ExplicitTop = 298
             object bAdicionar: TUniSpeedButton
               Left = 154
               Top = 1
@@ -314,12 +356,12 @@ object fComexPOImportar: TfComexPOImportar
             end
           end
         end
-        object DBGrid1: TUniDBGrid
+        object GradeProd: TUniDBGrid
           AlignWithMargins = True
           Left = 4
-          Top = 272
-          Width = 1088
-          Height = 133
+          Top = 350
+          Width = 1317
+          Height = 157
           Hint = ''
           TitleFont.Name = 'MS Sans Serif'
           DataSource = dstNCM
@@ -327,6 +369,7 @@ object fComexPOImportar: TfComexPOImportar
           ReadOnly = True
           WebOptions.Paged = False
           LoadMask.Message = 'Loading data...'
+          ForceFit = True
           BorderStyle = ubsFrameRaised
           Align = alBottom
           TabOrder = 3
@@ -512,21 +555,6 @@ object fComexPOImportar: TfComexPOImportar
               ReadOnly = True
             end>
         end
-        object cLog: TUniMemo
-          AlignWithMargins = True
-          Left = 4
-          Top = 411
-          Width = 1088
-          Height = 88
-          Hint = ''
-          BorderStyle = ubsInset
-          Lines.Strings = (
-            'cLog')
-          ParentFont = False
-          Font.Name = 'Courier New'
-          Align = alBottom
-          TabOrder = 4
-        end
       end
     end
     object TabSheet1: TUniTabSheet
@@ -538,11 +566,11 @@ object fComexPOImportar: TfComexPOImportar
           ' '#39'FichaSSombra'#39';'#13#10'}')
       ExplicitLeft = 0
       ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
+      ExplicitWidth = 1325
+      ExplicitHeight = 610
       DesignSize = (
-        1102
-        610)
+        1331
+        614)
       object cLinhaIniPO: TUniSpinEdit
         Left = 14
         Top = 40
@@ -579,8 +607,8 @@ object fComexPOImportar: TfComexPOImportar
       object GradePO: TUniDBGrid
         AlignWithMargins = True
         Left = 3
-        Top = 161
-        Width = 1096
+        Top = 165
+        Width = 1325
         Height = 449
         Hint = ''
         Margins.Bottom = 0
@@ -706,7 +734,7 @@ object fComexPOImportar: TfComexPOImportar
         OnCompleted = cArquivoPOCompleted
       end
       object bImportarPO: TUniButton
-        Left = 1800
+        Left = 2029
         Top = 9
         Width = 66
         Height = 47
@@ -715,6 +743,7 @@ object fComexPOImportar: TfComexPOImportar
         Caption = '&Importar'
         Anchors = [akTop, akRight]
         TabOrder = 2
+        ExplicitLeft = 2023
       end
       object cApagarPO: TUniCheckBox
         Left = 212
@@ -747,14 +776,12 @@ object fComexPOImportar: TfComexPOImportar
         
           'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
           ' '#39'FichaSSombra'#39';'#13#10'}')
-      ExplicitTop = 26
-      ExplicitHeight = 608
-      object Memo1: TUniMemo
+      object cLog: TUniMemo
         AlignWithMargins = True
         Left = 3
         Top = 3
-        Width = 1096
-        Height = 605
+        Width = 1325
+        Height = 611
         Hint = ''
         Margins.Bottom = 0
         BorderStyle = ubsInset
@@ -768,8 +795,8 @@ object fComexPOImportar: TfComexPOImportar
   end
   object dstPlanPO: TDataSource
     DataSet = tPlanPO
-    Left = 280
-    Top = 265
+    Left = 247
+    Top = 209
   end
   object tPlanPO: TClientDataSet
     PersistDataPacket.Data = {
@@ -786,8 +813,8 @@ object fComexPOImportar: TfComexPOImportar
     Active = True
     Aggregates = <>
     Params = <>
-    Left = 279
-    Top = 214
+    Left = 247
+    Top = 156
     object tPlanPOItem: TSmallintField
       Alignment = taCenter
       DisplayWidth = 3
@@ -835,8 +862,8 @@ object fComexPOImportar: TfComexPOImportar
   end
   object dstPlanCli: TDataSource
     DataSet = tPlanCli
-    Left = 352
-    Top = 265
+    Left = 335
+    Top = 209
   end
   object tPlanCli: TClientDataSet
     PersistDataPacket.Data = {
@@ -938,8 +965,8 @@ object fComexPOImportar: TfComexPOImportar
     Active = True
     Aggregates = <>
     Params = <>
-    Left = 351
-    Top = 214
+    Left = 335
+    Top = 156
     object tPlanCliCodigo: TIntegerField
       FieldName = 'Codigo'
     end
@@ -1288,45 +1315,34 @@ object fComexPOImportar: TfComexPOImportar
       FieldName = 'Orgao_AnuenteExp'
     end
   end
-  object tProd: TFDQuery
-    Left = 403
-    Top = 214
-  end
-  object tReg: TFDQuery
+  object tmp: TFDQuery
+    Connection = UniMainModule.Conecta
     Left = 467
-    Top = 214
-  end
-  object tCampos: TFDQuery
-    Left = 523
-    Top = 214
+    Top = 156
   end
   object LayImp: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'SELECT *'
       'FROM   LayoutImportacao')
-    Left = 732
-    Top = 214
+    Left = 335
+    Top = 262
   end
   object dsLayInp: TDataSource
     DataSet = LayImp
-    Left = 731
-    Top = 265
-  end
-  object tCodigo: TFDQuery
-    Left = 470
-    Top = 265
+    Left = 335
+    Top = 315
   end
   object dstNCM: TDataSource
     DataSet = tNCM
-    Left = 677
-    Top = 265
+    Left = 247
+    Top = 315
   end
   object vConv: TRESTResponseDataSetAdapter
     FieldDefs = <>
     Response = RResponse
-    Left = 515
-    Top = 156
+    Left = 747
+    Top = 274
   end
   object tNCM: TFDMemTable
     Active = True
@@ -1400,8 +1416,8 @@ object fComexPOImportar: TfComexPOImportar
     UpdateOptions.CheckRequired = False
     UpdateOptions.AutoCommitUpdates = True
     StoreDefs = True
-    Left = 676
-    Top = 214
+    Left = 247
+    Top = 262
     object tNCMNCM: TStringField
       DisplayWidth = 10
       FieldName = 'NCM'
@@ -1482,8 +1498,8 @@ object fComexPOImportar: TfComexPOImportar
     Params = <>
     RaiseExceptionOn500 = False
     SynchronizedEvents = False
-    Left = 276
-    Top = 155
+    Left = 476
+    Top = 274
   end
   object RRequest: TRESTRequest
     Client = RClient
@@ -1513,13 +1529,13 @@ object fComexPOImportar: TfComexPOImportar
       end>
     Response = RResponse
     SynchronizedEvents = False
-    Left = 326
-    Top = 155
+    Left = 542
+    Top = 274
   end
   object RResponse: TRESTResponse
     ContentType = 'application/json'
-    Left = 388
-    Top = 155
+    Left = 612
+    Top = 274
   end
   object RAutentica: TOAuth2Authenticator
     AccessToken = 
@@ -1540,8 +1556,8 @@ object fComexPOImportar: TfComexPOImportar
       'u_fqZVCfB90xGFTR9xoq08j5OehXXvTCZUEXEwrJc06EJjea4goMu3acL-5D1pyN' +
       'Fdyy3RmYGM0aqbS2SNgf6kJKDjvliToP5080Ne_IfnvpgRN5YzsTIkR81UKBu4m8' +
       'hPloc2gLSNYbRqLk7w4dVw6bnKcUPtb4JwMlTdZwmXtd5dLQqfLQ'
-    Left = 450
-    Top = 154
+    Left = 682
+    Top = 274
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -1550,8 +1566,8 @@ object fComexPOImportar: TfComexPOImportar
     CancelButtonText = 'Cancelar'
     Width = 400
     Padding = 20
-    Left = 602
-    Top = 153
+    Left = 994
+    Top = 57
   end
   object Produtos: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1559,13 +1575,13 @@ object fComexPOImportar: TfComexPOImportar
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Produtos')
-    Left = 50
-    Top = 50
+    Left = 42
+    Top = 154
   end
   object dsProdutos: TDataSource
     DataSet = Produtos
-    Left = 50
-    Top = 100
+    Left = 42
+    Top = 207
   end
   object POItens: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1573,13 +1589,13 @@ object fComexPOImportar: TfComexPOImportar
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM POItens')
-    Left = 50
-    Top = 148
+    Left = 42
+    Top = 260
   end
   object dsPOItens: TDataSource
     DataSet = POItens
-    Left = 50
-    Top = 200
+    Left = 42
+    Top = 313
   end
   object NCM: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1587,13 +1603,13 @@ object fComexPOImportar: TfComexPOImportar
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM NCM')
-    Left = 50
-    Top = 250
+    Left = 42
+    Top = 366
   end
   object dsNCM: TDataSource
     DataSet = NCM
-    Left = 50
-    Top = 300
+    Left = 42
+    Top = 419
   end
   object LayoutImportacao: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1601,19 +1617,19 @@ object fComexPOImportar: TfComexPOImportar
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM LayoutImportacao')
-    Left = 214
-    Top = 325
+    Left = 150
+    Top = 262
   end
   object dsLayoutImportacao: TDataSource
     DataSet = LayoutImportacao
-    Left = 214
-    Top = 375
+    Left = 150
+    Top = 315
   end
   object EComm: TFDQuery
     SQL.Strings = (
       'SELECT * FROM ECommerce')
-    Left = 215
-    Top = 224
+    Left = 150
+    Top = 156
     object ECommRegistro: TIntegerField
       FieldName = 'Registro'
     end
@@ -1642,16 +1658,8 @@ object fComexPOImportar: TfComexPOImportar
   end
   object dsEComm: TDataSource
     DataSet = EComm
-    Left = 213
-    Top = 272
-  end
-  object UniScreenMask1: TUniScreenMask
-    AttachedControl = bArqProd
-    Enabled = True
-    DisplayMessage = 'Abrindo planilha...Aguarde'
-    TargetControl = Pasta
-    Left = 699
-    Top = 66
+    Left = 150
+    Top = 209
   end
   object UniFileUpload1: TUniFileUpload
     Title = 'Upload'
@@ -1666,8 +1674,7 @@ object fComexPOImportar: TfComexPOImportar
     Messages.UploadTimeout = 'Timeout occurred...'
     Messages.MaxSizeError = 'File is bigger than maximum allowed size'
     Messages.MaxFilesError = 'You can upload maximum %d files.'
-    OnCompleted = UniFileUpload1Completed
-    Left = 887
-    Top = 81
+    Left = 919
+    Top = 57
   end
 end

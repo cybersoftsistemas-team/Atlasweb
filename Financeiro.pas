@@ -129,7 +129,7 @@ type
     UniDBGrid3: TUniDBGrid;
     PagarReceberDocs: TFDQuery;
     dsPagarReceberDocs: TDataSource;
-    cClassificacao: TUniDBLookupComboBox;
+    cConta: TUniDBLookupComboBox;
     cData_Previsao: TUniDBDateTimePicker;
     cDocumento_Data: TUniDBDateTimePicker;
     cData_Vencimento: TUniDBDateTimePicker;
@@ -169,7 +169,6 @@ type
     UniDBLookupComboBox11: TUniDBLookupComboBox;
     cValor_Baixado: TUniFormattedNumberEdit;
     ListaTitulo: TLargeintField;
-    ListaClassificacao: TStringField;
     ListaTipo: TStringField;
     ListaCentro_Custo: TStringField;
     ListaData_Vencimento: TDateField;
@@ -238,6 +237,7 @@ type
     cBxValor_Multa: TUniFormattedNumberEdit;
     cBXValor_Desconto: TUniFormattedNumberEdit;
     cBxValor: TUniFormattedNumberEdit;
+    ListaConta: TStringField;
     procedure UniFrameCreate(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado:boolean);
@@ -535,7 +535,7 @@ begin
           try
              LigaBotoes(false);
              Edit;
-             cClassificacao.setfocus;
+             cConta.setfocus;
           except
              MessageDlgN('Falha desconhecida, não pode editar o registro corrente!', mtError, []);
           end;
@@ -549,8 +549,8 @@ begin
           sql.Clear;
           sql.Add('select Total_Baixado = isnull(sum(prb.Valor), 0)');
           sql.Add('from   PagarReceberBaixas prb');
-          sql.Add('where  Empresa = '+quotedstr(UniMainModule.mEmpresaAtiva) );
-          sql.Add('and    Titulo = '+Lista.FieldByName('Titulo').asstring);
+          sql.Add('where  prb.Empresa = '+quotedstr(UniMainModule.mEmpresaAtiva) );
+          sql.Add('and    prb.Titulo = '+Lista.FieldByName('Titulo').asstring);
           Open;
           if Aviso(Fieldbyname('Total_Baixado').AsCurrency, 0, '=', 'Não há liquidação para estornar!', 'Aviso') then Abort;
      end;
@@ -745,19 +745,21 @@ begin
            sql.add('select Processo');
            sql.add('      ,Declaracao = DUIMP');
            sql.add('      ,Tipo = ''IMPORTAÇÃO'' ');
-           sql.add('      ,Cliente');
-           sql.add('      ,Cliente_Nome = (select Nome from Destinatarios dst where dst.Codigo = pi.Cliente)');
+           sql.add('      ,pi.Cliente');
+           sql.add('      ,Cliente_Nome = dst.Nome');
            sql.add('from  ProcessosImp pi');
-           sql.add('where Empresa = '+ quotedstr(uniMainModule.mEmpresaAtiva));
+           sql.add('inner join Destinatarios dst on dst.Codigo = pi.Cliente');
+           sql.add('where pi.Empresa = '+ quotedstr(uniMainModule.mEmpresaAtiva));
            sql.add('and   Data_Encerramento is null');
            sql.add('union all');
            sql.add('select Processo');
            sql.add('      ,Declaracao = DUE');
            sql.add('      ,Tipo = ''EXPORTAÇÃO'' ');
-           sql.add('      ,Cliente');
-           sql.add('      ,Cliente_Nome = (select Nome from Destinatarios Dst where dst.Codigo = pe.Cliente)');
+           sql.add('      ,pe.Cliente');
+           sql.add('      ,Cliente_Nome = dst.Nome');
            sql.add('from  ProcessosExp pe');
-           sql.add('where Empresa = '+ quotedstr(uniMainModule.mEmpresaAtiva));
+           sql.add('inner join Destinatarios dst on dst.Codigo = pe.Cliente');
+           sql.add('where pe.Empresa = '+ quotedstr(uniMainModule.mEmpresaAtiva));
            sql.add('and   Data_Encerramento is null');
            sql.add('order by Tipo, Declaracao');
            open;
@@ -773,12 +775,14 @@ begin
       with Adiantamentos do begin
            sql.clear;
            sql.add('select distinct');
-           sql.add('       CNPJ = (select CNPJ from Destinatarios fr where fr.Codigo = pr.Beneficiario)');
-           sql.add('      ,Adiantamento_Numero = isnull(Beneficiario, 0)');
-           sql.add('      ,Nome = (select Nome from Destinatarios fr where fr.Codigo = pr.Beneficiario)');
+           sql.add('       dt.CNPJ');
+           sql.add('      ,Adiantamento_Numero = isnull(pr.Beneficiario, 0)');
+           sql.add('      ,dt.Nome');
            sql.add('from PagarReceber pr');
-           sql.add('where (select isnull(Adiantamento, 0) from PlanoContas pc where pc.Codigo = pr.Classificacao) = 1');
-           sql.add('and (select CNPJ from Destinatarios fr where fr.Codigo = pr.Beneficiario) <> '''' ');
+           sql.add('inner join PlanoContas pl on pl.Conta = pr.Conta');
+           sql.add('inner join Destinatarios dt on dt.Codigo = pr.Beneficiario');
+           sql.add('where pl.Adiantamento = 1');
+           sql.add('and dt.CNPJ <> '''' ');
            sql.Add('order by Nome, CNPJ');
            Open;
       end;
@@ -862,10 +866,11 @@ begin
            sql.Add('      ,pr.Banco');
            sql.Add('      ,pr.Tipo');
            sql.Add('      ,Valor_Baixado = isnull((select sum(Valor) from PagarReceberBaixas prb where prb.Empresa = pr.Empresa and prb.Titulo = pr.Titulo), 0)');
-           sql.add('      ,Beneficiario = (select Nome from Destinatarios dst where dst.Codigo = pr.Adiantamento_Numero)');
+           sql.add('      ,Beneficiario = Nome ');
            sql.Add('from  PagarReceber pr');
+           sql.add('inner join Destinatarios dst on dst.Codigo = pr.Adiantamento_Numero');
            sql.Add('where pr.Processo = :Processo');
-           sql.Add('and Adiantamento = 1');
+           sql.Add('and pr.Adiantamento = 1');
            sql.Add('order by Tipo, Titulo');
            //sql.SaveToFile('c:\temp\Adiantamentos.sql');
       end;
@@ -1161,69 +1166,36 @@ begin
       end;
 
       with Lista do begin
-           {
            sql.clear;
-           sql.Add('select Titulo');
-           sql.Add('      ,Classificacao');
-           sql.Add('      ,Tipo');
-           sql.Add('      ,Centro_Custo');
-           sql.Add('      ,Data_Vencimento');
-           sql.Add('      ,Valor_Documento');
-           sql.Add('      ,Valor_Parcela');
-           sql.Add('      ,Documento_Numero');
-           sql.Add('      ,Processo');
-           sql.Add('      ,Parcela');
-           sql.Add('      ,Valor_Juros');
-           sql.Add('      ,Valor_Multa');
-           sql.Add('      ,Valor_Desconto');
-           sql.Add('      ,Valor_Total');
-           sql.Add('      ,Valor_Operacao');
-           sql.Add('      ,Valor_Aberto = pr.Valor_Parcela - isnull((select isnull(sum(Valor), 0) from PagarReceberBaixas prb where prb.Empresa = pr.Empresa and prb.Titulo = pr.Titulo), 0)');
-           sql.Add('      ,Valor_Baixas = (select isnull(sum(Valor), 0) from PagarReceberBaixas prb where prb.Empresa = pr.Empresa and prb.Titulo = pr.Titulo)');
-           sql.Add('      ,Baixa = cast(case when (select isnull(sum(Valor), 0) from PagarReceberBaixas prb where prb.Empresa = pr.Empresa and prb.Titulo = pr.Titulo) = 0 then 0 else 1 end as bit)');
-           sql.Add('      ,Nome = (select Nome_Financeiro from PlanoContas pc where pc.Conta = pr.Classificacao)');
-           sql.Add('      ,Beneficiario = case when isnull(Transferencia, 0) = 0 then');
-           sql.Add('                           (select Nome from Destinatarios dst where dst.Codigo = pr.Beneficiario)');
-           sql.Add('                      else');
-           sql.Add('                           (select Nome from Bancos where Codigo = PR.Banco)');
-           sql.Add('                      end');
-           sql.Add('      ,Observacao');
-           sql.Add('      ,Origem');
-           sql.Add('      ,Vinculo');
+           sql.Add('select pr.Titulo,');
+           sql.Add('       pr.Conta,');
+           sql.Add('       pr.Tipo,');
+           sql.Add('       pr.Centro_Custo,');
+           sql.Add('       pr.Data_Vencimento,');
+           sql.Add('       pr.Valor_Documento,');
+           sql.Add('       pr.Valor_Parcela,');
+           sql.Add('       pr.Documento_Numero,');
+           sql.Add('       pr.Processo,');
+           sql.Add('       pr.Parcela,');
+           sql.Add('       pr.Valor_Juros,');
+           sql.Add('       pr.Valor_Multa,');
+           sql.Add('       pr.Valor_Desconto,');
+           sql.Add('       pr.Valor_Total,');
+           sql.Add('       pr.Valor_Operacao,');
+           sql.Add('       Valor_Baixas = isnull(Baixas.Valor_Baixas, 0),');
+           sql.Add('       Valor_Aberto = pr.Valor_Parcela - isnull(Baixas.Valor_Baixas, 0),');
+           sql.Add('       Baixa = cast(case when isnull(Baixas.Valor_Baixas, 0) = 0 then 0 else 1 end as bit),');
+           sql.Add('       Nome = pc.Nome_Financeiro,');
+           sql.Add('       Beneficiario = case when isnull(pr.Transferencia, 0) = 0 then dst.Nome else b.Nome end,');
+           sql.Add('       pr.Observacao,');
+           sql.Add('       pr.Origem,');
+           sql.Add('       pr.Vinculo');
            sql.Add('from PagarReceber pr');
-           sql.Add('where Empresa = '+quotedstr(uniMainModule.mEmpresaAtiva));
-           }
-
-          sql.clear;
-          sql.Add('select pr.Titulo,');
-          sql.Add('       pr.Classificacao,');
-          sql.Add('       pr.Tipo,');
-          sql.Add('       pr.Centro_Custo,');
-          sql.Add('       pr.Data_Vencimento,');
-          sql.Add('       pr.Valor_Documento,');
-          sql.Add('       pr.Valor_Parcela,');
-          sql.Add('       pr.Documento_Numero,');
-          sql.Add('       pr.Processo,');
-          sql.Add('       pr.Parcela,');
-          sql.Add('       pr.Valor_Juros,');
-          sql.Add('       pr.Valor_Multa,');
-          sql.Add('       pr.Valor_Desconto,');
-          sql.Add('       pr.Valor_Total,');
-          sql.Add('       pr.Valor_Operacao,');
-          sql.Add('       Valor_Baixas = isnull(Baixas.Valor_Baixas, 0),');
-          sql.Add('       Valor_Aberto = pr.Valor_Parcela - isnull(Baixas.Valor_Baixas, 0),');
-          sql.Add('       Baixa = cast(case when isnull(Baixas.Valor_Baixas, 0) = 0 then 0 else 1 end as bit),');
-          sql.Add('       Nome = pc.Nome_Financeiro,');
-          sql.Add('       Beneficiario = case when isnull(pr.Transferencia, 0) = 0 then dst.Nome else b.Nome end,');
-          sql.Add('       pr.Observacao,');
-          sql.Add('       pr.Origem,');
-          sql.Add('       pr.Vinculo');
-          sql.Add('from PagarReceber pr');
-          sql.Add('outer apply (select Valor_Baixas = sum(prb.Valor) from PagarReceberBaixas prb where prb.Empresa = pr.Empresa and prb.Titulo = pr.Titulo) Baixas');
-          sql.Add('left join PlanoContas pc on pc.Conta = pr.Classificacao');
-          sql.Add('left join Destinatarios dst on dst.Codigo = pr.Beneficiario');
-          sql.Add('left join Bancos b on b.Codigo = pr.Banco');
-          sql.Add('where pr.Empresa = '+quotedstr(uniMainModule.mEmpresaAtiva));
+           sql.Add('outer apply (select Valor_Baixas = sum(prb.Valor) from PagarReceberBaixas prb where prb.Empresa = pr.Empresa and prb.Titulo = pr.Titulo) Baixas');
+           sql.Add('left join PlanoContas pc on pc.Conta = pr.Conta');
+           sql.Add('left join Destinatarios dst on dst.Codigo = pr.Beneficiario');
+           sql.Add('left join Bancos b on b.Codigo = pr.Banco');
+           sql.Add('where pr.Empresa = '+quotedstr(uniMainModule.mEmpresaAtiva));
            if not cAgrupar.checked then begin
               sql.Add('and pr.Data_Vencimento = :pData');
               parambyName('pData').AsDate := cCalend.DateTime;
@@ -1248,7 +1220,7 @@ begin
               sql.Add('and pr.Beneficiario = '+inttostr(cBenefFiltro.KeyValue));
            end;
            if trim(cContaFiltro.Text) <> '' then begin
-              sql.Add('and pr.Classificacao = '+quotedstr(Plano.fieldbyname('Conta').AsString));
+              sql.Add('and pr.Conta = '+quotedstr(Plano.fieldbyname('Conta').AsString));
            end;
            if trim(cBancoFiltro.Text) <> '' then begin
               sql.Add('and Banco = '+inttostr(cBanco.KeyValue));
@@ -1266,7 +1238,7 @@ begin
               sql.Add('and pr.Documento_Numero like '+ quotedstr('%'+cDocNumFiltro.text+'%'));
            end;
            sql.Add('order by Data_Vencimento desc');
-           //sql.savetofile('c:\temp\Atlas_PagarReceber.sql');
+           sql.savetofile('c:\temp\Atlas_PagarReceber.sql');
            open;
 
            bEditar.Enabled  := RecordCount > 0;
@@ -1281,7 +1253,7 @@ begin
            sql.Add('      ,Recebimentos   = sum(iif(Tipo = ''R'', Valor_Parcela, 0))');
            sql.Add('      ,Pagamentos     = sum(iif(Tipo = ''P'', Valor_Parcela, 0))');
            sql.Add('from PagarReceber pr');
-           sql.Add('where Empresa = '+quotedstr(uniMainModule.mEmpresaAtiva));
+           sql.Add('where pr.Empresa = '+quotedstr(uniMainModule.mEmpresaAtiva));
            sql.Add('and pr.Data_Vencimento = :pData');
            parambyName('pData').AsDate := cCalend.DateTime;
            open;
@@ -1310,7 +1282,7 @@ begin
           if ValidaCampo(cValor_Parcela  , cValor_Parcela.Value     , 0, '<=', 'O "Valor da Parcela" não pode ser igual a zero !', 'Valor inválido') then Abort;
           if (Plano.FieldByName('Processo_Obrigatorio').AsBoolean) and (CampoVazio(cProcesso, 'Esta Classificação Financeira obriga informar o número do "Processo".')) then abort;
           if CampoVazio(cData_Vencimento , 'É necessário informar a "Data de Vencimento" do título.') then Abort;
-          if CampoVazio(cClassificacao   , 'É necessário informar a "Classificação Financeira".')     then Abort;
+          if CampoVazio(cConta           , 'É necessário informar a "Classificação Financeira".')     then Abort;
           if CampoVazio(cDocumento       , 'É necessário informar o "Tipo do Documento".')            then Abort;
           if CampoVazio(cDocumento_Data  , 'É necessário informar a "Data do Documento".')            then Abort;
           if CampoVazio(cNumero_Documento, 'É necessário informar o "Número do Documento".')          then Abort;

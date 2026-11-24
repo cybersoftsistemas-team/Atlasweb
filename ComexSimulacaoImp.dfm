@@ -11,7 +11,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     Width = 1291
     Height = 761
     Hint = ''
-    ActivePage = TabSheet2
+    ActivePage = TabSheet3
     Align = alClient
     TabOrder = 0
     object TabSheet5: TUniTabSheet
@@ -3341,7 +3341,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     end
     object bFechar: TUniSpeedButton
       Tag = 1
-      Left = 693
+      Left = 525
       Top = 0
       Width = 41
       Height = 35
@@ -3356,59 +3356,90 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
       TabOrder = 7
       OnClick = bFecharClick
     end
-    object bCalcular: TUniSpeedButton
-      Left = 361
-      Top = 0
-      Width = 73
-      Height = 35
-      Hint = '  Recalcula todos os totais  '
-      ShowHint = True
-      ParentShowHint = False
-      Caption = 'Calcular'
-      Align = alLeft
-      ParentColor = False
-      ImageIndex = 6
-      TabOrder = 8
-      OnClick = bCalcularClick
-    end
     object bImprimir: TUniButton
-      Left = 562
+      Left = 484
       Top = 0
       Width = 41
       Height = 35
-      Hint = ''
+      Hint = 'Imprimir simula'#231#227'o'
+      ShowHint = True
+      Caption = ''
+      Align = alLeft
+      TabOrder = 8
+      ScaleButton = False
+      Images = UniMainModule.imgBotoes
+      ImageIndex = 28
+      IconAlign = iaCenter
+      OnClick = bImprimirClick
+    end
+    object bExcel: TUniButton
+      Left = 443
+      Top = 0
+      Width = 41
+      Height = 35
+      Hint = 'Gerar planilha da Simula'#231#227'o'
       ShowHint = True
       Caption = ''
       Align = alLeft
       TabOrder = 9
       ScaleButton = False
       Images = UniMainModule.imgBotoes
-      ImageIndex = 28
-      OnClick = bImprimirClick
-    end
-    object bExcel: TUniButton
-      Left = 603
-      Top = 0
-      Width = 90
-      Height = 35
-      Hint = ''
-      ShowHint = True
-      Caption = 'Gerar Excel'
-      Align = alLeft
-      TabOrder = 10
+      ImageIndex = 29
+      IconAlign = iaCenter
       OnClick = bExcelClick
+      ExplicitLeft = 437
+      ExplicitTop = -3
     end
     object bDuplicar: TUniButton
-      Left = 434
+      Left = 402
       Top = 0
-      Width = 128
+      Width = 41
       Height = 35
-      Hint = ''
+      Hint = 'Duplicar simula'#231#227'o'
       ShowHint = True
-      Caption = 'Duplicar Simula'#231#227'o'
+      Caption = ''
+      Align = alLeft
+      TabOrder = 10
+      Images = UniMainModule.imgBotoes
+      ImageIndex = 30
+      OnClick = bDuplicarClick
+    end
+    object bCalcular: TUniButton
+      Left = 361
+      Top = 0
+      Width = 41
+      Height = 35
+      Hint = 'Calcular'
+      ShowHint = True
+      Caption = ''
       Align = alLeft
       TabOrder = 11
-      OnClick = bDuplicarClick
+      Scale = bbsSmall
+      Images = UniMainModule.imgBotoes
+      ImageIndex = 31
+      IconAlign = iaCenter
+      OnClick = bCalcularClick
+    end
+    object cMod1: TUniCheckBox
+      Left = 744
+      Top = 6
+      Width = 97
+      Hint = ''
+      ShowHint = True
+      Checked = True
+      Caption = 'Modelo 1'
+      TabOrder = 12
+      OnChange = cMod1Change
+    end
+    object cMod2: TUniCheckBox
+      Left = 860
+      Top = 6
+      Width = 97
+      Hint = ''
+      ShowHint = True
+      Caption = 'Modelo 2'
+      TabOrder = 13
+      OnChange = cMod2Change
     end
   end
   object ttmp: TFDQuery
@@ -4059,7 +4090,6 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     Top = 140
   end
   object Empresas: TFDQuery
-    Active = True
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select CNPJ, Razao_Social from Empresas ')
@@ -4401,7 +4431,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     CloudDriveSettings.OneDriveSettings.SharedResources = True
     Left = 1040
     Top = 144
-    Version = '23.05'
+    Version = '23.02'
     mmColumnWidth = 0
     DataPipelineName = 'pSimulacao'
     object ppHeaderBand2: TppHeaderBand
@@ -6291,7 +6321,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
           PrinterSetup.mmPaperHeight = 297000
           PrinterSetup.mmPaperWidth = 210000
           PrinterSetup.PaperSize = 9
-          Version = '23.05'
+          Version = '23.02'
           mmColumnWidth = 0
           object ppTitleBand11: TppTitleBand
             Border.mmPadding = 0
@@ -6616,7 +6646,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
           PrinterSetup.mmPaperHeight = 297000
           PrinterSetup.mmPaperWidth = 210000
           PrinterSetup.PaperSize = 9
-          Version = '23.05'
+          Version = '23.02'
           mmColumnWidth = 0
           object ppTitleBand12: TppTitleBand
             Border.mmPadding = 0
@@ -10448,7 +10478,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     CloudDriveSettings.OneDriveSettings.SharedResources = True
     Left = 1140
     Top = 88
-    Version = '23.05'
+    Version = '23.02'
     mmColumnWidth = 0
     object ppHeaderBand3: TppHeaderBand
       Border.mmPadding = 0
@@ -12840,7 +12870,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     DataSource = dsImpressao
     OpenDataSource = False
     UserName = 'pSimulacao'
-    Left = 1040
+    Left = 1044
     Top = 236
     object pSimulacaoppField1: TppField
       FieldAlias = 'Simulacao'
@@ -13716,108 +13746,14 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
   object pEmpresas: TppDBPipeline
     DataSource = dsEmpresas
     UserName = 'pEmpresas'
-    Left = 1040
+    Left = 1044
     Top = 288
-    object pEmpresasppField1: TppField
-      FieldAlias = 'CNPJ'
-      FieldName = 'CNPJ'
-      FieldLength = 14
-      DisplayWidth = 14
-      Position = 0
-    end
-    object pEmpresasppField2: TppField
-      FieldAlias = 'Razao_Social'
-      FieldName = 'Razao_Social'
-      FieldLength = 50
-      DisplayWidth = 50
-      Position = 1
-    end
   end
-  object pDespesas: TppDBPipeline
+  object pDespesasEnt: TppDBPipeline
     DataSource = dsDespesasEnt
-    UserName = 'pDespesas'
-    Left = 1040
-    Top = 339
-    object pDespesasppField1: TppField
-      FieldAlias = 'Registro'
-      FieldName = 'Registro'
-      FieldLength = 0
-      DataType = dtLargeInt
-      DisplayWidth = 0
-      Position = 0
-    end
-    object pDespesasppField2: TppField
-      Alignment = taRightJustify
-      FieldAlias = 'Simulacao'
-      FieldName = 'Simulacao'
-      FieldLength = 0
-      DataType = dtInteger
-      DisplayWidth = 10
-      Position = 1
-    end
-    object pDespesasppField3: TppField
-      FieldAlias = 'Despesa'
-      FieldName = 'Despesa'
-      FieldLength = 50
-      DisplayWidth = 50
-      Position = 2
-    end
-    object pDespesasppField4: TppField
-      FieldAlias = 'Valor'
-      FieldName = 'Valor'
-      FieldLength = 0
-      DataType = dtCurrency
-      DisplayWidth = 10
-      Position = 3
-    end
-    object pDespesasppField5: TppField
-      FieldAlias = 'Classificacao'
-      FieldName = 'Classificacao'
-      FieldLength = 15
-      DisplayWidth = 15
-      Position = 4
-    end
-    object pDespesasppField6: TppField
-      FieldAlias = 'Custo'
-      FieldName = 'Custo'
-      FieldLength = 0
-      DataType = dtBoolean
-      DisplayWidth = 5
-      Position = 5
-    end
-    object pDespesasppField7: TppField
-      FieldAlias = 'Custo_Saida'
-      FieldName = 'Custo_Saida'
-      FieldLength = 0
-      DataType = dtBoolean
-      DisplayWidth = 5
-      Position = 6
-    end
-    object pDespesasppField8: TppField
-      FieldAlias = 'Valor_ME'
-      FieldName = 'Valor_ME'
-      FieldLength = 0
-      DataType = dtCurrency
-      DisplayWidth = 10
-      Position = 7
-    end
-    object pDespesasppField9: TppField
-      Alignment = taRightJustify
-      FieldAlias = 'Taxa'
-      FieldName = 'Taxa'
-      FieldLength = 0
-      DataType = dtDouble
-      DisplayWidth = 10
-      Position = 8
-    end
-    object pDespesasppField10: TppField
-      FieldAlias = 'Valor_ME_1'
-      FieldName = 'Valor_ME_1'
-      FieldLength = 0
-      DataType = dtCurrency
-      DisplayWidth = 10
-      Position = 9
-    end
+    UserName = 'pDespesasEnt'
+    Left = 1044
+    Top = 340
   end
   object pProdutos: TppDBPipeline
     DataSource = dsProdutos
@@ -13828,120 +13764,20 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
   object pDespesaAdm: TppDBPipeline
     DataSource = dsDespesasAdm
     UserName = 'pDespesas1'
-    Left = 1040
-    Top = 391
+    Left = 1044
+    Top = 447
   end
   object pDespesaSai: TppDBPipeline
     DataSource = dsDespesasSai
     UserName = 'pDespesaSai'
-    Left = 1040
-    Top = 443
-    object pDespesaSaippField1: TppField
-      FieldAlias = 'Registro'
-      FieldName = 'Registro'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 0
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField2: TppField
-      FieldAlias = 'Simulacao'
-      FieldName = 'Simulacao'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 1
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField3: TppField
-      FieldAlias = 'Despesa'
-      FieldName = 'Despesa'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 2
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField4: TppField
-      FieldAlias = 'Valor'
-      FieldName = 'Valor'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 3
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField5: TppField
-      FieldAlias = 'Classificacao'
-      FieldName = 'Classificacao'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 4
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField6: TppField
-      FieldAlias = 'Custo'
-      FieldName = 'Custo'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 5
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField7: TppField
-      FieldAlias = 'Custo_Saida'
-      FieldName = 'Custo_Saida'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 6
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField8: TppField
-      FieldAlias = 'Valor_ME'
-      FieldName = 'Valor_ME'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 7
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField9: TppField
-      FieldAlias = 'Taxa'
-      FieldName = 'Taxa'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 8
-      Searchable = False
-      Sortable = False
-    end
-    object pDespesaSaippField10: TppField
-      FieldAlias = 'Valor_ME_1'
-      FieldName = 'Valor_ME_1'
-      FieldLength = 0
-      DataType = dtNotKnown
-      DisplayWidth = 0
-      Position = 9
-      Searchable = False
-      Sortable = False
-    end
+    Left = 1044
+    Top = 393
   end
   object pDespesaMar: TppDBPipeline
     DataSource = dsDespesasMar
     UserName = 'pDespesaMar'
-    Left = 1040
-    Top = 495
+    Left = 1044
+    Top = 499
     object pDespesaMarppField1: TppField
       FieldAlias = 'Registro'
       FieldName = 'Registro'
@@ -14162,7 +13998,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     CloudDriveSettings.OneDriveSettings.SharedResources = True
     Left = 1041
     Top = 92
-    Version = '23.05'
+    Version = '23.02'
     mmColumnWidth = 0
     DataPipelineName = 'pSimulacao'
     object pTitulo: TppHeaderBand
@@ -14170,7 +14006,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
       PrintHeight = phDynamic
       PrintOnLastPage = False
       mmBottomOffset = 0
-      mmHeight = 42333
+      mmHeight = 42598
       mmPrintPosition = 0
       object ppShape131: TppShape
         DesignLayer = ppDesignLayer3
@@ -14179,7 +14015,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 91181
-        mmTop = 27801
+        mmTop = 28491
         mmWidth = 106300
         BandType = 0
         LayerName = Foreground2
@@ -14248,7 +14084,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         UserName = 'DBText1'
         BlankWhenZero = True
         Border.mmPadding = 0
-        DataField = 'Modalidade'
+        DataField = 'Modal_Nome'
         DataPipeline = pSimulacao
         Font.Charset = DEFAULT_CHARSET
         Font.Color = clBlack
@@ -14274,7 +14110,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 0
-        mmTop = 23360
+        mmTop = 23705
         mmWidth = 91281
         BandType = 0
         LayerName = Foreground2
@@ -14297,7 +14133,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 12700
-        mmTop = 24217
+        mmTop = 24562
         mmWidth = 77944
         BandType = 0
         LayerName = Foreground2
@@ -14318,7 +14154,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2117
         mmLeft = 724
-        mmTop = 23749
+        mmTop = 24094
         mmWidth = 11377
         BandType = 0
         LayerName = Foreground2
@@ -14407,7 +14243,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 56994
-        mmTop = 32014
+        mmTop = 33279
         mmWidth = 61383
         BandType = 0
         LayerName = Foreground2
@@ -14463,7 +14299,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 0
-        mmTop = 32014
+        mmTop = 33279
         mmWidth = 57150
         BandType = 0
         LayerName = Foreground2
@@ -14487,7 +14323,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 16669
-        mmTop = 32691
+        mmTop = 33956
         mmWidth = 34925
         BandType = 0
         LayerName = Foreground2
@@ -14508,7 +14344,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2117
         mmLeft = 724
-        mmTop = 32535
+        mmTop = 33800
         mmWidth = 15346
         BandType = 0
         LayerName = Foreground2
@@ -14520,7 +14356,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 86
-        mmTop = 27680
+        mmTop = 28485
         mmWidth = 91139
         BandType = 0
         LayerName = Foreground2
@@ -14541,7 +14377,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2117
         mmLeft = 724
-        mmTop = 28349
+        mmTop = 29154
         mmWidth = 12965
         BandType = 0
         LayerName = Foreground2
@@ -14563,7 +14399,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 14482
-        mmTop = 28505
+        mmTop = 29310
         mmWidth = 76022
         BandType = 0
         LayerName = Foreground2
@@ -14584,7 +14420,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2117
         mmLeft = 92015
-        mmTop = 28041
+        mmTop = 28731
         mmWidth = 7890
         BandType = 0
         LayerName = Foreground2
@@ -14596,7 +14432,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 91093
-        mmTop = 23360
+        mmTop = 23705
         mmWidth = 106407
         BandType = 0
         LayerName = Foreground2
@@ -14619,7 +14455,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 118066
-        mmTop = 24217
+        mmTop = 24562
         mmWidth = 78520
         BandType = 0
         LayerName = Foreground2
@@ -14640,7 +14476,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2381
         mmLeft = 91919
-        mmTop = 23749
+        mmTop = 24094
         mmWidth = 25400
         BandType = 0
         LayerName = Foreground2
@@ -14652,7 +14488,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 118222
-        mmTop = 32014
+        mmTop = 33279
         mmWidth = 79158
         BandType = 0
         LayerName = Foreground2
@@ -14674,7 +14510,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 131451
-        mmTop = 32691
+        mmTop = 33956
         mmWidth = 65400
         BandType = 0
         LayerName = Foreground2
@@ -14695,7 +14531,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2381
         mmLeft = 118859
-        mmTop = 32379
+        mmTop = 33644
         mmWidth = 11954
         BandType = 0
         LayerName = Foreground2
@@ -14716,7 +14552,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2117
         mmLeft = 57584
-        mmTop = 32535
+        mmTop = 33800
         mmWidth = 13229
         BandType = 0
         LayerName = Foreground2
@@ -14740,7 +14576,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 71811
-        mmTop = 32779
+        mmTop = 34044
         mmWidth = 41539
         BandType = 0
         LayerName = Foreground2
@@ -14778,7 +14614,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 100570
-        mmTop = 28330
+        mmTop = 29020
         mmWidth = 96028
         BandType = 0
         LayerName = Foreground2
@@ -14790,7 +14626,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Shape = stRoundRect
         mmHeight = 4498
         mmLeft = 0
-        mmTop = 36513
+        mmTop = 38008
         mmWidth = 118400
         BandType = 0
         LayerName = Foreground2
@@ -14812,7 +14648,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 28046
-        mmTop = 37306
+        mmTop = 38801
         mmWidth = 88470
         BandType = 0
         LayerName = Foreground2
@@ -14833,7 +14669,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         Transparent = True
         mmHeight = 2117
         mmLeft = 794
-        mmTop = 37042
+        mmTop = 38537
         mmWidth = 15346
         BandType = 0
         LayerName = Foreground2
@@ -14855,7 +14691,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pSimulacao'
         mmHeight = 3440
         mmLeft = 16669
-        mmTop = 37306
+        mmTop = 38801
         mmWidth = 10265
         BandType = 0
         LayerName = Foreground2
@@ -14877,7 +14713,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         DataPipelineName = 'pProdutos'
         mmHeight = 5027
         mmLeft = 0
-        mmTop = -145
+        mmTop = 235
         mmWidth = 197300
         BandType = 4
         LayerName = Foreground2
@@ -14901,7 +14737,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
           PrinterSetup.mmPaperHeight = 297000
           PrinterSetup.mmPaperWidth = 210000
           PrinterSetup.PaperSize = 9
-          Version = '23.05'
+          Version = '23.02'
           mmColumnWidth = 0
           DataPipelineName = 'pProdutos'
           object ppTitleBand2: TppTitleBand
@@ -17115,10 +16951,10 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         OutlineSettings.CreateNode = True
         ShiftRelativeTo = subProdutosEnt
         TraverseAllData = False
-        DataPipelineName = 'pDespesas'
+        DataPipelineName = 'pDespesasEnt'
         mmHeight = 5027
         mmLeft = 0
-        mmTop = 5555
+        mmTop = 5745
         mmWidth = 197300
         BandType = 4
         LayerName = Foreground2
@@ -17128,7 +16964,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
         mmMinHeight = 0
         object ppChildReport1: TppChildReport
           AutoStop = False
-          DataPipeline = pDespesas
+          DataPipeline = pDespesasEnt
           PrinterSetup.BinName = 'Default'
           PrinterSetup.DocumentName = 'Simula'#231#227'o de calculo de importa'#231#227'o'
           PrinterSetup.Duplex = dpNone
@@ -17142,9 +16978,9 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
           PrinterSetup.mmPaperHeight = 297000
           PrinterSetup.mmPaperWidth = 210000
           PrinterSetup.PaperSize = 9
-          Version = '23.05'
+          Version = '23.02'
           mmColumnWidth = 0
-          DataPipelineName = 'pDespesas'
+          DataPipelineName = 'pDespesasEnt'
           object ppTitleBand1: TppTitleBand
             Border.mmPadding = 0
             mmBottomOffset = 0
@@ -17247,15 +17083,15 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               DesignLayer = ppDesignLayer1
               UserName = 'DBText1'
               Border.mmPadding = 0
-              DataField = 'Despesa'
-              DataPipeline = pDespesas
+              DataField = 'Descricao'
+              DataPipeline = pDespesasEnt
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
               Font.Name = 'Arial'
               Font.Size = 6
               Font.Style = []
               Transparent = True
-              DataPipelineName = 'pDespesas'
+              DataPipelineName = 'pDespesasEnt'
               mmHeight = 2646
               mmLeft = 794
               mmTop = 0
@@ -17268,8 +17104,8 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               UserName = 'DBText25'
               BlankWhenZero = True
               Border.mmPadding = 0
-              DataField = 'Valor'
-              DataPipeline = pDespesas
+              DataField = 'Valor_Real'
+              DataPipeline = pDespesasEnt
               DisplayFormat = ',##0.00'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -17278,7 +17114,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               Font.Style = []
               TextAlignment = taRightJustified
               Transparent = True
-              DataPipelineName = 'pDespesas'
+              DataPipelineName = 'pDespesasEnt'
               mmHeight = 2646
               mmLeft = 169235
               mmTop = 0
@@ -17292,7 +17128,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               BlankWhenZero = True
               Border.mmPadding = 0
               DataField = 'Valor_ME'
-              DataPipeline = pDespesas
+              DataPipeline = pDespesasEnt
               DisplayFormat = ',##0.00'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -17301,7 +17137,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               Font.Style = []
               TextAlignment = taRightJustified
               Transparent = True
-              DataPipelineName = 'pDespesas'
+              DataPipelineName = 'pDespesasEnt'
               mmHeight = 2646
               mmLeft = 144384
               mmTop = -47
@@ -17315,7 +17151,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               BlankWhenZero = True
               Border.mmPadding = 0
               DataField = 'Taxa'
-              DataPipeline = pDespesas
+              DataPipeline = pDespesasEnt
               DisplayFormat = ',##0.0000'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -17324,7 +17160,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               Font.Style = []
               TextAlignment = taRightJustified
               Transparent = True
-              DataPipelineName = 'pDespesas'
+              DataPipelineName = 'pDespesasEnt'
               mmHeight = 2646
               mmLeft = 129502
               mmTop = 0
@@ -17370,7 +17206,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               BlankWhenZero = True
               Border.mmPadding = 0
               DataField = 'Valor_ME'
-              DataPipeline = pDespesas
+              DataPipeline = pDespesasEnt
               DisplayFormat = ',##0.00'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -17380,7 +17216,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               TextAlignment = taRightJustified
               Transparent = True
               VerticalAlignment = avCenter
-              DataPipelineName = 'pDespesas'
+              DataPipelineName = 'pDespesasEnt'
               mmHeight = 3020
               mmLeft = 144384
               mmTop = 516
@@ -17394,7 +17230,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               BlankWhenZero = True
               Border.mmPadding = 0
               DataField = 'Valor'
-              DataPipeline = pDespesas
+              DataPipeline = pDespesasEnt
               DisplayFormat = ',##0.00'
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -17404,7 +17240,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               TextAlignment = taRightJustified
               Transparent = True
               VerticalAlignment = avCenter
-              DataPipelineName = 'pDespesas'
+              DataPipelineName = 'pDespesasEnt'
               mmHeight = 3020
               mmLeft = 169235
               mmTop = 516
@@ -17457,7 +17293,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
           PrinterSetup.mmPaperHeight = 297000
           PrinterSetup.mmPaperWidth = 210000
           PrinterSetup.PaperSize = 9
-          Version = '23.05'
+          Version = '23.02'
           mmColumnWidth = 0
           DataPipelineName = 'pDespesaAdm'
           object ppTitleBand4: TppTitleBand
@@ -17562,7 +17398,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               DesignLayer = ppDesignLayer5
               UserName = 'DBText1'
               Border.mmPadding = 0
-              DataField = 'Despesa'
+              DataField = 'Descricao'
               DataPipeline = pDespesaAdm
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -17583,7 +17419,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               UserName = 'DBText46'
               BlankWhenZero = True
               Border.mmPadding = 0
-              DataField = 'Valor'
+              DataField = 'Valor_Real'
               DataPipeline = pDespesaAdm
               DisplayFormat = ',##0.00'
               Font.Charset = DEFAULT_CHARSET
@@ -17772,7 +17608,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
           PrinterSetup.mmPaperHeight = 297000
           PrinterSetup.mmPaperWidth = 210000
           PrinterSetup.PaperSize = 9
-          Version = '23.05'
+          Version = '23.02'
           mmColumnWidth = 0
           DataPipelineName = 'pDespesaSai'
           object ppTitleBand5: TppTitleBand
@@ -17877,7 +17713,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               DesignLayer = ppDesignLayer6
               UserName = 'DBText1'
               Border.mmPadding = 0
-              DataField = 'Despesa'
+              DataField = 'Descricao'
               DataPipeline = pDespesaSai
               Font.Charset = DEFAULT_CHARSET
               Font.Color = clBlack
@@ -17898,7 +17734,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
               UserName = 'DBText78'
               BlankWhenZero = True
               Border.mmPadding = 0
-              DataField = 'Valor'
+              DataField = 'Valor_Real'
               DataPipeline = pDespesaSai
               DisplayFormat = ',##0.00'
               Font.Charset = DEFAULT_CHARSET
@@ -19212,7 +19048,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
           PrinterSetup.mmPaperHeight = 297000
           PrinterSetup.mmPaperWidth = 210000
           PrinterSetup.PaperSize = 9
-          Version = '23.05'
+          Version = '23.02'
           mmColumnWidth = 0
           DataPipelineName = 'pProdutos'
           object ppTitleBand3: TppTitleBand
@@ -22022,17 +21858,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     FetchOptions.AssignedValues = [evRowsetSize]
     FetchOptions.RowsetSize = 100
     SQL.Strings = (
-      'select s.*'
-      '      ,Pais_OrigemNome = po.Nome'
-      '      ,Pais_DestinoNome = pd.Nome'
-      '      ,Modal_Nome = m.Descricao'
-      '      ,Beneficio_Nome = b.Nome'
-      'from SimulaImp s'
-      'left join Paises po on po.Codigo = s.Pais_Origem'
-      'left join Paises pd on pd.Codigo = s.Pais_Destino'
-      'left join ModalidadeImportacao m on m.Codigo = s.Modalidade'
-      'left join BeneficioFiscal b on b.Codigo = s.Beneficio'
-      'order by Simulacao')
+      'select * from SimulaDespesas ')
     Left = 933
     Top = 192
   end
@@ -22041,17 +21867,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     FetchOptions.AssignedValues = [evRowsetSize]
     FetchOptions.RowsetSize = 100
     SQL.Strings = (
-      'select s.*'
-      '      ,Pais_OrigemNome = po.Nome'
-      '      ,Pais_DestinoNome = pd.Nome'
-      '      ,Modal_Nome = m.Descricao'
-      '      ,Beneficio_Nome = b.Nome'
-      'from SimulaImp s'
-      'left join Paises po on po.Codigo = s.Pais_Origem'
-      'left join Paises pd on pd.Codigo = s.Pais_Destino'
-      'left join ModalidadeImportacao m on m.Codigo = s.Modalidade'
-      'left join BeneficioFiscal b on b.Codigo = s.Beneficio'
-      'order by Simulacao')
+      'select * from SimulaDespesas ')
     Left = 933
     Top = 296
   end
@@ -22060,17 +21876,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     FetchOptions.AssignedValues = [evRowsetSize]
     FetchOptions.RowsetSize = 100
     SQL.Strings = (
-      'select s.*'
-      '      ,Pais_OrigemNome = po.Nome'
-      '      ,Pais_DestinoNome = pd.Nome'
-      '      ,Modal_Nome = m.Descricao'
-      '      ,Beneficio_Nome = b.Nome'
-      'from SimulaImp s'
-      'left join Paises po on po.Codigo = s.Pais_Origem'
-      'left join Paises pd on pd.Codigo = s.Pais_Destino'
-      'left join ModalidadeImportacao m on m.Codigo = s.Modalidade'
-      'left join BeneficioFiscal b on b.Codigo = s.Beneficio'
-      'order by Simulacao')
+      'select * from SimulaDespesas ')
     Left = 933
     Top = 400
   end
@@ -22079,17 +21885,7 @@ object fComexSimulacaoImp: TfComexSimulacaoImp
     FetchOptions.AssignedValues = [evRowsetSize]
     FetchOptions.RowsetSize = 100
     SQL.Strings = (
-      'select s.*'
-      '      ,Pais_OrigemNome = po.Nome'
-      '      ,Pais_DestinoNome = pd.Nome'
-      '      ,Modal_Nome = m.Descricao'
-      '      ,Beneficio_Nome = b.Nome'
-      'from SimulaImp s'
-      'left join Paises po on po.Codigo = s.Pais_Origem'
-      'left join Paises pd on pd.Codigo = s.Pais_Destino'
-      'left join ModalidadeImportacao m on m.Codigo = s.Modalidade'
-      'left join BeneficioFiscal b on b.Codigo = s.Beneficio'
-      'order by Simulacao')
+      'select * from SimulaDespesas ')
     Left = 933
     Top = 504
   end

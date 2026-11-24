@@ -6,7 +6,7 @@ uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms, uniGUITypes, uniGUIAbstractClasses, uniGUIClasses, uniGUIRegClasses, uniGUIForm, uniGUIBaseClasses, uniPanel, uniPageControl,
   uniGUIFrame, Vcl.Imaging.pngimage, uniImage, Vcl.Imaging.jpeg, uniImageList, uniTreeView, uniTreeMenu, uniMainMenu, Vcl.Menus, uniLabel, uniScrollBox, uniEdit, Funcoes, FireDAC.Stan.Intf, FireDAC.Stan.Option,
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet, FireDAC.Comp.Client, System.Generics.Collections,
-  uniSweetAlert, uniButton, uniBitBtn, uniSpeedButton, Vcl.AppEvnts;
+  uniSweetAlert, uniButton, uniBitBtn, uniSpeedButton, Vcl.AppEvnts, uniMemo;
 
 type
   TMainForm = class(TUniForm)
@@ -40,8 +40,11 @@ type
     UniButton1: TUniButton;
     iLogoCyber: TUniImage;
     iLogoAtlas: TUniImage;
+    UniButton2: TUniButton;
+    UniMemo1: TUniMemo;
     procedure cPesquisaChange(Sender: TObject);
     procedure mnSairClick(Sender: TObject);
+//    procedure mnBackupClick(Sender: TObject);
     procedure bFecharTodosClick(Sender: TObject);
     procedure bMenuClick(Sender: TObject);
     procedure botao_Atalho(Sender: TObject);
@@ -49,6 +52,7 @@ type
     procedure UniFormCreate(Sender: TObject);
     procedure UniButton1Click(Sender: TObject);
     procedure bFecharClick(Sender: TObject);
+    procedure UniButton2Click(Sender: TObject);
   private
     { Private declarations }
     procedure CriaAba(nFrame: TuniFrame; dFrame: string; Fechar: Boolean);
@@ -146,7 +150,10 @@ uses
  ,FiscalNFManifestar
  ,Estoque_Industrializacao
  ,Estoque_ProcessarEstoque
- ,Estoque_Imobilizado;(*uses p/gerador*)
+ ,Estoque_Imobilizado
+ ,ComexDUIMP
+ ,ComexAPI
+ ,Backup;(*uses p/gerador*)
 
 function MainForm: TMainForm;
 begin
@@ -252,6 +259,18 @@ begin
      fDUIMP.ShowModal;
 end;
 
+procedure TMainForm.UniButton2Click(Sender: TObject);
+var
+  DUIMP: TComexDUIMP;
+begin
+    DUIMP := TComexDUIMP.Create(uniMainModule.Conecta);
+    try
+       UniMemo1.Lines.Text := DUIMP.CarregarProcesso(2);
+    finally
+       DUIMP.Free;
+    end;
+end;
+
 procedure TMainForm.UniFormBeforeShow(Sender: TObject);
 var
    bAtalho: TuniImage;
@@ -260,8 +279,8 @@ var
 begin
      // Carrega os atalhos selecionados.
      //lVersao.Caption := 'Versão '+VersaoEXE(Application.ExeName);
-     mPath           := GetDLLPath+'files\';
-     Atalhos         := TFDQuery.Create(nil);
+     mPath   := GetDLLPath+'files\images\icones\';
+     Atalhos := TFDQuery.Create(nil);
      with Atalhos do begin
           Connection := UniMainModule.Conecta;
           sql.clear;
@@ -288,10 +307,10 @@ begin
                      hint             := fieldbyname('Titulo').asstring;
                      ShowHint         := true;
                      JSInterface.JSConfig('cls', ['icone-sombra']);
-                     if fileexists(fieldbyname('Icone').asstring) then begin
-                        Picture.LoadFromFile(fieldbyname('Icone').asstring);
+                     if fileexists(mpath+fieldbyname('Icone').asstring) then begin
+                        Picture.LoadFromFile(mpath+fieldbyname('Icone').asstring);
                      end else begin
-                        Picture.LoadFromFile(mpath+'images\icones\Atalho0b.png');
+                        Picture.LoadFromFile(mpath+'Atalho.png');
                      end;
                      OnClick := MainForm.Botao_Atalho;
 
@@ -349,6 +368,7 @@ begin
                    MenuItem.Name    := FieldByName('Nome').AsString;
                    // Associar um evento, se existir nome do frame informado.
                    MenuItem.ImageIndex := iif(FieldByName('Icone').isnull, -1, FieldByName('Icone').AsInteger);
+
                    if (not FieldByName('Form').isnull) and (fieldByName('Nome').AsString <> 'mnSair') then begin
                       MenuItem.OnClick := MenuClick;
                    end;
@@ -389,6 +409,75 @@ begin
           end;
      end;
 end;
+
+(*
+procedure TMainForm.mnBackupClick(Sender: TObject);
+var
+   Q: TFDQuery;
+   Bancos: TStringList;
+   i: Integer;
+   mBanco,mArquivo,mData,pPasta: string;
+begin
+     Q      := TFDQuery.Create(nil);
+     Bancos := TStringList.Create;
+     pPasta := 'c:\Backup';
+     try
+        Q.Connection := uniMainModule.Conecta;
+
+        // Lista todos os bancos online, exceto tempdb.
+        with Q.SQL do begin
+             Clear;
+             Add('select name');
+             Add('from sys.databases');
+             Add('where state_desc = ''ONLINE''');
+             Add('  and database_id <> 2');
+             Add('  and source_database_id is null');
+             Add('order by name');
+        end;
+
+        Q.Open;
+        while not Q.Eof do begin
+              Bancos.Add(Q.FieldByName('name').AsString);
+              Q.Next;
+        end;
+        Q.Close;
+
+        if not pPasta.EndsWith('\') then pPasta := pPasta + '\';
+        mData := FormatDateTime('yyyymmdd_hhnnss', Now);
+        for i := 0 to Bancos.Count - 1 do begin
+            mBanco   := Bancos[i];
+            mArquivo := pPasta + mBanco + '_' + mData + '.bak';
+
+            try
+               with Q.SQL do begin
+                    Clear;
+                    Add('backup database ' + QuotedStr(mBanco));
+                    Add('to disk = :Arquivo');
+                    Add('with init, checksum, stats = 10');
+               end;
+
+               // Identificadores de banco precisam de colchetes,
+               // não de aspas simples.
+               Q.SQL[0] := 'backup database [' + StringReplace(mBanco, ']', ']]', [rfReplaceAll]) + ']';
+               Q.ParamByName('Arquivo').AsString := mArquivo;
+               //pLog.Add('Iniciando backup: ' + mBanco);
+               alerta.Text := 'Iniciando backup: ' + mBanco;
+               Q.ExecSQL;
+               //pLog.Add('Backup concluído: ' + mArquivo);
+            except
+               on E: Exception do begin
+                  //pLog.Add('ERRO no banco: ' + mBanco);
+                  //pLog.Add(E.Message);
+               end;
+            end;
+        end;
+        //pLog.Add('Processamento finalizado.');
+     finally
+        Bancos.Free;
+        Q.Free;
+     end;
+end;
+*)
 
 initialization
   RegisterAppFormClass(TMainForm);
@@ -468,6 +557,7 @@ initialization
   RegisterClass(TfEstoque_Industrializacao);
   RegisterClass(TfEstoque_ProcessarEstoque);
   RegisterClass(TfEstoque_Imobilizado);
+  RegisterClass(TfBackup);
   (*RegisterClass p/gerador*)
 
 

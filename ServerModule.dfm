@@ -1,5 +1,4 @@
 object UniServerModule: TUniServerModule
-  OnCreate = UniGUIServerModuleCreate
   TempFolder = 'temp\'
   Title = 'Cybersoft Atlas WEB'
   BGColor = 4859136
@@ -9,8 +8,7 @@ object UniServerModule: TUniServerModule
   Bindings = <>
   MainFormDisplayMode = mfPage
   CustomFiles.Strings = (
-    '\files\css\Cyber_Estilo01.css'
-    '')
+    '\files\css\AtlasNeptune_Formularios.css')
   ServerMessages.UnavailableErrMsg = 'Erro de Communica'#231#227'o'
   ServerMessages.LoadingMessage = 'Carregando...'
   ServerMessages.ExceptionTemplate.Strings = (

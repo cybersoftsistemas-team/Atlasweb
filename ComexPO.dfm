@@ -2,7 +2,7 @@ object fComexPO: TfComexPO
   Left = 0
   Top = 0
   Width = 1178
-  Height = 769
+  Height = 868
   OnCreate = uniFrameCreate
   OnDestroy = uniFrameDestroy
   Font.Name = 'MS Sans Serif'
@@ -11,23 +11,21 @@ object fComexPO: TfComexPO
     Left = 0
     Top = 35
     Width = 1178
-    Height = 734
+    Height = 833
     Hint = ''
-    ActivePage = pDados
+    ActivePage = pProdutos
     Align = alClient
     TabOrder = 0
+    ExplicitHeight = 734
     object pLista: TUniTabSheet
       Hint = ''
       Caption = 'Lista'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
+      ExplicitHeight = 706
       object Grade: TUniDBGrid
         Left = 0
         Top = 27
         Width = 1170
-        Height = 679
+        Height = 778
         Hint = ''
         TitleFont.Name = 'MS Sans Serif'
         DataSource = dsPO
@@ -130,9 +128,10 @@ object fComexPO: TfComexPO
     object pDados: TUniTabSheet
       Hint = ''
       Caption = 'Capa do (PO)'
+      ExplicitHeight = 706
       DesignSize = (
         1170
-        704)
+        805)
       object pFicha: TUniPanel
         Left = 132
         Top = 21
@@ -161,6 +160,7 @@ object fComexPO: TfComexPO
           Width = 350
           Height = 25
           Hint = ''
+          Enabled = False
           ShowHint = True
           DataField = 'Numero'
           DataSource = dsPO
@@ -530,7 +530,7 @@ object fComexPO: TfComexPO
           Height = 25
           Hint = ''
           ShowHint = True
-          ListField = 'Razao_Social;Numero_Filial'
+          ListField = 'Razao_Social;Filial'
           ListSource = dsEmpresas
           KeyField = 'CNPJ'
           ListFieldIndex = 1
@@ -579,18 +579,15 @@ object fComexPO: TfComexPO
       Hint = ''
       ImageIndex = 1
       Caption = 'Itens'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
+      ExplicitHeight = 706
       DesignSize = (
         1170
-        704)
+        805)
       object UniPanel1: TUniPanel
         Left = 36
         Top = 19
         Width = 1100
-        Height = 601
+        Height = 590
         Hint = ''
         ShowHint = True
         ParentShowHint = False
@@ -610,9 +607,9 @@ object fComexPO: TfComexPO
         object Grade2: TUniDBGrid
           AlignWithMargins = True
           Left = 3
-          Top = 155
+          Top = 199
           Width = 1094
-          Height = 402
+          Height = 347
           Hint = ''
           ShowHint = True
           TitleFont.Color = clBlue
@@ -642,7 +639,6 @@ object fComexPO: TfComexPO
               Width = 38
               Font.Name = 'Calibri'
               Font.Style = [fsBold]
-              Alignment = taLeftJustify
               ForceStringFormat = True
               ReadOnly = True
               DisplayFormat = '0000'
@@ -691,7 +687,7 @@ object fComexPO: TfComexPO
               ReadOnly = True
             end
             item
-              FieldName = 'Valor'
+              FieldName = 'Valor_Unitario'
               Title.Alignment = taCenter
               Title.Caption = 'Valor'
               Title.Font.Style = [fsBold]
@@ -714,7 +710,7 @@ object fComexPO: TfComexPO
         object Panel3: TUniPanel
           AlignWithMargins = True
           Left = 3
-          Top = 563
+          Top = 552
           Width = 1094
           Height = 35
           Hint = ''
@@ -723,6 +719,7 @@ object fComexPO: TfComexPO
           TabOrder = 2
           BorderStyle = ubsInset
           Caption = ''
+          ExplicitTop = 563
           object Navegaitens: TUniDBNavigator
             Left = 1
             Top = 1
@@ -875,7 +872,7 @@ object fComexPO: TfComexPO
           Left = 0
           Top = 0
           Width = 1100
-          Height = 152
+          Height = 196
           Hint = ''
           Enabled = False
           ShowHint = True
@@ -884,8 +881,8 @@ object fComexPO: TfComexPO
           TabOrder = 3
           object cQtde: TUniDBEdit
             Left = 10
-            Top = 90
-            Width = 250
+            Top = 118
+            Width = 228
             Height = 25
             Hint = ''
             ShowHint = True
@@ -906,12 +903,12 @@ object fComexPO: TfComexPO
           end
           object cValor: TUniDBEdit
             Left = 10
-            Top = 117
-            Width = 250
+            Top = 145
+            Width = 228
             Height = 25
             Hint = ''
             ShowHint = True
-            DataField = 'Valor'
+            DataField = 'Valor_Unitario'
             DataSource = dsPOItens
             CharCase = ecUpperCase
             ParentFont = False
@@ -928,7 +925,7 @@ object fComexPO: TfComexPO
           end
           object cProduto: TUniDBLookupComboBox
             Left = 10
-            Top = 36
+            Top = 64
             Width = 1074
             Height = 25
             Hint = ''
@@ -955,7 +952,7 @@ object fComexPO: TfComexPO
           end
           object cQuantidade_Unidade: TUniDBEdit
             Left = 10
-            Top = 63
+            Top = 91
             Width = 228
             Height = 25
             Hint = ''
@@ -979,7 +976,7 @@ object fComexPO: TfComexPO
           end
           object cQuantidade_Volumes: TUniDBEdit
             Left = 243
-            Top = 63
+            Top = 91
             Width = 228
             Height = 25
             Hint = ''
@@ -1008,8 +1005,8 @@ object fComexPO: TfComexPO
             Height = 25
             Hint = ''
             ShowHint = True
-            DataField = 'PO'
-            DataSource = dsPOItens
+            DataField = 'Numero'
+            DataSource = dsPO
             CharCase = ecUpperCase
             ParentFont = False
             Font.Color = clBlack
@@ -1023,6 +1020,33 @@ object fComexPO: TfComexPO
             FieldLabelWidth = 80
             FieldLabelSeparator = ' '
             BorderStyle = ubsInset
+          end
+          object cFabricante: TUniDBLookupComboBox
+            Left = 10
+            Top = 37
+            Width = 655
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Codigo;Descricao'
+            ListSource = dsFabricantes
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            ClearButton = True
+            DataField = 'Fabricante'
+            DataSource = dsPOItens
+            ParentFont = False
+            Font.Name = 'MS Sans Serif'
+            Font.Style = [fsBold]
+            AnyMatch = True
+            TabOrder = 7
+            Color = clWindow
+            FieldLabel = 'Fabricante'
+            FieldLabelWidth = 80
+            ForceSelection = True
+            NormalizeString = True
+            Style = csDropDown
           end
         end
       end
@@ -1133,7 +1157,7 @@ object fComexPO: TfComexPO
       OnClick = bSalvarClick
     end
     object bFechar: TUniSpeedButton
-      Left = 528
+      Left = 472
       Top = 0
       Width = 41
       Height = 35
@@ -1147,33 +1171,39 @@ object fComexPO: TfComexPO
       TabOrder = 7
       OnClick = bFecharClick
     end
-    object bImportar: TUniButton
-      Left = 365
-      Top = 0
-      Width = 97
-      Height = 35
-      Hint = ''
-      Caption = 'Importar &Excel'
-      Align = alLeft
-      TabOrder = 8
-      OnClick = bImportarClick
-    end
     object bImprimir: TUniButton
-      Left = 462
+      Left = 406
       Top = 0
       Width = 66
       Height = 35
       Hint = ''
       Caption = 'Im&primir'
       Align = alLeft
-      TabOrder = 9
+      TabOrder = 8
       OnClick = bImprimirClick
+    end
+    object bArq: TUniButton
+      Left = 365
+      Top = 0
+      Width = 41
+      Height = 35
+      Hint = 'Importar Planilha Excel'
+      ShowHint = True
+      ParentShowHint = False
+      Caption = ''
+      Align = alLeft
+      TabOrder = 9
+      ScaleButton = False
+      Images = UniMainModule.imgBotoes
+      ImageIndex = 9
+      IconAlign = iaCenter
+      OnClick = bArqClick
     end
   end
   object tTemp: TFDQuery
     Connection = UniMainModule.Conecta
-    Left = 293
-    Top = 229
+    Left = 435
+    Top = 129
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -1211,10 +1241,6 @@ object fComexPO: TfComexPO
       FieldName = 'Processo'
       Origin = 'Processo'
       Size = 15
-    end
-    object POData: TSQLTimeStampField
-      FieldName = 'Data'
-      Origin = 'Data'
     end
     object POExportador: TSmallintField
       FieldName = 'Exportador'
@@ -1305,26 +1331,29 @@ object fComexPO: TfComexPO
       FieldName = 'Modalidade'
       Origin = 'Modalidade'
     end
+    object POData: TDateField
+      FieldName = 'Data'
+      Origin = 'Data'
+    end
   end
   object dsPO: TDataSource
     DataSet = PO
     Left = 39
-    Top = 179
+    Top = 182
   end
   object Produtos: TFDQuery
-    Active = True
     Connection = UniMainModule.Conecta
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Produtos')
     Left = 39
-    Top = 229
+    Top = 235
   end
   object dsProdutos: TDataSource
     DataSet = Produtos
     Left = 39
-    Top = 279
+    Top = 288
   end
   object Empresas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1333,12 +1362,12 @@ object fComexPO: TfComexPO
     SQL.Strings = (
       'select CNPJ, Razao_Social from Empresas')
     Left = 39
-    Top = 329
+    Top = 341
   end
   object dsEmpresas: TDataSource
     DataSet = Empresas
     Left = 39
-    Top = 379
+    Top = 394
   end
   object Exportadores: TFDQuery
     Active = True
@@ -1348,12 +1377,12 @@ object fComexPO: TfComexPO
     SQL.Strings = (
       'select Codigo, Nome from Destinatarios where Exportador = 1')
     Left = 39
-    Top = 529
+    Top = 554
   end
   object dsExportadores: TDataSource
     DataSet = Exportadores
     Left = 39
-    Top = 579
+    Top = 607
   end
   object Clientes: TFDQuery
     Active = True
@@ -1362,13 +1391,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'select Codigo, Nome from Destinatarios where Cliente = 1')
-    Left = 123
+    Left = 361
     Top = 129
   end
   object dsClientes: TDataSource
     DataSet = Clientes
-    Left = 123
-    Top = 179
+    Left = 361
+    Top = 182
   end
   object CondicaoCambial: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1376,13 +1405,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM CondicaoCambial')
-    Left = 123
-    Top = 229
+    Left = 137
+    Top = 235
   end
   object dsCondicaoCambial: TDataSource
     DataSet = CondicaoCambial
-    Left = 123
-    Top = 279
+    Left = 137
+    Top = 288
   end
   object INCOTERMS: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1390,13 +1419,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM INCOTERMS')
-    Left = 123
-    Top = 329
+    Left = 137
+    Top = 341
   end
   object dsINCOTERMS: TDataSource
     DataSet = INCOTERMS
-    Left = 123
-    Top = 379
+    Left = 137
+    Top = 394
   end
   object Moedas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1405,13 +1434,13 @@ object fComexPO: TfComexPO
     SQL.Strings = (
       'SELECT Codigo, Nome, Simbolo'
       'FROM Moedas')
-    Left = 123
-    Top = 429
+    Left = 137
+    Top = 448
   end
   object dsMoedas: TDataSource
     DataSet = Moedas
-    Left = 123
-    Top = 479
+    Left = 137
+    Top = 501
   end
   object Paises: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1419,13 +1448,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Paises')
-    Left = 123
-    Top = 529
+    Left = 137
+    Top = 554
   end
   object dsPaises: TDataSource
     DataSet = Paises
-    Left = 123
-    Top = 579
+    Left = 137
+    Top = 607
   end
   object TiposProcesso: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1433,13 +1462,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM TiposProcesso')
-    Left = 217
+    Left = 247
     Top = 129
   end
   object dsTiposProcesso: TDataSource
     DataSet = TiposProcesso
-    Left = 217
-    Top = 179
+    Left = 247
+    Top = 182
   end
   object ViaTransporte: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1447,13 +1476,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ViaTransporte')
-    Left = 217
-    Top = 229
+    Left = 247
+    Top = 235
   end
   object dsViaTransporte: TDataSource
     DataSet = ViaTransporte
-    Left = 217
-    Top = 279
+    Left = 247
+    Top = 288
   end
   object TipoProduto: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1461,13 +1490,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM TipoItem')
-    Left = 217
-    Top = 329
+    Left = 247
+    Top = 341
   end
   object dsTipoProduto: TDataSource
     DataSet = TipoProduto
-    Left = 217
-    Top = 379
+    Left = 247
+    Top = 394
   end
   object ProcessosHistorico: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1475,13 +1504,13 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ProcessosHistorico')
-    Left = 217
-    Top = 429
+    Left = 247
+    Top = 448
   end
   object dsProcessosHistorico: TDataSource
     DataSet = ProcessosHistorico
-    Left = 217
-    Top = 479
+    Left = 247
+    Top = 501
   end
   object Processos: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1489,116 +1518,115 @@ object fComexPO: TfComexPO
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ProcessosImp')
-    Left = 218
-    Top = 527
+    Left = 247
+    Top = 554
   end
   object dsProcessos: TDataSource
     DataSet = Processos
-    Left = 217
-    Top = 579
+    Left = 247
+    Top = 607
   end
   object POItens: TFDQuery
     AfterPost = POItensAfterPost
     AfterDelete = POItensAfterDelete
     OnCalcFields = POItensCalcFields
-    IndexFieldNames = 'PO;Empresa'
+    IndexFieldNames = 'Item'
     MasterSource = dsPO
-    MasterFields = 'Numero;Empresa'
+    MasterFields = 'Registro'
     Connection = UniMainModule.Conecta
     FetchOptions.AssignedValues = [evDetailServerCascade]
     FetchOptions.DetailServerCascade = True
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
     UpdateOptions.AutoCommitUpdates = True
-    UpdateOptions.KeyFields = 'Registro'
+    UpdateOptions.KeyFields = 'Registro_PO'
     SQL.Strings = (
       'SELECT * FROM POItens')
-    Left = 293
-    Top = 127
-    object POItensRegistro: TIntegerField
-      FieldName = 'Registro'
-      Origin = 'Registro'
+    Left = 139
+    Top = 129
+    object POItensRegistro_PO: TIntegerField
+      FieldName = 'Registro_PO'
       ProviderFlags = [pfInUpdate, pfInWhere, pfInKey]
-    end
-    object POItensPO: TStringField
-      FieldName = 'PO'
-      Origin = 'PO'
-      Size = 15
-    end
-    object POItensCodigo_Mercadoria: TSmallintField
-      FieldName = 'Codigo_Mercadoria'
-      Origin = 'Codigo_Mercadoria'
+      Required = True
     end
     object POItensItem: TSmallintField
       FieldName = 'Item'
-      Origin = 'Item'
-      DisplayFormat = '0000;0;'
+    end
+    object POItensCodigo_Mercadoria: TSmallintField
+      FieldName = 'Codigo_Mercadoria'
+      Required = True
+    end
+    object POItensCodigo_Fabricante: TStringField
+      FieldName = 'Codigo_Fabricante'
+      Size = 15
+    end
+    object POItensDescricao: TMemoField
+      FieldName = 'Descricao'
+      BlobType = ftMemo
+    end
+    object POItensPosicao: TSmallintField
+      FieldName = 'Posicao'
+    end
+    object POItensOrdem: TStringField
+      FieldName = 'Ordem'
+      Size = 15
+    end
+    object POItensQuantidade: TFMTBCDField
+      FieldName = 'Quantidade'
+      Precision = 18
+      Size = 6
+    end
+    object POItensUM: TStringField
+      FieldName = 'UM'
+      FixedChar = True
+      Size = 3
+    end
+    object POItensValor_Unitario: TFMTBCDField
+      FieldName = 'Valor_Unitario'
+      Precision = 18
+      Size = 6
+    end
+    object POItensQuantidade_Unidade: TFMTBCDField
+      FieldName = 'Quantidade_Unidade'
+      Precision = 18
+      Size = 6
+    end
+    object POItensQuantidade_Volumes: TFMTBCDField
+      FieldName = 'Quantidade_Volumes'
+      Precision = 18
+      Size = 6
+    end
+    object POItensPeso_Liquido: TFMTBCDField
+      FieldName = 'Peso_Liquido'
+      Precision = 18
+      Size = 3
     end
     object POItensNCM: TStringField
-      Alignment = taCenter
       FieldName = 'NCM'
-      Origin = 'NCM'
-      EditMask = '####.##.##;0'
       Size = 8
     end
     object POItensFabricante: TSmallintField
       FieldName = 'Fabricante'
-      Origin = 'Fabricante'
     end
-    object POItensEmpresa: TStringField
-      FieldName = 'Empresa'
-      Origin = 'Empresa'
-      Size = 14
+    object POItensMoeda: TSmallintField
+      FieldName = 'Moeda'
     end
-    object POItensDescricao: TStringField
-      FieldKind = fkLookup
-      FieldName = 'Descricao'
-      LookupDataSet = Produtos
-      LookupKeyFields = 'Codigo'
-      LookupResultField = 'Descricao'
-      KeyFields = 'Codigo_Mercadoria'
-      Size = 500
-      Lookup = True
+    object POItensData_Entrega: TDateField
+      FieldName = 'Data_Entrega'
     end
-    object POItensTotal: TBCDField
-      FieldKind = fkCalculated
-      FieldName = 'Total'
-      DisplayFormat = ',##0.00'
-      Calculated = True
-    end
-    object POItensQuantidade: TBCDField
-      FieldName = 'Quantidade'
-      Origin = 'Quantidade'
-      DisplayFormat = ',##0.000'
-      Precision = 18
-    end
-    object POItensValor: TBCDField
-      FieldName = 'Valor'
-      Origin = 'Valor'
-      DisplayFormat = ',##0.0000'
-      Precision = 18
-    end
-    object POItensQuantidade_Unidade: TBCDField
-      FieldName = 'Quantidade_Unidade'
-      Origin = 'Quantidade_Unidade'
-      DisplayFormat = ',##0.00'
-      Precision = 18
-    end
-    object POItensQuantidade_Volumes: TBCDField
-      FieldName = 'Quantidade_Volumes'
-      Origin = 'Quantidade_Volumes'
-      DisplayFormat = ',##0.000'
-      Precision = 18
+    object POItensFatura: TStringField
+      FieldName = 'Fatura'
+      Size = 15
     end
   end
   object dsPOItens: TDataSource
     DataSet = POItens
-    Left = 293
-    Top = 179
+    Left = 139
+    Top = 182
   end
   object Config: TFDQuery
     Connection = UniMainModule.Conecta
-    Left = 295
-    Top = 328
+    Left = 491
+    Top = 129
   end
   object Beneficios: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1607,11 +1635,25 @@ object fComexPO: TfComexPO
     SQL.Strings = (
       'SELECT * FROM BeneficioFiscal')
     Left = 39
-    Top = 429
+    Top = 448
   end
   object dsBeneficios: TDataSource
     DataSet = Beneficios
     Left = 39
-    Top = 479
+    Top = 501
+  end
+  object Fabricantes: TFDQuery
+    Connection = UniMainModule.Conecta
+    UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
+    UpdateOptions.AutoCommitUpdates = True
+    SQL.Strings = (
+      'select Codigo, Nome from Destinatarios where Fabricante = 1')
+    Left = 361
+    Top = 235
+  end
+  object dsFabricantes: TDataSource
+    DataSet = Fabricantes
+    Left = 361
+    Top = 288
   end
 end

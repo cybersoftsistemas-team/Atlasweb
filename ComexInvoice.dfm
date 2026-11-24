@@ -15,7 +15,7 @@ object fComexInvoice: TfComexInvoice
     Height = 979
     Hint = ''
     Margins.Bottom = 15
-    ActivePage = Abaitens
+    ActivePage = AbaInvoice
     Align = alClient
     ClientEvents.UniEvents.Strings = (
       
@@ -26,10 +26,6 @@ object fComexInvoice: TfComexInvoice
       Hint = ''
       ImageIndex = 1
       Caption = 'Lista'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object Grade: TUniDBGrid
         AlignWithMargins = True
         Left = 3
@@ -173,29 +169,24 @@ object fComexInvoice: TfComexInvoice
     object AbaInvoice: TUniTabSheet
       Hint = ''
       Caption = 'Dados da Invoice'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       object UniScrollBox1: TUniScrollBox
         Left = 0
         Top = 0
         Width = 1009
-        Height = 949
+        Height = 951
         Hint = ''
         Align = alClient
         TabOrder = 0
-        ExplicitHeight = 951
         DesignSize = (
           1007
-          947)
+          949)
         ScrollHeight = 934
         ScrollWidth = 632
         object pFicha: TUniPanel
           Left = 12
           Top = 18
           Width = 838
-          Height = 780
+          Height = 767
           Hint = ''
           ShowHint = True
           ParentShowHint = False
@@ -255,7 +246,7 @@ object fComexInvoice: TfComexInvoice
             FieldLabelSeparator = ' '
             Style = csDropDown
           end
-          object cPaisOrigem: TUniDBLookupComboBox
+          object cPais_Origem: TUniDBLookupComboBox
             Left = 15
             Top = 233
             Width = 400
@@ -343,7 +334,7 @@ object fComexInvoice: TfComexInvoice
             Left = 15
             Top = 368
             Width = 806
-            Height = 41
+            Height = 40
             Hint = ''
             ShowHint = True
             DataField = 'Dados_Bancarios'
@@ -359,9 +350,9 @@ object fComexInvoice: TfComexInvoice
           end
           object cNotificar: TUniDBMemo
             Left = 15
-            Top = 411
+            Top = 410
             Width = 806
-            Height = 55
+            Height = 40
             Hint = ''
             ShowHint = True
             DataField = 'Notificar'
@@ -395,7 +386,7 @@ object fComexInvoice: TfComexInvoice
           end
           object cTotalPeso_Liquido: TUniDBEdit
             Left = 15
-            Top = 495
+            Top = 479
             Width = 400
             Height = 25
             Hint = ''
@@ -413,7 +404,7 @@ object fComexInvoice: TfComexInvoice
           end
           object cTotalPeso_Bruto: TUniDBEdit
             Left = 421
-            Top = 495
+            Top = 479
             Width = 400
             Height = 25
             Hint = ''
@@ -431,7 +422,7 @@ object fComexInvoice: TfComexInvoice
           end
           object cVolumes: TUniDBEdit
             Left = 15
-            Top = 468
+            Top = 452
             Width = 400
             Height = 25
             Hint = ''
@@ -448,7 +439,7 @@ object fComexInvoice: TfComexInvoice
           end
           object cMetro_Cubico: TUniDBEdit
             Left = 421
-            Top = 468
+            Top = 452
             Width = 400
             Height = 25
             Hint = ''
@@ -465,7 +456,7 @@ object fComexInvoice: TfComexInvoice
           end
           object DBEdit3: TUniDBEdit
             Left = 421
-            Top = 522
+            Top = 506
             Width = 400
             Height = 25
             Hint = ''
@@ -483,7 +474,7 @@ object fComexInvoice: TfComexInvoice
           end
           object DBEdit6: TUniDBEdit
             Left = 15
-            Top = 522
+            Top = 506
             Width = 400
             Height = 25
             Hint = ''
@@ -588,6 +579,7 @@ object fComexInvoice: TfComexInvoice
             FieldLabel = 'Processo'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
+            OnExit = cProcessoExit
           end
           object cTaxaCambio: TUniDBEdit
             Left = 15
@@ -648,9 +640,9 @@ object fComexInvoice: TfComexInvoice
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
           end
-          object RxDBLookupCombo1: TUniDBLookupComboBox
+          object cINCOTERMS: TUniDBLookupComboBox
             Left = 15
-            Top = 630
+            Top = 614
             Width = 400
             Height = 25
             Hint = ''
@@ -673,9 +665,9 @@ object fComexInvoice: TfComexInvoice
             FieldLabelSeparator = ' '
             Style = csDropDown
           end
-          object DBEdit10: TUniDBEdit
+          object cLocal_Condicao: TUniDBEdit
             Left = 421
-            Top = 630
+            Top = 614
             Width = 400
             Height = 25
             Hint = ''
@@ -691,9 +683,9 @@ object fComexInvoice: TfComexInvoice
             FieldLabelSeparator = ' '
             BorderStyle = ubsInset
           end
-          object RxDBLookupCombo2: TUniDBLookupComboBox
+          object cMetodo_Valoracao: TUniDBLookupComboBox
             Left = 15
-            Top = 657
+            Top = 641
             Width = 400
             Height = 25
             Hint = ''
@@ -715,9 +707,9 @@ object fComexInvoice: TfComexInvoice
           end
           object cCoberturaCambial: TUniDBComboBox
             Left = 421
-            Top = 657
+            Top = 641
             Width = 400
-            Height = 24
+            Height = 25
             Hint = ''
             ShowHint = True
             AnyMatch = True
@@ -740,7 +732,7 @@ object fComexInvoice: TfComexInvoice
           end
           object RxDBLookupCombo3: TUniDBLookupComboBox
             Left = 15
-            Top = 711
+            Top = 695
             Width = 806
             Height = 25
             Hint = ''
@@ -766,7 +758,7 @@ object fComexInvoice: TfComexInvoice
           end
           object cMotivoCambial: TUniDBLookupComboBox
             Left = 15
-            Top = 684
+            Top = 668
             Width = 806
             Height = 25
             Hint = ''
@@ -789,7 +781,7 @@ object fComexInvoice: TfComexInvoice
           end
           object cMoeda_Frete: TUniDBLookupComboBox
             Left = 15
-            Top = 549
+            Top = 533
             Width = 530
             Height = 25
             Hint = ''
@@ -812,7 +804,7 @@ object fComexInvoice: TfComexInvoice
           end
           object DBEdit11: TUniDBEdit
             Left = 15
-            Top = 576
+            Top = 560
             Width = 400
             Height = 25
             Hint = ''
@@ -830,7 +822,7 @@ object fComexInvoice: TfComexInvoice
           end
           object cMoeda_Seguro: TUniDBLookupComboBox
             Left = 15
-            Top = 603
+            Top = 587
             Width = 400
             Height = 25
             Hint = ''
@@ -856,7 +848,7 @@ object fComexInvoice: TfComexInvoice
           end
           object DBEdit12: TUniDBEdit
             Left = 421
-            Top = 603
+            Top = 587
             Width = 400
             Height = 25
             Hint = ''
@@ -923,7 +915,7 @@ object fComexInvoice: TfComexInvoice
             Left = 421
             Top = 125
             Width = 400
-            Height = 24
+            Height = 25
             Hint = ''
             ShowHint = True
             DataField = 'Condicao_Mercadoria'
@@ -941,7 +933,7 @@ object fComexInvoice: TfComexInvoice
           end
           object DBEdit13: TUniDBEdit
             Left = 421
-            Top = 576
+            Top = 560
             Width = 400
             Height = 25
             Hint = ''
@@ -979,7 +971,7 @@ object fComexInvoice: TfComexInvoice
             Left = 15
             Top = 125
             Width = 400
-            Height = 24
+            Height = 25
             Hint = ''
             ShowHint = True
             DataField = 'Aplicacao'
@@ -1001,7 +993,7 @@ object fComexInvoice: TfComexInvoice
           end
           object DBEdit8: TUniDBEdit
             Left = 15
-            Top = 738
+            Top = 722
             Width = 400
             Height = 25
             Hint = ''
@@ -1019,7 +1011,7 @@ object fComexInvoice: TfComexInvoice
           end
           object DBEdit14: TUniDBEdit
             Left = 422
-            Top = 738
+            Top = 722
             Width = 399
             Height = 25
             Hint = ''
@@ -1096,13 +1088,9 @@ object fComexInvoice: TfComexInvoice
       Hint = ''
       ImageIndex = 2
       Caption = 'Itens da Invoice'
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 256
-      ExplicitHeight = 128
       DesignSize = (
         1009
-        949)
+        951)
       object Fichaitens: TUniPanel
         Left = 49
         Top = 18
@@ -1142,7 +1130,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Quantidade'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Color = clBlack
             Font.Name = 'MS Sans Serif'
@@ -1160,7 +1148,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Valor_UnitarioME'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Color = clBlack
             Font.Name = 'MS Sans Serif'
@@ -1184,7 +1172,7 @@ object fComexInvoice: TfComexInvoice
             BorderStyle = ubsInset
             ClearButton = True
             DataField = 'Codigo_Mercadoria'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Name = 'MS Sans Serif'
             Font.Style = [fsBold]
@@ -1203,7 +1191,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Peso_Liquido'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Color = clBlack
             Font.Name = 'MS Sans Serif'
@@ -1221,7 +1209,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Peso_Bruto'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Color = clBlack
             Font.Name = 'MS Sans Serif'
@@ -1239,7 +1227,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Vinculo_CompVend'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             Caption = 'Indicador Comprador/Vendedor - Vincul'#231#227'o'
             TabOrder = 9
             Items.Strings = (
@@ -1259,7 +1247,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Certificado_MercosulNumero'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Name = 'MS Sans Serif'
             Font.Style = [fsBold]
@@ -1277,7 +1265,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Certificado_MercosulTipo'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             Items.Strings = (
               'CCPTC'
               'CCROM')
@@ -1297,7 +1285,7 @@ object fComexInvoice: TfComexInvoice
             Hint = ''
             ShowHint = True
             DataField = 'Certificado_MercosulQtde'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Color = clBlack
             Font.Name = 'MS Sans Serif'
@@ -1316,7 +1304,7 @@ object fComexInvoice: TfComexInvoice
             Enabled = False
             ShowHint = True
             DataField = 'Invoice'
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             ParentFont = False
             Font.Color = clBlack
             Font.Name = 'MS Sans Serif'
@@ -1362,7 +1350,7 @@ object fComexInvoice: TfComexInvoice
             Margins.Bottom = 1
             ShowHint = True
             ParentShowHint = False
-            DataSource = dsInvoiceItens
+            DataSource = dsItens
             VisibleButtons = [nbFirst, nbPrior, nbNext, nbLast]
             ConfirmDelete = False
             IconSet = icsFontAwesome
@@ -1494,7 +1482,7 @@ object fComexInvoice: TfComexInvoice
           ParentShowHint = False
           TitleFont.Name = 'MS Sans Serif'
           TitleFont.Style = [fsBold]
-          DataSource = dsInvoiceItens
+          DataSource = dsItens
           Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit]
           ReadOnly = True
           WebOptions.Paged = False
@@ -1847,20 +1835,20 @@ object fComexInvoice: TfComexInvoice
       '       isnull(sum(Peso_Bruto), 0)     as Total_PesoBruto'
       'from Invoice'
       '')
-    Left = 568
-    Top = 198
+    Left = 543
+    Top = 200
   end
   object Transportador: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       '')
-    Left = 462
-    Top = 248
+    Left = 469
+    Top = 253
   end
   object dstTransportador: TDataSource
     DataSet = Transportador
-    Left = 462
-    Top = 292
+    Left = 469
+    Top = 306
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -1869,8 +1857,8 @@ object fComexInvoice: TfComexInvoice
     CancelButtonText = 'Cancelar'
     Width = 400
     Padding = 20
-    Left = 568
-    Top = 148
+    Left = 543
+    Top = 149
   end
   object Empresas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1879,12 +1867,12 @@ object fComexInvoice: TfComexInvoice
     SQL.Strings = (
       'SELECT * FROM Empresas')
     Left = 157
-    Top = 248
+    Top = 253
   end
   object dsEmpresas: TDataSource
     DataSet = Empresas
     Left = 157
-    Top = 292
+    Top = 306
   end
   object Fornecedores: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1893,12 +1881,12 @@ object fComexInvoice: TfComexInvoice
     SQL.Strings = (
       'SELECT * FROM Destinatarios where Fornecedor = 1')
     Left = 57
-    Top = 248
+    Top = 253
   end
   object dsFornecedores: TDataSource
     DataSet = Fornecedores
     Left = 57
-    Top = 292
+    Top = 306
   end
   object Ramotividade: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1907,12 +1895,12 @@ object fComexInvoice: TfComexInvoice
     SQL.Strings = (
       'SELECT * FROM Ramotividade')
     Left = 57
-    Top = 340
+    Top = 359
   end
   object dsRamotividade: TDataSource
     DataSet = Ramotividade
     Left = 57
-    Top = 387
+    Top = 412
   end
   object Paises: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1921,12 +1909,12 @@ object fComexInvoice: TfComexInvoice
     SQL.Strings = (
       'SELECT * FROM Paises')
     Left = 57
-    Top = 437
+    Top = 465
   end
   object dsPaises: TDataSource
     DataSet = Paises
     Left = 57
-    Top = 479
+    Top = 518
   end
   object Incoterms: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1935,12 +1923,12 @@ object fComexInvoice: TfComexInvoice
     SQL.Strings = (
       'SELECT * FROM INCOTERMS')
     Left = 57
-    Top = 529
+    Top = 571
   end
   object dsIncoterms: TDataSource
     DataSet = Incoterms
     Left = 57
-    Top = 585
+    Top = 624
   end
   object Moedas: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1949,14 +1937,15 @@ object fComexInvoice: TfComexInvoice
     SQL.Strings = (
       'SELECT * FROM Moedas')
     Left = 157
-    Top = 437
+    Top = 465
   end
   object dsMoedas: TDataSource
     DataSet = Moedas
     Left = 157
-    Top = 479
+    Top = 518
   end
   object Invoice: TFDQuery
+    Active = True
     Connection = UniMainModule.Conecta
     FormatOptions.AssignedValues = [fvDataSnapCompatibility, fvFmtDisplayNumeric, fvFmtEditNumeric, fvCheckPrecision]
     FormatOptions.FmtDisplayNumeric = ',##0.00'
@@ -1964,9 +1953,9 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
-      'select * from Invoice where numero = '#39'#0000000001'#39)
-    Left = 56
-    Top = 148
+      'select * from Invoice where NUmero = '#39'H20090901-07BR'#39)
+    Left = 57
+    Top = 149
     object InvoiceRegistro: TIntegerField
       FieldName = 'Registro'
       Origin = 'Registro'
@@ -2017,15 +2006,23 @@ object fComexInvoice: TfComexInvoice
       FixedChar = True
       Size = 3
     end
-    object InvoicePais_Origem: TStringField
+    object InvoicePais_Origem: TSmallintField
       FieldName = 'Pais_Origem'
       Origin = 'Pais_Origem'
-      Size = 4
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
     end
-    object InvoicePais_Destino: TStringField
+    object InvoicePais_Destino: TSmallintField
       FieldName = 'Pais_Destino'
       Origin = 'Pais_Destino'
-      Size = 4
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+    end
+    object InvoicePais_Aquisicao: TSmallintField
+      FieldName = 'Pais_Aquisicao'
+      Origin = 'Pais_Aquisicao'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
     end
     object InvoiceDestino: TStringField
       FieldName = 'Destino'
@@ -2049,11 +2046,13 @@ object fComexInvoice: TfComexInvoice
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
     end
-    object InvoiceTaxa_Cambio: TFloatField
+    object InvoiceTaxa_Cambio: TFMTBCDField
       FieldName = 'Taxa_Cambio'
       Origin = 'Taxa_Cambio'
-      DisplayFormat = ',##0.0000'
-      EditFormat = ',##0.0000'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceLocal_Embarque: TStringField
       FieldName = 'Local_Embarque'
@@ -2089,52 +2088,66 @@ object fComexInvoice: TfComexInvoice
       Origin = 'Destinatario'
       BlobType = ftMemo
     end
-    object InvoicePeso_Liquido: TFloatField
+    object InvoicePeso_Liquido: TFMTBCDField
       FieldName = 'Peso_Liquido'
       Origin = 'Peso_Liquido'
-      DisplayFormat = ',##0.000'
-      EditFormat = ',##0.000'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoicePeso_Bruto: TFloatField
+    object InvoicePeso_Bruto: TFMTBCDField
       FieldName = 'Peso_Bruto'
       Origin = 'Peso_Bruto'
-      DisplayFormat = ',##0.000'
-      EditFormat = ',##0.000'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceVolumes_Quantidade: TFloatField
+    object InvoiceVolumes_Quantidade: TFMTBCDField
       FieldName = 'Volumes_Quantidade'
       Origin = 'Volumes_Quantidade'
-      DisplayFormat = ',##0.000'
-      EditFormat = ',##0.000'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceVolumes_Numero: TStringField
       FieldName = 'Volumes_Numero'
       Origin = 'Volumes_Numero'
       Size = 30
     end
-    object InvoiceMetro_Cubico: TFloatField
+    object InvoiceMetro_Cubico: TFMTBCDField
       FieldName = 'Metro_Cubico'
       Origin = 'Metro_Cubico'
-      DisplayFormat = ',##0.000'
-      EditFormat = ',##0.000'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceTotal_Fatura: TCurrencyField
+    object InvoiceTotal_Fatura: TFMTBCDField
       FieldName = 'Total_Fatura'
       Origin = 'Total_Fatura'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceTotal_FaturaME: TCurrencyField
+    object InvoiceTotal_FaturaME: TFMTBCDField
       FieldName = 'Total_FaturaME'
       Origin = 'Total_FaturaME'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceQuantidade_Total: TFloatField
+    object InvoiceQuantidade_Total: TFMTBCDField
       FieldName = 'Quantidade_Total'
       Origin = 'Quantidade_Total'
-      DisplayFormat = ',##0.000'
-      EditFormat = ',##0.000'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceObservacoes: TMemoField
       FieldName = 'Observacoes'
@@ -2244,29 +2257,37 @@ object fComexInvoice: TfComexInvoice
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
     end
-    object InvoiceComissao_Recebida: TFloatField
+    object InvoiceComissao_Recebida: TFMTBCDField
       FieldName = 'Comissao_Recebida'
       Origin = 'Comissao_Recebida'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceComissao_Paga: TFloatField
+    object InvoiceComissao_Paga: TFMTBCDField
       FieldName = 'Comissao_Paga'
       Origin = 'Comissao_Paga'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceQuantidade_Unidade: TFloatField
+    object InvoiceQuantidade_Unidade: TFMTBCDField
       FieldName = 'Quantidade_Unidade'
       Origin = 'Quantidade_Unidade'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceFator: TFloatField
+    object InvoiceFator: TFMTBCDField
       FieldName = 'Fator'
       Origin = 'Fator'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceMoeda_Exp: TSmallintField
       FieldName = 'Moeda_Exp'
@@ -2274,11 +2295,13 @@ object fComexInvoice: TfComexInvoice
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
     end
-    object InvoiceCotacao_Exp: TFloatField
+    object InvoiceCotacao_Exp: TFMTBCDField
       FieldName = 'Cotacao_Exp'
       Origin = 'Cotacao_Exp'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceMoeda_Imp: TSmallintField
       FieldName = 'Moeda_Imp'
@@ -2286,17 +2309,21 @@ object fComexInvoice: TfComexInvoice
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
     end
-    object InvoiceCotacao_Imp: TFloatField
+    object InvoiceCotacao_Imp: TFMTBCDField
       FieldName = 'Cotacao_Imp'
       Origin = 'Cotacao_Imp'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceFrete_PrePaid: TCurrencyField
+    object InvoiceFrete_PrePaid: TFMTBCDField
       FieldName = 'Frete_PrePaid'
       Origin = 'Frete_PrePaid'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceMoeda_Frete: TSmallintField
       FieldName = 'Moeda_Frete'
@@ -2304,23 +2331,29 @@ object fComexInvoice: TfComexInvoice
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
     end
-    object InvoiceCotacao_Frete: TFloatField
+    object InvoiceCotacao_Frete: TFMTBCDField
       FieldName = 'Cotacao_Frete'
       Origin = 'Cotacao_Frete'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceIRPJ: TFloatField
+    object InvoiceIRPJ: TFMTBCDField
       FieldName = 'IRPJ'
       Origin = 'IRPJ'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceCSLL: TFloatField
+    object InvoiceCSLL: TFMTBCDField
       FieldName = 'CSLL'
       Origin = 'CSLL'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceBase_Comissao: TStringField
       FieldName = 'Base_Comissao'
@@ -2381,15 +2414,23 @@ object fComexInvoice: TfComexInvoice
       Origin = 'Condicao_Mercadoria'
       Size = 5
     end
-    object InvoiceSeguro: TFloatField
+    object InvoiceSeguro: TFMTBCDField
       FieldName = 'Seguro'
       Origin = 'Seguro'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceMoeda_Seguro: TSmallintField
       FieldName = 'Moeda_Seguro'
       Origin = 'Moeda_Seguro'
+      DisplayFormat = ',##0.00'
+      EditFormat = ',##0.00'
+    end
+    object InvoiceModalidade: TSmallintField
+      FieldName = 'Modalidade'
+      Origin = 'Modalidade'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
     end
@@ -2399,11 +2440,13 @@ object fComexInvoice: TfComexInvoice
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
     end
-    object InvoiceFrete_Collect: TCurrencyField
+    object InvoiceFrete_Collect: TFMTBCDField
       FieldName = 'Frete_Collect'
       Origin = 'Frete_Collect'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object InvoiceCondicao_Frete: TStringField
       FieldName = 'Condicao_Frete'
@@ -2415,28 +2458,27 @@ object fComexInvoice: TfComexInvoice
       Origin = 'Numero_ROF'
       Size = 8
     end
-    object InvoiceValor_CoberturaCambial: TCurrencyField
+    object InvoiceValor_CoberturaCambial: TFMTBCDField
       FieldName = 'Valor_CoberturaCambial'
       Origin = 'Valor_CoberturaCambial'
       DisplayFormat = ',##0.00'
       EditFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object InvoiceModalidade: TSmallintField
-      FieldName = 'Modalidade'
-      Origin = 'Modalidade'
-      DisplayFormat = ',##0.00'
-      EditFormat = ',##0.00'
+    object InvoiceFUNDAP: TBooleanField
+      FieldName = 'FUNDAP'
+      Origin = 'FUNDAP'
     end
-    object InvoicePais_Aquisicao: TStringField
-      FieldName = 'Pais_Aquisicao'
-      Origin = 'Pais_Aquisicao'
-      Size = 4
+    object InvoiceMultiModal: TBooleanField
+      FieldName = 'MultiModal'
+      Origin = 'MultiModal'
     end
   end
   object dsInvoice: TDataSource
     DataSet = Invoice
     Left = 57
-    Top = 198
+    Top = 200
   end
   object Produtos: TFDQuery
     Active = True
@@ -2450,12 +2492,12 @@ object fComexInvoice: TfComexInvoice
       '      ,NCM'
       'from Produtos')
     Left = 157
-    Top = 340
+    Top = 359
   end
   object dsProdutos: TDataSource
     DataSet = Produtos
     Left = 157
-    Top = 387
+    Top = 412
   end
   object Cotacao: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2464,12 +2506,12 @@ object fComexInvoice: TfComexInvoice
     SQL.Strings = (
       'SELECT * FROM Cotacao')
     Left = 157
-    Top = 529
+    Top = 571
   end
   object dsCotacao: TDataSource
     DataSet = Cotacao
     Left = 157
-    Top = 585
+    Top = 624
   end
   object CondicaoCambial: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2477,13 +2519,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM CondicaoCambial')
-    Left = 253
-    Top = 148
+    Left = 262
+    Top = 149
   end
   object dsCondicaoCambial: TDataSource
     DataSet = CondicaoCambial
-    Left = 253
-    Top = 198
+    Left = 262
+    Top = 200
   end
   object MetodoValoracao: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2491,13 +2533,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM MetodoValoracao')
-    Left = 253
-    Top = 248
+    Left = 262
+    Top = 253
   end
   object dsMetodoValoracao: TDataSource
     DataSet = MetodoValoracao
-    Left = 253
-    Top = 292
+    Left = 262
+    Top = 306
   end
   object Processos: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2505,13 +2547,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ProcessosImp')
-    Left = 253
-    Top = 340
+    Left = 262
+    Top = 359
   end
   object dsProcessos: TDataSource
     DataSet = Processos
-    Left = 253
-    Top = 387
+    Left = 262
+    Top = 412
   end
   object PO: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2519,13 +2561,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM PO')
-    Left = 253
-    Top = 437
+    Left = 262
+    Top = 465
   end
   object dsPO: TDataSource
     DataSet = PO
-    Left = 253
-    Top = 479
+    Left = 262
+    Top = 518
   end
   object genciaFinanciadora: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2533,13 +2575,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM genciaFinanciadora')
-    Left = 253
-    Top = 529
+    Left = 262
+    Top = 571
   end
   object dsgenciaFinanciadora: TDataSource
     DataSet = genciaFinanciadora
-    Left = 253
-    Top = 585
+    Left = 262
+    Top = 624
   end
   object MotivoCambial: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2547,13 +2589,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM MotivoCambial')
-    Left = 357
-    Top = 148
+    Left = 373
+    Top = 149
   end
   object dsMotivoCambial: TDataSource
     DataSet = MotivoCambial
-    Left = 357
-    Top = 198
+    Left = 373
+    Top = 200
   end
   object Modalidades: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2561,13 +2603,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ModalidadeImportacao')
-    Left = 357
-    Top = 248
+    Left = 373
+    Top = 253
   end
   object dsModalidades: TDataSource
     DataSet = Modalidades
-    Left = 357
-    Top = 292
+    Left = 373
+    Top = 306
   end
   object ViaTransporte: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2575,13 +2617,13 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ViaTransporte')
-    Left = 357
-    Top = 340
+    Left = 373
+    Top = 359
   end
   object dsViaTransporte: TDataSource
     DataSet = ViaTransporte
-    Left = 357
-    Top = 387
+    Left = 373
+    Top = 412
   end
   object NCM: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2589,175 +2631,168 @@ object fComexInvoice: TfComexInvoice
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM NCM')
-    Left = 357
-    Top = 437
+    Left = 373
+    Top = 465
   end
   object dsNCM: TDataSource
     DataSet = NCM
-    Left = 357
-    Top = 479
+    Left = 373
+    Top = 518
   end
   object AgFinanc: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from AgenciaFinanciadora ')
-    Left = 462
-    Top = 340
+    Left = 469
+    Top = 359
   end
   object dsAgFinanc: TDataSource
     DataSet = AgFinanc
-    Left = 462
-    Top = 387
+    Left = 469
+    Top = 412
   end
   object MetodoVal: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from MetodoValoracao')
-    Left = 465
-    Top = 437
+    Left = 469
+    Top = 465
   end
   object dsMetodoVal: TDataSource
     DataSet = MetodoVal
-    Left = 465
-    Top = 479
+    Left = 469
+    Top = 518
   end
-  object InvoiceItens: TFDQuery
-    IndexFieldNames = 'Empresa;Invoice'
+  object Itens: TFDQuery
+    Active = True
     MasterSource = dsInvoice
-    MasterFields = 'Empresa;Numero'
+    MasterFields = 'Registro'
     DetailFields = 'Empresa;Invoice'
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select *'
       'from InvoiceItens'
       'where Invoice = '#39'#0000000001'#39)
-    Left = 156
-    Top = 148
-    object InvoiceItensRegistro: TLargeintField
+    Left = 157
+    Top = 149
+    object ItensRegistro: TLargeintField
       FieldName = 'Registro'
       Origin = 'Registro'
       Required = True
     end
-    object InvoiceItensItem: TSmallintField
-      Alignment = taLeftJustify
-      FieldName = 'Item'
-      Origin = 'Item'
-      DisplayFormat = '0000'
-      EditFormat = '0000'
-    end
-    object InvoiceItensEmpresa: TStringField
+    object ItensEmpresa: TStringField
       FieldName = 'Empresa'
       Origin = 'Empresa'
       Size = 14
     end
-    object InvoiceItensInvoice: TStringField
+    object ItensInvoice: TStringField
       FieldName = 'Invoice'
       Origin = 'Invoice'
       Size = 40
     end
-    object InvoiceItensCodigo_Mercadoria: TIntegerField
-      Alignment = taLeftJustify
-      FieldName = 'Codigo_Mercadoria'
-      Origin = 'Codigo_Mercadoria'
-    end
-    object InvoiceItensUnidade_Quantidade: TStringField
-      FieldName = 'Unidade_Quantidade'
-      Origin = 'Unidade_Quantidade'
-      Size = 3
-    end
-    object InvoiceItensUnidade_Peso: TStringField
-      FieldName = 'Unidade_Peso'
-      Origin = 'Unidade_Peso'
-      Size = 3
-    end
-    object InvoiceItensUnidade: TStringField
-      FieldName = 'Unidade'
-      Origin = 'Unidade'
-      Size = 3
-    end
-    object InvoiceItensQuantidade: TFloatField
-      FieldName = 'Quantidade'
-      Origin = 'Quantidade'
-      DisplayFormat = ',##0.000'
-    end
-    object InvoiceItensValor_Unitario: TFloatField
-      FieldName = 'Valor_Unitario'
-      Origin = 'Valor_Unitario'
-      DisplayFormat = ',##0.0000'
-    end
-    object InvoiceItensPeso_Liquido: TFloatField
-      FieldName = 'Peso_Liquido'
-      Origin = 'Peso_Liquido'
-      DisplayFormat = ',##0.000'
-    end
-    object InvoiceItensPeso_Bruto: TFloatField
-      FieldName = 'Peso_Bruto'
-      Origin = 'Peso_Bruto'
-      DisplayFormat = ',##0.000'
-    end
-    object InvoiceItensValor_UnitarioME: TFloatField
-      FieldName = 'Valor_UnitarioME'
-      Origin = 'Valor_UnitarioME'
-      DisplayFormat = ',##0.0000'
-    end
-    object InvoiceItensNCM: TStringField
-      FieldName = 'NCM'
-      Origin = 'NCM'
-      Size = 8
-    end
-    object InvoiceItensImp_Exp: TStringField
+    object ItensImp_Exp: TStringField
       FieldName = 'Imp_Exp'
       Origin = 'Imp_Exp'
       FixedChar = True
       Size = 1
     end
-    object InvoiceItensFabricante: TSmallintField
+    object ItensItem: TSmallintField
+      FieldName = 'Item'
+      Origin = 'Item'
+    end
+    object ItensCodigo_Mercadoria: TIntegerField
+      FieldName = 'Codigo_Mercadoria'
+      Origin = 'Codigo_Mercadoria'
+    end
+    object ItensUnidade_Quantidade: TStringField
+      FieldName = 'Unidade_Quantidade'
+      Origin = 'Unidade_Quantidade'
+      Size = 3
+    end
+    object ItensUnidade_Peso: TStringField
+      FieldName = 'Unidade_Peso'
+      Origin = 'Unidade_Peso'
+      Size = 3
+    end
+    object ItensUnidade: TStringField
+      FieldName = 'Unidade'
+      Origin = 'Unidade'
+      Size = 3
+    end
+    object ItensQuantidade: TFMTBCDField
+      FieldName = 'Quantidade'
+      Origin = 'Quantidade'
+      Precision = 18
+      Size = 6
+    end
+    object ItensValor_Unitario: TFMTBCDField
+      FieldName = 'Valor_Unitario'
+      Origin = 'Valor_Unitario'
+      Precision = 18
+      Size = 6
+    end
+    object ItensPeso_Liquido: TFMTBCDField
+      FieldName = 'Peso_Liquido'
+      Origin = 'Peso_Liquido'
+      Precision = 18
+      Size = 6
+    end
+    object ItensPeso_Bruto: TFMTBCDField
+      FieldName = 'Peso_Bruto'
+      Origin = 'Peso_Bruto'
+      Precision = 18
+      Size = 6
+    end
+    object ItensValor_UnitarioME: TFMTBCDField
+      FieldName = 'Valor_UnitarioME'
+      Origin = 'Valor_UnitarioME'
+      Precision = 18
+      Size = 6
+    end
+    object ItensNCM: TStringField
+      FieldName = 'NCM'
+      Origin = 'NCM'
+      Size = 8
+    end
+    object ItensFabricante: TSmallintField
       FieldName = 'Fabricante'
       Origin = 'Fabricante'
     end
-    object InvoiceItensPO: TStringField
+    object ItensPO: TStringField
       FieldName = 'PO'
       Origin = 'PO'
       Size = 15
     end
-    object InvoiceItensVinculo_CompVend: TStringField
+    object ItensVinculo_CompVend: TStringField
       FieldName = 'Vinculo_CompVend'
       Origin = 'Vinculo_CompVend'
       Size = 32
     end
-    object InvoiceItensCertificado_MercoSulTipo: TStringField
+    object ItensCertificado_MercoSulTipo: TStringField
       FieldName = 'Certificado_MercoSulTipo'
       Origin = 'Certificado_MercoSulTipo'
       FixedChar = True
       Size = 5
     end
-    object InvoiceItensCertificado_MercoSulNumero: TStringField
+    object ItensCertificado_MercoSulNumero: TStringField
       FieldName = 'Certificado_MercoSulNumero'
       Origin = 'Certificado_MercoSulNumero'
     end
-    object InvoiceItensCertificado_MercoSulQtde: TFloatField
+    object ItensCertificado_MercoSulQtde: TFMTBCDField
       FieldName = 'Certificado_MercoSulQtde'
       Origin = 'Certificado_MercoSulQtde'
-    end
-    object InvoiceItensDescricao: TStringField
-      FieldKind = fkLookup
-      FieldName = 'Descricao'
-      LookupDataSet = Produtos
-      LookupKeyFields = 'Codigo'
-      LookupResultField = 'Descricao'
-      KeyFields = 'Codigo_Mercadoria'
-      Size = 250
-      Lookup = True
+      Precision = 18
+      Size = 6
     end
   end
-  object dsInvoiceItens: TDataSource
-    DataSet = InvoiceItens
-    Left = 154
-    Top = 198
+  object dsItens: TDataSource
+    DataSet = Itens
+    Left = 157
+    Top = 200
   end
   object ItensLPCO: TFDQuery
     IndexFieldNames = 'Invoice;Codigo_Mercadoria'
-    MasterSource = dsInvoiceItens
+    MasterSource = dsItens
     MasterFields = 'Invoice;Codigo_Mercadoria'
     DetailFields = 'Invoice;Codigo_Mercadoria'
     Connection = UniMainModule.Conecta
@@ -2770,7 +2805,7 @@ object fComexInvoice: TfComexInvoice
         '      ,LPCO_Numero = (select Numero from LPCO lp where lp.LPCO =' +
         ' iil.LPCO)'
       'from InvoiceItensLPCO iil')
-    Left = 461
+    Left = 469
     Top = 149
     object ItensLPCORegistro: TFDAutoIncField
       FieldName = 'Registro'
@@ -2808,7 +2843,7 @@ object fComexInvoice: TfComexInvoice
   end
   object dsItensLPCO: TDataSource
     DataSet = ItensLPCO
-    Left = 462
-    Top = 198
+    Left = 469
+    Top = 200
   end
 end

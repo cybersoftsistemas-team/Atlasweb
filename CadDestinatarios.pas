@@ -317,6 +317,7 @@ type
     cRG: TUniDBEdit;
     cPassaporte: TUniDBEdit;
     UniDBCheckBox11: TUniDBCheckBox;
+    UniDBEdit26: TUniDBEdit;
     procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado: boolean);
     procedure bSalvarClick(Sender: TObject);

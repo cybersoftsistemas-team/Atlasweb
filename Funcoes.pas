@@ -44,6 +44,7 @@ function PegaCSTCBS(TabItens: TFDQuery; pOper, pProd: Integer): string;
 function PegaCSTIBS(TabItens: TFDQuery; pOper, pProd: Integer): string;
 procedure AlinharPanels(pFrame: TuniFrame; Largura: integer);
 procedure LigaBotoes(pFrame: TUniFrame; Estado: boolean);
+procedure AutoAjustarColunas(pGrid: TUniStringGrid);
 
 // Funções de strings.
 function QuebraString(BaseString, BreakString: string): TStringList;
@@ -4153,6 +4154,22 @@ begin
             end;
          end;
      end;
+end;
+
+// Auto ajusta colunas de unistringgrid.
+procedure AutoAjustarColunas(pGrid: TUniStringGrid);
+var
+   mCol, mLin, mLargura, mTamanho: Integer;
+begin
+   for mCol := 0 to pGrid.ColCount-1 do begin
+       mLargura := 50;
+       for mLin := 0 to pGrid.RowCount-1 do begin
+           mTamanho := (Length(trim(pGrid.Cells[mCol, mLin])) * 4) + 2;
+           if mTamanho > mLargura then
+              mLargura := mTamanho;
+       end;
+       pGrid.ColWidths[mCol] := mLargura;
+   end;
 end;
 
 

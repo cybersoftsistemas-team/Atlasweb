@@ -35,12 +35,13 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       TabOrder = 1
     end
     object bAdicionar: TUniSpeedButton
-      Left = 140
+      Left = 143
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Adicionar novo registro.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -49,12 +50,13 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       OnClick = bAdicionarClick
     end
     object bEditar: TUniSpeedButton
-      Left = 181
+      Left = 184
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Editar registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -63,12 +65,13 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       OnClick = bEditarClick
     end
     object bExcluir: TUniSpeedButton
-      Left = 222
+      Left = 225
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Excluir registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -77,12 +80,13 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       OnClick = bExcluirClick
     end
     object bCancelar: TUniSpeedButton
-      Left = 304
+      Left = 307
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Cancelar modifica'#231#245'es feitas no registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -91,12 +95,13 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       OnClick = bCancelarClick
     end
     object bGravar: TUniSpeedButton
-      Left = 263
+      Left = 266
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Salva o registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -105,12 +110,13 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       OnClick = bGravarClick
     end
     object bFechar: TUniSpeedButton
-      Left = 345
+      Left = 348
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Fecha a tela de cadastro atual.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -282,7 +288,6 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
           1278
           936)
         ScrollHeight = 497
-        ScrollWidth = 167
         object UniPanel1: TUniPanel
           Left = 167
           Top = 32
@@ -414,7 +419,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
             FieldLabelSeparator = ' '
             Style = csDropDown
           end
-          object clModalidade_Importacao: TUniDBLookupComboBox
+          object cModalidade: TUniDBLookupComboBox
             Left = 18
             Top = 125
             Width = 420
@@ -426,7 +431,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
             KeyField = 'Codigo'
             ListFieldIndex = 1
             BorderStyle = ubsInset
-            DataField = 'Modalidade_Importacao'
+            DataField = 'Modalidade'
             DataSource = dsDUIMP
             TabOrder = 7
             Color = clWindow
@@ -690,14 +695,6 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
             FieldLabelSeparator = ' '
             Style = csDropDown
           end
-        end
-        object UniNumberEdit1: TUniNumberEdit
-          Left = 46
-          Top = 158
-          Width = 121
-          Hint = ''
-          TabOrder = 1
-          DecimalSeparator = ','
         end
       end
     end
@@ -1765,34 +1762,15 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       end
     end
   end
-  object tReg: TFDQuery
-    Connection = UniMainModule.Conecta
-    Left = 52
-    Top = 178
-  end
   object tTmp: TFDQuery
     Connection = UniMainModule.Conecta
-    Left = 164
-    Top = 82
-  end
-  object DUIMP: TFDQuery
-    BeforePost = DUIMPBeforePost
-    BeforeDelete = DUIMPBeforeDelete
-    Connection = UniMainModule.Conecta
-    FetchOptions.AssignedValues = [evMode, evRowsetSize, evLiveWindowParanoic]
-    FetchOptions.RowsetSize = 250
-    FetchOptions.LiveWindowParanoic = False
-    UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
-    UpdateOptions.AutoCommitUpdates = True
-    SQL.Strings = (
-      'select * from DUIMP')
-    Left = 52
-    Top = 82
+    Left = 535
+    Top = 197
   end
   object dsDUIMP: TDataSource
     DataSet = DUIMP
     Left = 52
-    Top = 130
+    Top = 143
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -1809,84 +1787,84 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
     SQL.Strings = (
       'select * from MotivoAdmissaoTemp')
     Left = 52
-    Top = 232
+    Top = 197
   end
   object dsMotivoAdm: TDataSource
     DataSet = MotivoAdm
     Left = 52
-    Top = 282
+    Top = 251
   end
   object ModalidadeImp: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from ModalidadeImp')
-    Left = 164
-    Top = 130
+    Left = 182
+    Top = 90
   end
   object dsModalidadeImp: TDataSource
     DataSet = ModalidadeImp
-    Left = 164
-    Top = 178
+    Left = 182
+    Top = 143
   end
   object TiposDeclaracao: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from TiposDeclaracao')
     Left = 52
-    Top = 330
+    Top = 303
   end
   object dsTiposDeclaracao: TDataSource
     DataSet = TiposDeclaracao
     Left = 52
-    Top = 377
+    Top = 356
   end
   object ProcessosImp: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Processo from ProcessosImp')
-    Left = 164
-    Top = 232
+    Left = 182
+    Top = 197
   end
   object dsProcessosImp: TDataSource
     DataSet = ProcessosImp
-    Left = 164
-    Top = 282
+    Left = 182
+    Top = 251
   end
   object TipoImportador: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from TiposDeclaracao')
     Left = 52
-    Top = 425
+    Top = 409
   end
   object dsTipoImportador: TDataSource
     DataSet = TipoImportador
     Left = 52
-    Top = 472
+    Top = 462
   end
   object ModalidadesDespacho: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from ModalidadesDespacho')
-    Left = 164
-    Top = 330
+    Left = 182
+    Top = 303
   end
   object dsModalidadesDespacho: TDataSource
     DataSet = ModalidadesDespacho
-    Left = 164
-    Top = 377
+    Left = 182
+    Top = 356
   end
   object URF: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from LocalDesembaraco')
-    Left = 164
-    Top = 426
+    Left = 182
+    Top = 409
   end
   object dsURF: TDataSource
     DataSet = URF
-    Left = 164
-    Top = 473
+    Left = 182
+    Top = 462
   end
   object Destinatarios: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1895,121 +1873,121 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       'from Destinatarios'
       'where Cliente = 1')
     Left = 52
-    Top = 525
+    Top = 515
   end
   object dsDestinatarios: TDataSource
     DataSet = Destinatarios
     Left = 52
-    Top = 572
+    Top = 568
   end
   object Paises: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from Paises')
-    Left = 164
-    Top = 527
+    Left = 182
+    Top = 515
   end
   object dsPaises: TDataSource
     DataSet = Paises
-    Left = 164
-    Top = 574
+    Left = 182
+    Top = 568
   end
   object ViaTransporte: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from ViaTransporte')
     Left = 52
-    Top = 620
+    Top = 622
   end
   object dsViaTransporte: TDataSource
     DataSet = ViaTransporte
     Left = 52
-    Top = 667
+    Top = 675
   end
   object DocumentoCarga: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from DocumentoCarga')
-    Left = 164
-    Top = 623
+    Left = 182
+    Top = 622
   end
   object dsDocumentoCarga: TDataSource
     DataSet = DocumentoCarga
-    Left = 164
-    Top = 670
+    Left = 182
+    Top = 675
   end
   object TipoConhecimento: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from TipoConhecimento')
-    Left = 52
-    Top = 717
+    Left = 429
+    Top = 90
   end
   object dsTipoConhecimento: TDataSource
     DataSet = TipoConhecimento
-    Left = 52
-    Top = 764
+    Left = 429
+    Top = 143
   end
   object TipoManifesto: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from TipoManifesto'
       '')
-    Left = 161
-    Top = 722
+    Left = 429
+    Top = 197
   end
   object dsTipoManifesto: TDataSource
     DataSet = TipoManifesto
-    Left = 161
-    Top = 769
+    Left = 429
+    Top = 250
   end
   object RecintoAduaneiro: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from RecintoAduaneiro')
-    Left = 266
-    Top = 82
+    Left = 302
+    Top = 90
   end
   object dsRecintoAduaneiro: TDataSource
     DataSet = RecintoAduaneiro
-    Left = 266
-    Top = 130
+    Left = 302
+    Top = 143
   end
   object RecintoSetor: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from OrgaosSRF')
-    Left = 267
-    Top = 178
+    Left = 302
+    Top = 197
   end
   object dsRecintoSetor: TDataSource
     DataSet = RecintoSetor
-    Left = 267
-    Top = 232
+    Left = 302
+    Top = 251
   end
   object Bancos: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Nome, Conta from Bancos')
-    Left = 265
-    Top = 282
+    Left = 302
+    Top = 303
   end
   object dsBancos: TDataSource
     DataSet = Bancos
-    Left = 265
-    Top = 330
+    Left = 302
+    Top = 356
   end
   object Moedas: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from Moedas')
-    Left = 265
-    Top = 379
+    Left = 302
+    Top = 409
   end
   object dsMoedas: TDataSource
     DataSet = Moedas
-    Left = 265
-    Top = 427
+    Left = 302
+    Top = 462
   end
   object DUIMPAcrescimo: TFDQuery
     MasterSource = dsDUIMP
@@ -2019,8 +1997,8 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       
         'select *, Descricao = cast('#39#39' as varchar(60)) from DUIMPAcrescim' +
         'o')
-    Left = 264
-    Top = 477
+    Left = 302
+    Top = 515
     object DUIMPAcrescimoRegistro: TIntegerField
       FieldName = 'Registro'
       Origin = 'Registro'
@@ -2069,20 +2047,20 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
   end
   object dsDUIMPAcrescimo: TDataSource
     DataSet = DUIMPAcrescimo
-    Left = 264
-    Top = 525
+    Left = 302
+    Top = 568
   end
   object dsAcrescimos: TDataSource
     DataSet = Acrescimos
-    Left = 263
-    Top = 625
+    Left = 302
+    Top = 675
   end
   object Acrescimos: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from Acrescimos')
-    Left = 263
-    Top = 577
+    Left = 302
+    Top = 621
   end
   object TotalAcr: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2097,8 +2075,8 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       'from DIAcrescimo dia'
       'where DI = '#39'TMP#1'#39
       'group by dia.moeda')
-    Left = 264
-    Top = 672
+    Left = 429
+    Top = 303
     object TotalAcrMoeda: TIntegerField
       FieldName = 'Moeda'
       Origin = 'Moeda'
@@ -2125,8 +2103,8 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
   end
   object dsTotalAcr: TDataSource
     DataSet = TotalAcr
-    Left = 264
-    Top = 720
+    Left = 429
+    Top = 356
   end
   object MotivoSit: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2134,12 +2112,19 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
       'select * '
       'from MotivoSituacao'
       '')
-    Left = 262
-    Top = 770
+    Left = 535
+    Top = 90
   end
   object dsMotivoSit: TDataSource
     DataSet = MotivoSit
-    Left = 262
-    Top = 818
+    Left = 535
+    Top = 143
+  end
+  object DUIMP: TFDQuery
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      'select * from DUIMP')
+    Left = 52
+    Top = 90
   end
 end

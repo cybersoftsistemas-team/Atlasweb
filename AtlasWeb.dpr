@@ -9,8 +9,11 @@
 AtlasWeb;
 
 uses
+  MidasLib,
   uniGUIISAPI,
   Forms,
+  Winapi.Windows,
+  Winapi.ShellAPI,
   ServerModule in 'ServerModule.pas' {UniServerModule: TUniGUIServerModule},
   MainModule in 'MainModule.pas' {UniMainModule: TUniGUIMainModule},
   Main in 'Main.pas' {MainForm: TUniForm},
@@ -108,7 +111,10 @@ uses
   FiscalNFManifestar in 'FiscalNFManifestar.pas' {fFiscalNFManifestar: TUniFrame},
   NFeDistribuicao in 'NFeDistribuicao.pas',
   Container in 'Container.pas' {fContainer: TUniFrame},
-  ComexSimulacaoImp in 'ComexSimulacaoImp.pas' {fComexSimulacaoImp: TUniFrame};
+  ComexSimulacaoImp in 'ComexSimulacaoImp.pas' {fComexSimulacaoImp: TUniFrame},
+  ComexDUIMP in 'ComexDUIMP.pas',
+  ComexAPI in 'ComexAPI.pas',
+  Backup in 'Backup.pas' {fBackup: TUniFrame};
 
 (*uses p/gerador*)
 
@@ -126,6 +132,11 @@ begin
   ReportMemoryLeaksOnShutdown := True;
   Application.Initialize;
   TUniServerModule.Create(Application);
+
+  {$IFDEF DEBUG}
+     if IsDebuggerPresent then ShellExecute(0, 'open', 'http://localhost:8077/', nil, nil, SW_SHOWNORMAL);
+  {$ENDIF}
+
   Application.Run;
 {$endif}
 

@@ -308,8 +308,6 @@ type
     ProcessosImpNavio_DataPrevista: TDateField;
     ProcessosImpNavio_DataChegada: TDateField;
     ProcessosImpCliente: TIntegerField;
-    ProcessosImpProcesso_Abertura: TDateField;
-    ProcessosImpProcesso_Fechamento: TDateField;
     ProcessosImpConta_Impostos: TStringField;
     ProcessosImpConta_Despesas: TStringField;
     ProcessosImpBloqueado: TBooleanField;
@@ -452,6 +450,8 @@ type
     ProcessosImpRegistro: TLargeintField;
     ProcessosImpOrigem: TStringField;
     ProcessosImpPais: TStringField;
+    ProcessosImpData_Abertura: TDateField;
+    ProcessosImpData_Fechamento: TDateField;
     procedure UniFrameCreate(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado:boolean);

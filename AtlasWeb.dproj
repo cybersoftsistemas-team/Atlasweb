@@ -73,7 +73,7 @@
         <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win32)'!=''">
-        <DCC_UsePackage>DBXSqliteDriver;RESTComponents;DBXDb2Driver;DBXInterBaseDriver;vclactnband;rbCIDE1926;vclFireDAC;rbDAD1926;rbDB1926;ACBr_TEFD;emsclientfiredac;dacfmx260;tethering;svnui;DataSnapFireDAC;Compactador;FireDACADSDriver;ACBr_SATWS;ACBr_BPeDabpeESCPOS;rbRest1926;ACBr_BPe;DBXMSSQLDriver;FireDACMSSQLDriver;vcltouch;ACBr_NFe;vcldb;bindcompfmx;svn;Intraweb;DBXOracleDriver;inetdb;ACBr_NFeDanfeESCPOS;ACBr_Diversos;ACBr_TXTComum;FmxTeeUI;emsedge;FireDACIBDriver;fmx;fmxdae;vclib;rbUSER1926;dacvcl260;ACBr_Ponto;FireDACDBXDriver;dbexpress;IndyCore;rbRIDE1926;vclx;rbDIDE1926;dsnap;DataSnapCommon;emsclient;uniGUI26Chart;FireDACCommon;uniGUI26m;ACBr_PCNComum;RESTBackendComponents;Macro;uSynEdit_R2022;ACBR_DeSTDA;VCLRESTComponents;ACBr_Reinf;soapserver;ACBr_SAT;vclie;bindengine;DBXMySQLDriver;FireDACOracleDriver;CloudService;FireDACMySQLDriver;DBXFirebirdDriver;rbRCL1926;ACBr_PAF;rbTCUI1926;ACBr_Sintegra;FireDACCommonODBC;FireDACCommonDriver;ACBr_GNRE;DataSnapClient;ACBr_SATECFVirtual;inet;bindcompdbx;dclRBDBE1926;IndyIPCommon;ACBr_TCP;vcl;DBXSybaseASEDriver;IndyIPServer;ACBr_CTe;rbRAP1926;IndySystem;ACBr_SATExtratoESCPOS;FireDACDb2Driver;ACBr_Integrador;dsnapcon;sdac260;ACBr_synapse;ACBre_Social;rbIDE1926;FireDACMSAccDriver;fmxFireDAC;FireDACInfxDriver;vclimg;ACBr_SPEDImportar;TeeDB;FireDAC;uniGUI26VCL;ACBr_SPED;ACBr_MDFe;emshosting;ACBr_Comum;rbTC1926;FireDACSqliteDriver;FireDACPgDriver;ibmonitor;FireDACASADriver;sdacvcl260;FireDACTDataDriver;DBXOdbcDriver;FMXTee;tdstream260;crcontrols260;soaprtl;DbxCommonDriver;rbBDE1926;rbRTL1926;ibxpress;Tee;ACBr_LFD;xmlrtl;soapmidas;ibxbindings;fmxobj;vclwinx;FireDACDSDriver;rtl;emsserverresource;DbxClientDriver;DBXSybaseASADriver;dac260;CustomIPTransport;vcldsnap;dclRBADO1926;ACBr_OpenSSL;ACBr_DFeComum;dclRBIBE1926;ACBr_Convenio115;bindcomp;appanalytics;ACBr_Serial;DBXInformixDriver;IndyIPClient;frce;bindcompvcl;sdacfmx260;dclRBE1926;dclRBFireDAC1926;TeeUI;ACBr_BlocoX;RtmRxCtl260;dbxcds;VclSmp;rbIBE1926;FireDACODBCDriver;RtmRxDB260;rbADO1926;ACBr_NFCeECFVirtual;ACBr_Boleto;ACBr_ANe;dsnapxml;dbrtl;inetdbxpress;FireDACMongoDBDriver;IndyProtocols;rbDBE1926;rbFireDAC1926;ACBr_SEF2;rbUSERDesign1926;ACBr_NFSe;ACBr_MTER;fmxase;$(DCC_UsePackage)</DCC_UsePackage>
+        <DCC_UsePackage>DBXSqliteDriver;RESTComponents;DBXDb2Driver;DBXInterBaseDriver;vclactnband;rbCIDE1926;vclFireDAC;rbDAD1926;rbDB1926;ACBr_TEFD;emsclientfiredac;dacfmx260;tethering;DataSnapFireDAC;Compactador;FireDACADSDriver;ACBr_SATWS;ACBr_BPeDabpeESCPOS;rbRest1926;ACBr_BPe;DBXMSSQLDriver;FireDACMSSQLDriver;vcltouch;ACBr_NFe;vcldb;bindcompfmx;Intraweb;DBXOracleDriver;inetdb;ACBr_NFeDanfeESCPOS;ACBr_Diversos;ACBr_TXTComum;FmxTeeUI;emsedge;FireDACIBDriver;fmx;fmxdae;vclib;rbUSER1926;dacvcl260;ACBr_Ponto;FireDACDBXDriver;dbexpress;IndyCore;rbRIDE1926;vclx;rbDIDE1926;dsnap;DataSnapCommon;emsclient;uniGUI26Chart;FireDACCommon;uniGUI26m;ACBr_PCNComum;RESTBackendComponents;Macro;uSynEdit_R2022;ACBR_DeSTDA;VCLRESTComponents;ACBr_Reinf;soapserver;ACBr_SAT;vclie;bindengine;DBXMySQLDriver;FireDACOracleDriver;CloudService;FireDACMySQLDriver;DBXFirebirdDriver;rbRCL1926;ACBr_PAF;rbTCUI1926;ACBr_Sintegra;FireDACCommonODBC;FireDACCommonDriver;ACBr_GNRE;DataSnapClient;ACBr_SATECFVirtual;inet;bindcompdbx;dclRBDBE1926;IndyIPCommon;ACBr_TCP;vcl;DBXSybaseASEDriver;IndyIPServer;ACBr_CTe;rbRAP1926;IndySystem;ACBr_SATExtratoESCPOS;FireDACDb2Driver;ACBr_Integrador;dsnapcon;sdac260;ACBr_synapse;ACBre_Social;rbIDE1926;FireDACMSAccDriver;fmxFireDAC;FireDACInfxDriver;vclimg;ACBr_SPEDImportar;TeeDB;FireDAC;uniGUI26VCL;ACBr_SPED;ACBr_MDFe;emshosting;ACBr_Comum;rbTC1926;FireDACSqliteDriver;FireDACPgDriver;ibmonitor;FireDACASADriver;sdacvcl260;FireDACTDataDriver;DBXOdbcDriver;FMXTee;tdstream260;crcontrols260;soaprtl;DbxCommonDriver;rbBDE1926;rbRTL1926;ibxpress;Tee;ACBr_LFD;xmlrtl;soapmidas;ibxbindings;fmxobj;vclwinx;FireDACDSDriver;rtl;emsserverresource;DbxClientDriver;DBXSybaseASADriver;dac260;CustomIPTransport;vcldsnap;dclRBADO1926;ACBr_OpenSSL;ACBr_DFeComum;dclRBIBE1926;ACBr_Convenio115;bindcomp;appanalytics;ACBr_Serial;DBXInformixDriver;IndyIPClient;frce;bindcompvcl;sdacfmx260;dclRBE1926;dclRBFireDAC1926;TeeUI;ACBr_BlocoX;RtmRxCtl260;dbxcds;VclSmp;rbIBE1926;FireDACODBCDriver;RtmRxDB260;rbADO1926;ACBr_NFCeECFVirtual;ACBr_Boleto;ACBr_ANe;dsnapxml;dbrtl;inetdbxpress;FireDACMongoDBDriver;IndyProtocols;rbDBE1926;rbFireDAC1926;ACBr_SEF2;rbUSERDesign1926;ACBr_NFSe;ACBr_MTER;fmxase;office2K;$(DCC_UsePackage)</DCC_UsePackage>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;Bde;$(DCC_Namespace)</DCC_Namespace>
         <BT_BuildType>Debug</BT_BuildType>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
@@ -81,9 +81,11 @@
         <Manifest_File>$(BDS)\bin\default_app.manifest</Manifest_File>
         <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
         <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
+        <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
+        <Icon_MainIcon>AtlasWeb_Icon2.ico</Icon_MainIcon>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win64)'!=''">
-        <DCC_UsePackage>DBXSqliteDriver;RESTComponents;DBXDb2Driver;DBXInterBaseDriver;vclactnband;vclFireDAC;emsclientfiredac;dacfmx260;tethering;DataSnapFireDAC;FireDACADSDriver;DBXMSSQLDriver;FireDACMSSQLDriver;vcltouch;vcldb;bindcompfmx;Intraweb;DBXOracleDriver;inetdb;FmxTeeUI;emsedge;FireDACIBDriver;fmx;fmxdae;vclib;dacvcl260;FireDACDBXDriver;dbexpress;IndyCore;vclx;dsnap;DataSnapCommon;emsclient;uniGUI26Chart;FireDACCommon;uniGUI26m;RESTBackendComponents;uSynEdit_R2022;VCLRESTComponents;soapserver;vclie;bindengine;DBXMySQLDriver;FireDACOracleDriver;CloudService;FireDACMySQLDriver;DBXFirebirdDriver;FireDACCommonODBC;FireDACCommonDriver;DataSnapClient;inet;bindcompdbx;IndyIPCommon;vcl;DBXSybaseASEDriver;IndyIPServer;IndySystem;FireDACDb2Driver;dsnapcon;sdac260;FireDACMSAccDriver;fmxFireDAC;FireDACInfxDriver;vclimg;TeeDB;FireDAC;uniGUI26VCL;emshosting;FireDACSqliteDriver;FireDACPgDriver;ibmonitor;FireDACASADriver;sdacvcl260;FireDACTDataDriver;DBXOdbcDriver;FMXTee;tdstream260;crcontrols260;soaprtl;DbxCommonDriver;ibxpress;Tee;xmlrtl;soapmidas;ibxbindings;fmxobj;vclwinx;FireDACDSDriver;rtl;emsserverresource;DbxClientDriver;DBXSybaseASADriver;dac260;CustomIPTransport;vcldsnap;bindcomp;appanalytics;DBXInformixDriver;IndyIPClient;bindcompvcl;sdacfmx260;TeeUI;dbxcds;VclSmp;FireDACODBCDriver;dsnapxml;dbrtl;inetdbxpress;FireDACMongoDBDriver;IndyProtocols;fmxase;$(DCC_UsePackage)</DCC_UsePackage>
+        <DCC_UsePackage>DBXSqliteDriver;RESTComponents;DBXDb2Driver;DBXInterBaseDriver;vclactnband;vclFireDAC;emsclientfiredac;dacfmx260;tethering;DataSnapFireDAC;FireDACADSDriver;DBXMSSQLDriver;FireDACMSSQLDriver;vcltouch;vcldb;bindcompfmx;Intraweb;DBXOracleDriver;inetdb;FmxTeeUI;emsedge;FireDACIBDriver;fmx;fmxdae;vclib;dacvcl260;FireDACDBXDriver;dbexpress;IndyCore;vclx;dsnap;DataSnapCommon;emsclient;uniGUI26Chart;FireDACCommon;uniGUI26m;RESTBackendComponents;uSynEdit_R2022;VCLRESTComponents;soapserver;vclie;bindengine;DBXMySQLDriver;FireDACOracleDriver;CloudService;FireDACMySQLDriver;DBXFirebirdDriver;FireDACCommonODBC;FireDACCommonDriver;DataSnapClient;inet;bindcompdbx;IndyIPCommon;vcl;DBXSybaseASEDriver;IndyIPServer;IndySystem;FireDACDb2Driver;dsnapcon;sdac260;FireDACMSAccDriver;fmxFireDAC;FireDACInfxDriver;vclimg;TeeDB;FireDAC;uniGUI26VCL;emshosting;FireDACSqliteDriver;FireDACPgDriver;ibmonitor;FireDACASADriver;sdacvcl260;FireDACTDataDriver;DBXOdbcDriver;FMXTee;tdstream260;crcontrols260;soaprtl;DbxCommonDriver;ibxpress;Tee;xmlrtl;soapmidas;ibxbindings;fmxobj;vclwinx;FireDACDSDriver;rtl;emsserverresource;DbxClientDriver;DBXSybaseASADriver;dac260;CustomIPTransport;vcldsnap;bindcomp;appanalytics;DBXInformixDriver;IndyIPClient;bindcompvcl;sdacfmx260;TeeUI;dbxcds;VclSmp;FireDACODBCDriver;dsnapxml;dbrtl;inetdbxpress;FireDACMongoDBDriver;IndyProtocols;fmxase;office2K;$(DCC_UsePackage)</DCC_UsePackage>
         <DCC_Namespace>Winapi;System.Win;Data.Win;Datasnap.Win;Web.Win;Soap.Win;Xml.Win;$(DCC_Namespace)</DCC_Namespace>
         <BT_BuildType>Debug</BT_BuildType>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
@@ -103,10 +105,10 @@
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
-        <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
+        <UWP_DelphiLogo150>AtlasWeb_Icon4.ico</UWP_DelphiLogo150>
+        <UWP_DelphiLogo44>AtlasWeb_Icon4.ico</UWP_DelphiLogo44>
         <VerInfo_Keys>CompanyName=Cybersoft Sistemas Ltda.;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.0;InternalName=Atlas Web;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
-        <Icon_MainIcon>AtlasWeb_Icon.ico</Icon_MainIcon>
+        <Icon_MainIcon>AtlasWeb_Icon4.ico</Icon_MainIcon>
         <PreBuildEvent><![CDATA[powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Projetos\Atlasweb\VerificaConexoes.ps1" -Projeto "C:\Projetos\Atlasweb"
 $(PreBuildEvent)]]></PreBuildEvent>
     </PropertyGroup>
@@ -123,15 +125,18 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <DCC_DebugInformation>0</DCC_DebugInformation>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win32)'!=''">
-        <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
         <AppDPIAwarenessMode>PerMonitorV2</AppDPIAwarenessMode>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
-        <UWP_DelphiLogo44>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png</UWP_DelphiLogo44>
-        <UWP_DelphiLogo150>$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png</UWP_DelphiLogo150>
-        <VerInfo_Keys>CompanyName=Cybersoft;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.36;InternalName=ERPImporta;LegalCopyright=;LegalTrademarks=;OriginalFilename=ERP Importa;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
-        <Icon_MainIcon>c_original_logo_icon_146611.ico</Icon_MainIcon>
+        <UWP_DelphiLogo44>AtlasWeb_Icon4.ico</UWP_DelphiLogo44>
+        <UWP_DelphiLogo150>AtlasWeb_Icon4.ico</UWP_DelphiLogo150>
+        <VerInfo_Keys>CompanyName=Cybersoft;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.66;InternalName=ERPImporta;LegalCopyright=;LegalTrademarks=;OriginalFilename=ERP Importa;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <Icon_MainIcon>AtlasWeb_Icon4.ico</Icon_MainIcon>
         <VerInfo_AutoIncVersion>true</VerInfo_AutoIncVersion>
-        <VerInfo_Build>36</VerInfo_Build>
+        <VerInfo_Build>66</VerInfo_Build>
+        <VerInfo_Locale>1033</VerInfo_Locale>
+        <DCC_Define>RELEASE</DCC_Define>
+        <PostBuildEvent><![CDATA[ren "$(OUTPUTPATH)" "AtlasWeb.dep"
+$(PostBuildEvent)]]></PostBuildEvent>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2_Win64)'!=''">
         <AppEnableRuntimeThemes>true</AppEnableRuntimeThemes>
@@ -391,7 +396,6 @@ $(PreBuildEvent)]]></PreBuildEvent>
         </DCCReference>
         <DCCReference Include="CadNavios.pas">
             <Form>fCadNavios</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="Embarques.pas">
@@ -400,52 +404,42 @@ $(PreBuildEvent)]]></PreBuildEvent>
         </DCCReference>
         <DCCReference Include="EmbarquesLaudosBL.pas">
             <Form>LaudosBL</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="ConfigCampos.pas">
             <Form>fConfigCampos</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="CadOperacaoFiscalFormula.pas">
             <Form>fCadOperacaoFiscalFormula</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="FatPedidoItensDUIMP.pas">
             <Form>fFatPedidoItensDUIMP</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="FatPedidoNFItem.pas">
             <Form>fFatPedidoNFItem</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="FatPedidoVeiculo.pas">
             <Form>fFatPedidoVeiculo</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="FatPedidoNFDetalhe.pas">
             <Form>fFatPedidoNFDetalhe</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="FatPedidoNFLote.pas">
             <Form>fFatPedidoNFLote</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="DUIMP.pas">
             <Form>fDUIMP</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="FatPedidoItensDUIMPItem.pas">
             <Form>fFatPedidoItensDUIMPItem</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="ComexPO.pas">
@@ -454,7 +448,6 @@ $(PreBuildEvent)]]></PreBuildEvent>
         </DCCReference>
         <DCCReference Include="ComexContratoCambio.pas">
             <Form>fComexContratoCambio</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="PagarReceber.Dados.pas"/>
@@ -462,39 +455,32 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <DCCReference Include="PagarReceber.Service.pas"/>
         <DCCReference Include="ComexInvoice.pas">
             <Form>fComexInvoice</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="CadLPCO.pas">
             <Form>fCadLPCO</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="ComexInvoiceLPCO.pas">
             <Form>fComexInvoiceLPCO</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="FiscalNFTerceiros.pas">
             <Form>fFiscalNFTerceiros</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="ValidaCRUD.pas"/>
         <DCCReference Include="Dialogo.pas">
             <Form>fDialogo</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniForm</DesignClass>
         </DCCReference>
         <DCCReference Include="FiscalNFTerceirosItens.pas">
             <Form>fFiscalNFTerceirosItens</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="ImportaNFe.pas"/>
         <DCCReference Include="Estoque_Industrializacao.pas">
             <Form>fEstoque_Industrializacao</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="Estoque_ProcessarEstoque.pas">
@@ -508,18 +494,21 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <DCCReference Include="Tradutor.pas"/>
         <DCCReference Include="FiscalNFManifestar.pas">
             <Form>fFiscalNFManifestar</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="NFeDistribuicao.pas"/>
         <DCCReference Include="Container.pas">
             <Form>fContainer</Form>
-            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <DCCReference Include="ComexSimulacaoImp.pas">
             <Form>fComexSimulacaoImp</Form>
-            <FormType>dfm</FormType>
+            <DesignClass>TUniFrame</DesignClass>
+        </DCCReference>
+        <DCCReference Include="ComexDUIMP.pas"/>
+        <DCCReference Include="ComexAPI.pas"/>
+        <DCCReference Include="Backup.pas">
+            <Form>fBackup</Form>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <BuildConfiguration Include="Base">
@@ -543,12 +532,14 @@ $(PreBuildEvent)]]></PreBuildEvent>
                     <Source Name="MainSource">AtlasWeb.dpr</Source>
                 </Source>
                 <Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\DataExplorerDBXPlugin370.bpl">DBExpress Data Explorer Integration</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\DataExplorerDBXPluginInt370.bpl">DBExpress InterBase Data Explorer Integration</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dclDataSnapClient370.bpl">Embarcadero DBExpress DataSnap Client Components</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dclDataSnapCommon370.bpl">Embarcadero DBExpress DataSnap Common Design package</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dcl31w370.bpl">Delphi 1.0 Compatibility Components</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\dclbcbsmp370.bpl">C++Builder Sample Components Package</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\uSynEdit_D2026.bpl">uSynEdit component suite</Excluded_Packages>
+                    <Excluded_Packages Name="C:\Users\Public\Documents\Embarcadero\Studio\37.0\Bpl\SynEditDD370.bpl">TurboPack SynEdit Delphi designtime package</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\svnide370.bpl">Embarcadero Subversion Integration</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\Skia.Package.FMX.Designtime370.bpl">Skia4Delphi FMX Designtime package</Excluded_Packages>
+                    <Excluded_Packages Name="$(BDSBIN)\Skia.Package.VCL.Designtime370.bpl">Skia4Delphi VCL Designtime package</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclDataSnapNativeClient370.bpl">Embarcadero DBExpress DataSnap Native Client Components</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dclDataSnapServer370.bpl">Embarcadero DBExpress DataSnap Server Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\DataExplorerDBXPluginEnt370.bpl">DBExpress Enterprise Data Explorer Integration</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclDataSnapConnectors370.bpl">Embarcadero DataSnap Connector Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclDataSnapIndy10ServerTransport370.bpl">Embarcadero DBExpress DataSnap Server Transport Components</Excluded_Packages>
@@ -558,7 +549,6 @@ $(PreBuildEvent)]]></PreBuildEvent>
                     <Excluded_Packages Name="$(BDSBIN)\dclado370.bpl">Embarcadero ADO DB Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\bcboffice2k370.bpl">Embarcadero C++Builder Office 2000 Servers Package</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\bcbofficexp370.bpl">Embarcadero C++Builder Office XP Servers Package</Excluded_Packages>
-                    <Excluded_Packages Name="$(BDSBIN)\dcloffice2k370.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp370.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
                 </Excluded_Packages>
             </Delphi.Personality>
@@ -566,8 +556,27 @@ $(PreBuildEvent)]]></PreBuildEvent>
                 <DeployFile LocalName="$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_150.png" Configuration="Release" Class="UWP_DelphiLogo150"/>
                 <DeployFile LocalName="$(BDS)\bin\Artwork\Windows\UWP\delphi_UwpDefault_44.png" Configuration="Release" Class="UWP_DelphiLogo44"/>
                 <DeployFile LocalName="AtlasWeb.exe" Configuration="Debug" Class="ProjectOutput"/>
+                <DeployFile LocalName="AtlasWeb.exe" Configuration="Debug" Class="ProjectOutput">
+                    <Platform Name="Win32">
+                        <RemoteName>AtlasWeb.exe</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
                 <DeployFile LocalName="AtlasWeb.exe" Configuration="Release" Class="ProjectOutput"/>
-                <DeployFile LocalName="AtlasWeb.rsm" Configuration="Debug" Class="DebugSymbols"/>
+                <DeployFile LocalName="AtlasWeb_Icon4.ico" Configuration="Debug" Class="UWP_DelphiLogo44">
+                    <Platform Name="Win32">
+                        <RemoteDir>Assets\</RemoteDir>
+                        <RemoteName>Logo44x44.png</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="AtlasWeb_Icon4.ico" Configuration="Release" Class="UWP_DelphiLogo44">
+                    <Platform Name="Win32">
+                        <RemoteDir>Assets\</RemoteDir>
+                        <RemoteName>Logo44x44.png</RemoteName>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
                 <DeployFile LocalName="Win32\Debug\AppxManifest.xml" Configuration="Debug" Class="ProjectUWPManifest"/>
                 <DeployFile LocalName="img\Logo_Laranja.png" Configuration="Debug" Class="UWP_DelphiLogo150"/>
                 <DeployClass Name="AdditionalDebugSymbols">
@@ -1539,6 +1548,14 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <PreLinkEvent/>
         <PreLinkEventIgnoreExitCode>False</PreLinkEventIgnoreExitCode>
         <PostBuildEvent/>
+        <PostBuildEventIgnoreExitCode>False</PostBuildEventIgnoreExitCode>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(Config)'=='Release' And '$(Platform)'=='Win32'">
+        <PreBuildEvent/>
+        <PreBuildEventIgnoreExitCode>False</PreBuildEventIgnoreExitCode>
+        <PreLinkEvent/>
+        <PreLinkEventIgnoreExitCode>False</PreLinkEventIgnoreExitCode>
+        <PostBuildEvent>ren &quot;$(OUTPUTPATH)&quot; &quot;AtlasWeb.dep&quot;</PostBuildEvent>
         <PostBuildEventIgnoreExitCode>False</PostBuildEventIgnoreExitCode>
     </PropertyGroup>
 </Project>

@@ -74,7 +74,6 @@ type
     cVia: TUniDBLookupComboBox;
     cTipo_Mercadoria: TUniDBLookupComboBox;
     cTotal: TUniFormattedNumberEdit;
-    bImportar: TUniButton;
     bImprimir: TUniButton;
     pBarraPesq: TUniPanel;
     cPesquisa: TUniEdit;
@@ -99,7 +98,6 @@ type
     PORegistro: TIntegerField;
     PONumero: TStringField;
     POProcesso: TStringField;
-    POData: TSQLTimeStampField;
     POExportador: TSmallintField;
     PORequisitante: TStringField;
     POVia_Transporte: TSmallintField;
@@ -120,22 +118,32 @@ type
     bPesquisa: TUniSpeedButton;
     cEmpresa: TUniDBLookupComboBox;
     cINCOTERMS: TUniDBLookupComboBox;
-    POItensRegistro: TIntegerField;
-    POItensPO: TStringField;
-    POItensCodigo_Mercadoria: TSmallintField;
-    POItensItem: TSmallintField;
-    POItensNCM: TStringField;
-    POItensFabricante: TSmallintField;
-    POItensEmpresa: TStringField;
-    POItensDescricao: TStringField;
-    POItensTotal: TBCDField;
     POModalidade: TSmallintField;
     Beneficios: TFDQuery;
     dsBeneficios: TDataSource;
-    POItensQuantidade: TBCDField;
-    POItensValor: TBCDField;
-    POItensQuantidade_Unidade: TBCDField;
-    POItensQuantidade_Volumes: TBCDField;
+    bArq: TUniButton;
+    POData: TDateField;
+    POItensRegistro_PO: TIntegerField;
+    POItensItem: TSmallintField;
+    POItensCodigo_Mercadoria: TSmallintField;
+    POItensCodigo_Fabricante: TStringField;
+    POItensDescricao: TMemoField;
+    POItensPosicao: TSmallintField;
+    POItensOrdem: TStringField;
+    POItensQuantidade: TFMTBCDField;
+    POItensUM: TStringField;
+    POItensValor_Unitario: TFMTBCDField;
+    POItensQuantidade_Unidade: TFMTBCDField;
+    POItensQuantidade_Volumes: TFMTBCDField;
+    POItensPeso_Liquido: TFMTBCDField;
+    POItensNCM: TStringField;
+    POItensFabricante: TSmallintField;
+    POItensMoeda: TSmallintField;
+    POItensData_Entrega: TDateField;
+    POItensFatura: TStringField;
+    cFabricante: TUniDBLookupComboBox;
+    Fabricantes: TFDQuery;
+    dsFabricantes: TDataSource;
     procedure UniFrameCreate(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado:boolean);
@@ -150,7 +158,6 @@ type
     procedure cPesquisaKeyDown(Sender: TObject; var Key: Word;Shift: TShiftState);
     procedure POBeforeDelete(DataSet: TDataSet);
     procedure bImprimirClick(Sender: TObject);
-    procedure bImportarClick(Sender: TObject);
     procedure cClienteChange(Sender: TObject);
     procedure bAddItemClick(Sender: TObject);
     procedure bCancItemClick(Sender: TObject);
@@ -163,6 +170,7 @@ type
     procedure POItensAfterPost(DataSet: TDataSet);
     procedure POItensAfterDelete(DataSet: TDataSet);
     procedure POItensCalcFields(DataSet: TDataSet);
+    procedure bArqClick(Sender: TObject);
   private
     procedure AbreProcesso;
     { Private declarations }
@@ -195,15 +203,13 @@ begin
      
      with PO do begin
           sql.clear;
-          sql.add('select *');
-          sql.add('from PO');
-          sql.add('order by Data');
+          sql.add('select * from PO order by Data');
           open;
      end;
      with POItens do begin
           sql.Clear;
-          sql.Add('select *');
-          sql.Add('from POItens');
+          sql.Add('select * from POItens where Registro_PO = :PO order by Item');
+          parambyname('PO').value := PO.fieldbyname('Registro').AsString;
           open;
      end;
      with Produtos do begin
@@ -231,7 +237,7 @@ begin
           sql.add('      ,Processo');
           sql.add('      ,Mascara_PO');
           sql.add('      ,PO');
-          sql.add('      ,Beneficio_Fiscal');
+          sql.add('      ,Beneficio');
           sql.add('      ,Estado');
           sql.add('from Empresas');
           sql.add('where CNPJ = :pEmpresa');
@@ -242,7 +248,7 @@ begin
           sql.Clear;
           sql.add('select ICMS_Diferido from BeneficioFiscal');
           sql.add('where Codigo = :pCod');
-          ParamByName('pCod').value := Empresas.fieldbyname('Beneficio_Fiscal').Value;
+          ParamByName('pCod').value := Empresas.fieldbyname('Beneficio').asinteger;
           Open;
      end;
      with Exportadores do begin
@@ -250,9 +256,21 @@ begin
           sql.Add('select Codigo, Nome from Destinatarios where Estado = ''EX'' and isnull(Desativado, 0) = 0 order by Nome');
           Open;
      end;
+     with Fabricantes do begin
+          sql.Clear;
+          sql.Add('select Codigo, Nome from Destinatarios where Fabricante = 1 order by Nome');
+          Open;
+     end;
      with Clientes do begin
           sql.Clear;
-          sql.Add('select Codigo, Nome, Mascara_Processo from Destinatarios where Importador = 1 and isnull(Desativado, 0) = 0 order by Nome');
+          sql.Add('select Codigo');
+          sql.add('      ,Nome');
+          sql.add('      ,Mascara_Processo');
+          sql.add('from Destinatarios');
+          sql.add('where Cliente = 1');
+          sql.add('and Importador = 1');
+          sql.add('and Desativado <> 1');
+          sql.add('order by Nome');
           Open;
      end;
      with CondicaoCambial do begin
@@ -292,7 +310,7 @@ begin
      end;
      with Config do begin
           sql.Clear;
-          sql.Add('select Processo_Numero, Processo_DigitosAno from Config where Empresa = :pEmpresa');
+          sql.Add('select Processo_Numero from Config where Empresa = :pEmpresa');
           ParamByName('pEmpresa').value := UniMainModule.mEmpresaAtiva;
           Open;
      end;
@@ -361,14 +379,14 @@ begin
                      fieldbyname('Responsavel').value         := tTemp.fieldbyname('Nome').asstring;
                      fieldbyname('Exportador').value          := PO.fieldbyname('Exportador').value;
                      fieldbyname('Entreposto').value          := false;
-                     fieldbyname('Beneficio_Fiscal').value    := Empresas.fieldbyname('Beneficio_Fiscal').value;
+                     fieldbyname('Beneficio_Fiscal').value    := Empresas.fieldbyname('Beneficio').value;
                      fieldbyname('Condicao_Cambio').value     := PO.fieldbyname('Condicao_Cambial').value;
                      fieldbyname('Tipo_Mercadoria').value     := PO.fieldbyname('Tipo_Mercadoria').value;
                      fieldbyname('Incoterms').value           := PO.fieldbyname('Incoterms').value;
                      fieldbyname('Desativado').value          := False;
                      fieldbyname('Local_Embarque').value      := PO.fieldbyname('Local_Embarque').value;
                      fieldbyname('Local_Desembarque').value   := PO.fieldbyname('Local_Entrega').value;
-                     fieldbyname('Processo_Abertura').value   := now;
+                     fieldbyname('Data_Abertura').value       := now;
                      fieldbyname('Courrier').value            := false;
                      fieldbyname('Modalidade').value          := PO.fieldbyname('Modalidade').value;
                      fieldbyname('DA').value                  := false;
@@ -409,14 +427,8 @@ begin
                 Post;
              
                 // Registro do Histórico do processo (FollowUp).
-                with tTemp do begin
-                     sql.Clear;
-                     sql.Add('select isnull(max(Registro), 0)+1 as Reg from ProcessosHistorico');
-                     open;
-                end;
                 with ProcessosHistorico do begin
                      Append;
-                          fieldbyname('Registro').Value  := tTemp.fieldbyname('Reg').AsInteger;
                           fieldbyname('Data').Value      := now;
                           fieldbyname('Processo').Value  := PO.fieldbyname('Processo').AsString;
                           fieldbyname('Descricao').Value := 'Abertura do processo Pelo PO: '+PO.fieldbyname('Numero').asstring;
@@ -437,14 +449,14 @@ procedure TfComexPO.Totaliza;
 begin
      with tTemp do begin
           sql.clear;
-          sql.add('select Total = sum(Valor * Quantidade) from POItens where PO = :pPO and Empresa = :pEmpresa');
-          ParamByName('pPO').value      := PONumero.AsString;
-          ParamByName('pEmpresa').value := UniMainModule.mEmpresaAtiva;
+          sql.add('select Total = sum(Valor_Unitario * Quantidade) from POItens where Registro_PO = :pReg');
+          ParamByName('pReg').value := PORegistro.asinteger;
           open;
-          cItensQtde.Value  := POItens.RecordCount;
-          cItensValor.Value := FieldByName('Total').AsCurrency;
-          cTotal.FieldLabel := 'Total em ' + Moedas.FieldByName('Simbolo').AsString;
-          cTotal.Value      := FieldByName('Total').AsCurrency;
+
+          cItensQtde.Value           := POItens.RecordCount;
+//          cItensValor_Unitario.Value := FieldByName('Total').AsCurrency;
+          cTotal.FieldLabel          := 'Total em ' + Moedas.FieldByName('Simbolo').AsString;
+          cTotal.Value               := FieldByName('Total').AsCurrency;
      end;
 end;
 
@@ -472,11 +484,6 @@ begin
 *)
 end;
 
-procedure TfComexPO.bImportarClick(Sender: TObject);
-begin
-    fComexPOImportar.ShowModal;
-end;
-
 procedure TfComexPO.bAddItemClick(Sender: TObject);
 begin
       with POItens do begin
@@ -484,8 +491,7 @@ begin
                CarregaLocais;
                LigaBotoesItens(false);
                Append;
-                    FieldByName('Empresa').Value := UniMainModule.mEmpresaAtiva;
-                    FieldByName('PO').Value      := PO.Fieldbyname('Numero').value;
+                    FieldByName('Registro_PO').Value := PO.Fieldbyname('Registro').value;
            except on E: Exception do
                MessageDlgN('Falha desconhecida, não pode adicionar um novo registro!'+#13+E.Message, mtError, [mbOK]);
            end;
@@ -587,7 +593,7 @@ begin
            end;
            try
                if State = dsInsert then begin
-                  try 
+                  try
                      with Empresas do begin
                           // Gerando o número do Processo caso esteja automatico.
                           if fieldbyname('Processo_Automatico').asboolean then begin
@@ -598,22 +604,22 @@ begin
                              PO.fieldbyname('Numero').Value := GeraProcPO(fieldbyname('CNPJ').value, PO.fieldbyname('Cliente').asinteger, 'PO');
                           end;
                           edit;
-                               fieldbyname('PO').Value       := fieldbyname('PO').asinteger + 1;
-                               fieldbyname('Processo').Value := fieldbyname('Processo').asinteger + 1;
+                             fieldbyname('PO').Value       := fieldbyname('PO').asinteger + 1;
+                             fieldbyname('Processo').Value := fieldbyname('Processo').asinteger + 1;
                           post;
                      end;
-                  except on E: Exception do 
+                  except on E: Exception do
                      begin
-                        MessageDlgN('Falha desconhecida, não pode atualiza os Números do PO ou Processo no cadastro da empresa!'+#13+E.Message, mtError, [mbOK]);
-                        abort;
+                         MessageDlgN('Falha desconhecida, não pode atualiza os Números do PO ou Processo no cadastro da empresa!'+#13+E.Message, mtError, [mbOK]);
+                         abort;
                      end;
                   end;
-                  try 
+                  try
                      // Registro do Histórico do processo (Follow-Up).
                      with ProcessosHistorico do begin
                           append;
-                               fieldbyname('Registro').Value  := GeraCodigo('ProcessosHistorico', 'Registro');
-                               fieldbyname('Data').Value      := Now;
+                               //fieldbyname('Registro').Value  := GeraCodigo('ProcessosHistorico', 'Registro');
+                               fieldbyname('Data').Value      := now;
                                fieldbyname('Processo').Value  := PO.fieldbyname('Processo').AsString;
                                fieldbyname('Descricao').Value := 'Confecção da Purchase Order (PO).';
                                fieldbyname('Documento').Value := PO.fieldbyname('Numero').AsString;
@@ -621,24 +627,19 @@ begin
                           post;
                      end;
                   except on E: Exception do
-                     begin 
-                        MessageDlgN('Falha desconhecida, não pode registra o evento no Follow-Up!'+#13+E.Message, mtError, [mbOK]);
+                     begin
+                        MessageDlgN('Falha desconhecida, não pode registrar o evento no Follow-Up!'+#13+E.Message, mtError, [mbOK]);
                         abort;
                      end;
                   end;
-               end;
-               
-               // Gera o registro em caso de inclusão.
-               if State = dsInsert then begin
-                  fieldbyname('Registro').Value := GeraCodigo('PO', 'Registro');
                end;
                Post;
 
                // Abre um novo processo de importação via PO caso não exista.
                AbreProcesso;
-               
+
                LigaBotoes(true);
-               Alerta.Text := 'Registro salvo no banco de dados!'; 
+               Alerta.Text := 'Registro salvo no banco de dados!';
                Alerta.Execute;
            except on E: Exception do
                MessageDlgN('Falha desconhecida, não pode salvar o registro corrente!'+#13+E.Message, mtError, [mbOK]);
@@ -728,7 +729,7 @@ end;
 
 procedure TfComexPO.POItensCalcFields(DataSet: TDataSet);
 begin
-    DataSet.fieldbyname('Total').value := DataSet.fieldbyname('Valor').ascurrency * DataSet.fieldbyname('Quantidade').asfloat;
+    DataSet.fieldbyname('Total').value := DataSet.fieldbyname('Valor_Unitario').ascurrency * DataSet.fieldbyname('Quantidade').asfloat;
 end;
 
 procedure TfComexPO.LigaBotoesItens(Estado:boolean);
@@ -740,6 +741,15 @@ begin
      bCancItem.Enabled   := not Estado;
      bSalvarItem.Enabled := not Estado;
      pFichaItem.Enabled  := not Estado;
+end;
+
+procedure TfComexPO.bArqClick(Sender: TObject);
+begin
+     with fCOmexPOImportar do begin
+          mRegistro := PO.fieldbyname('Registro').asinteger;
+          mExport   := PO.fieldbyname('Exportador').asinteger;
+          fComexPOImportar.ShowModal;
+     end;
 end;
 
 procedure TfComexPO.bExcItemClick(Sender: TObject);
@@ -771,16 +781,16 @@ begin
            try
                // Gera o registro em caso de inclusão.
                if State = dsInsert then begin
-                  with tTemp do begin
-                       sql.clear;
-                       sql.add('select isnull(max(item), 0)+1 as Item from POItens where PO = :pPO and Empresa = :pEmpresa');
-                       ParamByName('pEmpresa').value := UniMainModule.mEmpresaAtiva;
-                       ParamByName('pPO').value      := PO.fieldbyname('Numero').value;
-                       open;
-                  end;
-                  fieldbyname('Item').Value := tTemp.fieldbyname('Item').value;
+//                  with tTemp do begin
+//                       sql.clear;
+//                       sql.add('select isnull(max(item), 0)+1 as Item from POItens where PO = :pPO and Empresa = :pEmpresa');
+//                       ParamByName('pEmpresa').value := UniMainModule.mEmpresaAtiva;
+//                       ParamByName('pPO').value      := PO.fieldbyname('Numero').value;
+//                       open;
+//                  end;
+                  fieldbyname('Item').Value := GeraCodigo('ItensPO', 'Item');
                end;
-               fieldbyname('Registro').Value           := GeraCodigo('POItens', 'Registro');
+//               fieldbyname('Registro').Value           := GeraCodigo('POItens', 'Registro');
                fieldbyname('Fabricante').Value         := Produtos.fieldbyname('Fabricante').value;
                fieldbyname('NCM').Value                := Produtos.fieldbyname('NCM').value;
                fieldbyname('Quantidade_Unidade').Value := Produtos.fieldbyname('Quantidade_Unidade').value;

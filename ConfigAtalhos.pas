@@ -96,35 +96,35 @@ end;
 
 procedure TfConfigAtalhos.bCriarAtalhosClick(Sender: TObject);
 begin
-      SalvaAtalhos;
-      bFechar.Tag := 1;
+     SalvaAtalhos;
+     bFechar.Tag := 1;
 end;
 
 procedure TfConfigAtalhos.UniFrameCreate(Sender: TObject);
 var
    i:integer;
 begin
-      // Alinhando todas as ficha de dados ao centro do form.
-      Lista        := TStringList.create;
-      pFicha.Top   := 30;
-      pFicha.Left  := (sFicha.Width - pFicha.Width) div 2;
-      pFicha.Color := clNone;
-      
-      CarregaMenu;
-      bExpandClick(self);
+     // Alinhando todas as ficha de dados ao centro do form.
+     Lista        := TStringList.create;
+     pFicha.Top   := 30;
+     pFicha.Left  := (sFicha.Width - pFicha.Width) div 2;
+     pFicha.Color := clNone;
 
-      // Seleciona as opções adicionadas anteriormente.
-      with Atalhos do begin
-           sql.clear;
-           sql.add('select * from Atalhos where Usuario = :pUsuario');
-           parambyname('pUsuario').asstring := UniMainModule.mUsuarioAtivo;
-           open;
-           first;
-           while not eof do begin
-                 tMenu.Items[fieldbyname('Ordem').asinteger].Checked := true;
-                 next;
-           end;
-      end;
+     CarregaMenu;
+     bExpandClick(self);
+
+     // Seleciona as opções adicionadas anteriormente.
+     with Atalhos do begin
+          sql.clear;
+          sql.add('select * from Atalhos where Usuario = :pUsuario');
+          parambyname('pUsuario').asstring := UniMainModule.mUsuarioAtivo;
+          open;
+          first;
+          while not eof do begin
+                tMenu.Items[fieldbyname('Ordem').asinteger].Checked := true;
+                next;
+          end;
+     end;
 end;
 
 procedure TfConfigAtalhos.UniFrameDestroy(Sender: TObject);
@@ -211,6 +211,7 @@ begin
                               open;
                          end;
                          if TabMenu.RecordCount > 0 then begin
+                            {
                             script := concat(script,
                                              '(',
                                              quotedstr(UniMainModule.mUsuarioAtivo),
@@ -219,6 +220,21 @@ begin
                                              ',', quotedstr(tMenu.Items[i].Text),
                                              ',',
                                              quotedstr(UniMainModule.mPath+'files\images\icones\'+TabMenu.fieldbyname('Form').asstring+'.png'),
+                                             ',',
+                                             quotedstr(TabMenu.fieldbyname('Form').asstring),
+                                             ',',
+                                             quotedstr(TabMenu.fieldbyname('Titulo').asstring),
+                                             '),'
+                                             );
+                             }
+                            script := concat(script,
+                                             '(',
+                                             quotedstr(UniMainModule.mUsuarioAtivo),
+                                             ',', Lista[i],
+                                             ',', inttostr(tMenu.Items[i].Id),
+                                             ',', quotedstr(tMenu.Items[i].Text),
+                                             ',',
+                                             quotedstr(TabMenu.fieldbyname('Form').asstring+'.png'),
                                              ',',
                                              quotedstr(TabMenu.fieldbyname('Form').asstring),
                                              ',',
@@ -238,7 +254,7 @@ begin
                sql.clear;
                sql.add('insert into Atalhos (Usuario, id, Ordem, Nome, Icone, Form, Titulo) values '+script);
                //sql.SaveToFile('c:\temp\Atalhos_Script.sql');
-               execute;
+               execsql;
            
                Alerta.Text := 'Atalhos criados com sucesso,é necessário reiniciar a aplicação!';
            except 
