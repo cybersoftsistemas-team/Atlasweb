@@ -431,10 +431,6 @@ begin
                        FieldByname('Aliquota_IPI').Value             := Excel.Cells.Item[mLin, 18].value;
                        FieldByname('Valor_IPI').Value                := Excel.Cells.Item[mLin, 19].value;
                        FieldByname('Aliquota_II').Value              := Excel.Cells.Item[mLin, 20].value;
-                       FieldByname('PIS_Nota').Value                 := Excel.Cells.Item[mLin, 21].value;
-                       FieldByname('Reducao_PIS').Value              := Excel.Cells.Item[mLin, 22].value;
-                       FieldByname('COFINS_Nota').Value              := Excel.Cells.Item[mLin, 23].value;
-                       FieldByname('Reducao_COFINS').Value           := Excel.Cells.Item[mLin, 24].value;
                        FieldByname('Dumping_Valor').Value            := Excel.Cells.Item[mLin, 26].value;
                        FieldByname('Peso_Liquido').Value             := Excel.Cells.Item[mLin, 27].value;
                        FieldByname('Peso_Bruto').Value               := Excel.Cells.Item[mLin, 28].value;
@@ -476,8 +472,8 @@ begin
            first;
            if RecordCount > 0 then begin
               while not Eof do begin
-                    Grade.Cells[fieldbyname('Coluna').asinteger, 0] := fieldbyname('Campo').AsString;
-//clog.lines.add(fieldbyname('Campo').AsString);
+                    Grade.Cells[fieldbyname('Coluna').asinteger, 0]  := fieldbyname('Campo').AsString;
+                    Grade.ColWidths[fieldbyname('Coluna').asinteger] := (Length(fieldbyname('Campo').AsString) * 8) + 20;
                     next;
               end;
            end;
@@ -582,10 +578,6 @@ Var
    erro
   ,mExp
   ,mMoe: String;
-//   mPISNFE,
-//   mPISNFs,
-//   mCOFINSNFE,
-//   mCOFINSNFS: real;
 begin
      bImportarCli.Enabled := false;
 
@@ -628,8 +620,6 @@ begin
           sql.Add('      ,UM_Origem');
           sql.Add('      ,Aliquota_IPI');
           sql.Add('      ,Aliquota_II');
-          sql.Add('      ,Aliquota_PIS');
-          sql.Add('      ,Aliquota_COFINS');
           sql.Add('      ,Dumping');
           sql.Add('      ,Requer_LI');
           sql.Add('from produtos');
@@ -703,8 +693,6 @@ begin
                      FieldByName('UM_Origem').value          := trim(Grade.Cells[PegaColuna('UM'), mLin]).ToUpper();
                      FieldByName('Aliquota_IPI').value       := 0;
                      FieldByName('Aliquota_II').value        := 0;
-                     FieldByName('Aliquota_PIS').value       := 0;
-                     FieldByName('Aliquota_COFINS').value    := 0;
                      FieldByName('Dumping').value            := false;
                      FieldByName('Requer_LI').value          := false;
                  post;
@@ -729,7 +717,6 @@ begin
                     FieldByName('Registro_PO').value        := mRegistro;
                     FieldByName('Codigo_Mercadoria').value  := Produtos.FieldByName('Codigo').AsInteger;
                     FieldByName('Codigo_Fabricante').value  := Produtos.FieldByName('Codigo_Fabricante').asstring;
-                    FieldByName('Descricao').value          := Produtos.FieldByName('Descricao').asstring;
                     FieldByName('Valor_Unitario').value     := strtocurr(Grade.Cells[PegaColuna('Valor_Unitario'), mLin]);
                     FieldByName('Quantidade').value         := strtofloat(Grade.Cells[PegaColuna('Quantidade'), mLin]);
                     FieldByName('Quantidade_Unidade').value := 1;
@@ -753,6 +740,7 @@ begin
      end;
      bImportarCli.Enabled   := true;
      Showmessage('Importação do PO concluída com sucesso!');
+
 end;
 
 procedure TfComexPOImportar.cApagarCliClick(Sender: TObject);
@@ -814,8 +802,7 @@ begin
      MenuCampos.Items.Insert(0, NovoItem);
 
      // Popup no grid
-     if Assigned(Grade) then
-        THackControl(Grade).PopupMenu := MenuCampos;
+     if Assigned(Grade) then THackControl(Grade).PopupMenu := MenuCampos;
 
      mQuebra := 0;
 
@@ -1019,10 +1006,6 @@ begin
                   if uppercase(js.value) = 'II'     then
                      FieldByName(js.value).Value := strtofloat(removecaracter('*', '', jv.Value));
                   if uppercase(js.value) = 'IPI'    then
-                     FieldByName(js.value).Value := strtofloat(removecaracter('*', '', jv.Value));
-                  if uppercase(js.value) = 'PIS'    then
-                     FieldByName(js.value).Value := strtofloat(removecaracter('*', '', jv.Value));
-                  if uppercase(js.value) = 'COFINS' then
                      FieldByName(js.value).Value := strtofloat(removecaracter('*', '', jv.Value));
                   if uppercase(js.value) = 'ICMS'   then
                      FieldByName(js.value).Value := jv.Value;
@@ -1254,7 +1237,7 @@ begin
            GravaLog('Colunas do grid: ' + IntToStr(Grade.ColCount));
 
            LimpaCampos;
-           AutoAjustarColunas(Grade);
+//           AutoAjustarColunas(Grade);
            cLog.Lines.Add('Planilha carregada.');
         except
            on E: Exception do begin

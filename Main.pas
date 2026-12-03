@@ -37,11 +37,8 @@ type
     MenuPrincipal: TUniMenuItems;
     pAtalhos: TUniContainerPanel;
     bFechar: TUniSpeedButton;
-    UniButton1: TUniButton;
     iLogoCyber: TUniImage;
     iLogoAtlas: TUniImage;
-    UniButton2: TUniButton;
-    UniMemo1: TUniMemo;
     procedure cPesquisaChange(Sender: TObject);
     procedure mnSairClick(Sender: TObject);
 //    procedure mnBackupClick(Sender: TObject);
@@ -52,7 +49,6 @@ type
     procedure UniFormCreate(Sender: TObject);
     procedure UniButton1Click(Sender: TObject);
     procedure bFecharClick(Sender: TObject);
-    procedure UniButton2Click(Sender: TObject);
   private
     { Private declarations }
     procedure CriaAba(nFrame: TuniFrame; dFrame: string; Fechar: Boolean);
@@ -130,7 +126,7 @@ uses
  ,Fiscal_BloquearPeriodo
  ,Contab_BloquearPeriodo
  ,CadOperacaoFiscal
- ,DespRegistroDUIMP
+ ,DespDUIMP
  ,FatPedidoNF
  ,CadDREContabil
  ,CadNavios
@@ -185,6 +181,7 @@ begin
      end;
 end;
 
+
 procedure TMainForm.CriaAba(nFrame: TuniFrame; dFrame: string; Fechar: Boolean);
 var
     TabSheet: TUniTabSheet;
@@ -205,10 +202,19 @@ begin
      TabSheet.PageControl := PagePrincipal;
      TabSheet.Caption     := dFrame;
      TabSheet.Closable    := Fechar;
+//     TabSheet.AlignmentControl := uniAlignmentClient;
+//     TabSheet.AlignmentControl := uniAlignmentServer;
+//     TabSheet.Layout           := 'fit';
+
      FCurrentFrame := TUniframeClass(nFrame).Create(TabSheet);
      with FCurrentFrame do begin
-          Align  := alClient;
-          Parent := TabSheet;
+          Parent           := TabSheet;
+          AlignWithMargins := false;
+          Margins.Left     := 0;
+          Margins.Right    := 0;
+          Margins.Top      := 0;
+          Margins.Bottom   := 0;
+          Align            := alClient;
      end;
      if uniMainModule.mIdioma <> 'pt-BR' then begin
         TTradutor.TraduzirFormulario(fCurrentFrame, uniMainModule.mIdioma);
@@ -216,7 +222,52 @@ begin
      Refresh;
      PagePrincipal.ActivePage := TabSheet;
 end;
+{
+procedure TMainForm.CriaAba(nFrame: TUniFrame; dFrame: string; Fechar: Boolean);
+var
+    TabSheet      : TUniTabSheet;
+    FCurrentFrame : TUniFrame;
+    i             : Integer;
+begin
+     PagePrincipal.Visible := True;
 
+     // Verificando se a tela já está aberta.
+     for i := 0 to PagePrincipal.PageCount - 1 do begin
+         if PagePrincipal.Pages[i].Caption = dFrame then begin
+            PagePrincipal.ActivePageIndex := i;
+            Exit;
+         end;
+     end;
+
+     // Criando a aba.
+     TabSheet                  := TUniTabSheet.Create(Self);
+     TabSheet.PageControl      := PagePrincipal;
+     TabSheet.Caption          := dFrame;
+     TabSheet.Closable         := Fechar;
+     TabSheet.AlignmentControl := uniAlignmentClient;
+     TabSheet.Layout           := 'fit';
+
+     // Criando o frame.
+     FCurrentFrame := TUniFrameClass(nFrame).Create(TabSheet);
+
+     with FCurrentFrame do begin
+          Parent           := TabSheet;
+          AlignWithMargins := False;
+          Margins.Left     := 0;
+          Margins.Right    := 0;
+          Margins.Top      := 0;
+          Margins.Bottom   := 0;
+          Align            := alClient;
+     end;
+
+     // Traduzindo o formulário.
+     if UniMainModule.mIdioma <> 'pt-BR' then begin
+        TTradutor.TraduzirFormulario(FCurrentFrame, UniMainModule.mIdioma);
+     end;
+
+     PagePrincipal.ActivePage := TabSheet;
+end;
+}
 procedure TMainForm.mnSairClick(Sender: TObject);
 begin
      Close;
@@ -257,18 +308,6 @@ end;
 procedure TMainForm.UniButton1Click(Sender: TObject);
 begin
      fDUIMP.ShowModal;
-end;
-
-procedure TMainForm.UniButton2Click(Sender: TObject);
-var
-  DUIMP: TComexDUIMP;
-begin
-    DUIMP := TComexDUIMP.Create(uniMainModule.Conecta);
-    try
-       UniMemo1.Lines.Text := DUIMP.CarregarProcesso(2);
-    finally
-       DUIMP.Free;
-    end;
 end;
 
 procedure TMainForm.UniFormBeforeShow(Sender: TObject);
@@ -540,7 +579,7 @@ initialization
   RegisterClass(TfComexProcessoImp);
   RegisterClass(TfComexSimulacaoImp);
   RegisterClass(TfConfigAtalhos);
-  RegisterClass(TfDespRegistroDUIMP);
+  RegisterClass(TfDespDUIMP);
   RegisterClass(TfFatPedidoNF);
   RegisterClass(TfCadNavios);
   RegisterClass(TfEmbarques);

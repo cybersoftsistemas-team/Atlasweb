@@ -161,7 +161,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 1
+              TabOrder = 2
               FieldLabel = 'Raz'#227'o Social'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -181,7 +181,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 2
+              TabOrder = 4
               FieldLabel = 'CEP'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -201,7 +201,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 3
+              TabOrder = 5
               FieldLabel = 'Rua'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -221,7 +221,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 4
+              TabOrder = 6
               FieldLabel = 'N'#186
               FieldLabelWidth = 60
               FieldLabelSeparator = ' '
@@ -241,7 +241,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 5
+              TabOrder = 7
               FieldLabel = 'Complemento'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -261,7 +261,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 6
+              TabOrder = 1
               InputMask.MaskChar = ' '
               InputMask.UnmaskText = True
               InputMask.RemoveWhiteSpace = True
@@ -284,7 +284,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 7
+              TabOrder = 3
               FieldLabel = 'Nome Fantasia'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -309,7 +309,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 8
+              TabOrder = 9
               Color = clWindow
               FieldLabel = 'Estado'
               FieldLabelWidth = 120
@@ -331,7 +331,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 9
+              TabOrder = 8
               FieldLabel = 'Bairro'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -432,7 +432,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 1
+              TabOrder = 2
               FieldLabel = 'CPF'
               FieldLabelWidth = 80
               FieldLabelSeparator = ' '
@@ -452,7 +452,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 2
+              TabOrder = 1
               FieldLabel = 'Diretor (Nome)'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -548,7 +548,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 1
+              TabOrder = 4
               FieldLabel = 'Incri'#231#227'o Municipal'
               FieldLabelWidth = 105
               FieldLabelSeparator = ' '
@@ -591,7 +591,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 3
+              TabOrder = 1
               InputMask.MaskChar = ' '
               InputMask.UnmaskText = True
               InputMask.RemoveWhiteSpace = True
@@ -614,7 +614,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 4
+              TabOrder = 7
               FieldLabel = 'Inscri'#231#227'o SUFRAMA'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -676,7 +676,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 7
+              TabOrder = 8
               FieldLabel = 'C'#243'd.Ramo Atividade'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -696,7 +696,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 8
+              TabOrder = 9
               FieldLabel = 'Desc.Ramo Atividade'
               FieldLabelWidth = 105
               FieldLabelSeparator = ' '
@@ -716,7 +716,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 9
+              TabOrder = 3
               FieldLabel = 'CNAE Principal'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '
@@ -783,7 +783,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 12
+              TabOrder = 13
               Color = clWindow
               FieldLabel = 'Beneficio Fiscal'
               FieldLabelWidth = 120
@@ -803,7 +803,7 @@ object fCadEmpresas: TfCadEmpresas
               Font.Height = -13
               Font.Name = 'DejaVu Sans'
               Font.Style = [fsBold]
-              TabOrder = 13
+              TabOrder = 12
               FieldLabel = '(RNTRC'
               FieldLabelWidth = 120
               FieldLabelSeparator = ' '

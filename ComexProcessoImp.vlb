@@ -166,10 +166,6 @@ Coordinates=616,512,140,36
 [TabSheet4]
 Coordinates=529,512,77,36
 
-[UniScrollBox2]
-Coordinates=423,512,96,36
-Visible=True
-
 [mnDesmarcarCustoOutros]
 Coordinates=1509,754,167,36
 
@@ -223,9 +219,6 @@ Coordinates=1261,374,80,36
 
 [mnDesmarcarSeletivoTodos]
 Coordinates=1918,716,176,36
-
-[UniPanel1]
-Coordinates=1177,374,74,36
 
 [tMestre]
 Coordinates=10,122,57,58
@@ -380,9 +373,7 @@ Coordinates=474,10,129,58
 [mnDesmarcarCustoTodosEntrada]
 Coordinates=2566,1,209,36
 
-[MainForm.tEmpresas]
-Coordinates=165,10,137,58
-
 []
-Coordinates=10,696,99,36
+Coordinates=423,512,96,36
+Visible=True
 

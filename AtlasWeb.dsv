@@ -1,391 +1,70 @@
-﻿[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcTWFpbi5wYXM=]
-Module=C:\Projetos\Atlasweb\Main.pas
-CursorX=1
-CursorY=302
-TopLine=258
-LeftCol=1
-Elisions=
-Bookmarks={1,362,27}
-EditViewName=C:\Projetos\Atlasweb\Main.pas
-
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQXRsYXNXZWIudnJj]
-Module=C:\Projetos\Atlasweb\AtlasWeb.vrc
-CursorX=30
-CursorY=66
-TopLine=48
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=
-
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ29tZXhQT0ltcG9ydGFyLnBhcw==]
-Module=C:\Projetos\Atlasweb\ComexPOImportar.pas
-CursorX=1
-CursorY=709
-TopLine=683
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Projetos\Atlasweb\ComexPOImportar.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1567
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1567
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ29tZXhQTy5wYXM=]
-Module=C:\Projetos\Atlasweb\ComexPO.pas
-CursorX=1
-CursorY=211
-TopLine=192
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Projetos\Atlasweb\ComexPO.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxmaXJlZGFjXEZpcmVEQUMuUGh5cy5PREJDV3JhcHBlci5wYXM=]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Phys.ODBCWrapper.pas
-CursorX=1
-CursorY=5907
-TopLine=5884
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Phys.ODBCWrapper.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxmaXJlZGFjXEZpcmVEQUMuUGh5cy5PREJDV3JhcHBlci5wYXM=]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Phys.ODBCWrapper.pas
-CursorX=1
-CursorY=5907
-TopLine=5884
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Phys.ODBCWrapper.pas
-
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQXRsYXNXZWIuZHBy]
+﻿[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQXRsYXNXZWIuZHBy]
 Module=C:\Projetos\Atlasweb\AtlasWeb.dpr
 CursorX=1
-CursorY=130
-TopLine=86
+CursorY=1
+TopLine=106
 LeftCol=1
 Elisions=
 Bookmarks=
 EditViewName=C:\Projetos\Atlasweb\AtlasWeb.dpr
 
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQXRsYXNMZWl0b3JYTFNYLnBhcw==]
-Module=C:\Projetos\Atlasweb\AtlasLeitorXLSX.pas
-CursorX=1
-CursorY=221
-TopLine=280
+[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcTWFpbi5wYXM=]
+Module=C:\Projetos\Atlasweb\Main.pas
+CursorX=10
+CursorY=24
+TopLine=1
 LeftCol=1
 Elisions=
-Bookmarks={1,221,1}
-EditViewName=C:\Projetos\Atlasweb\AtlasLeitorXLSX.pas
+Bookmarks=
+EditViewName=C:\Projetos\Atlasweb\Main.pas
 
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcRnVuY29lcy5wYXM=]
-Module=C:\Projetos\Atlasweb\Funcoes.pas
-CursorX=16
-CursorY=247
-TopLine=224
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Projetos\Atlasweb\Funcoes.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxEYXRhLkRCLnBhcw==]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
+[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcU2VydmVyTW9kdWxlLnBhcw==]
+Module=C:\Projetos\Atlasweb\ServerModule.pas
 CursorX=1
-CursorY=15026
-TopLine=15007
+CursorY=19
+TopLine=1
 LeftCol=1
 Elisions=
 Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxEYXRhLkRCLnBhcw==]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
-CursorX=1
-CursorY=15026
-TopLine=15007
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxEYXRhLkRCLnBhcw==]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
-CursorX=1
-CursorY=15027
-TopLine=15009
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxEYXRhLkRCLnBhcw==]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
-CursorX=1
-CursorY=15026
-TopLine=15003
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\Data.DB.pas
+EditViewName=C:\Projetos\Atlasweb\ServerModule.pas
 
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ2FkRW1wcmVzYXMucGFz]
-Module=C:\Projetos\Atlasweb\CadEmpresas.pas
-CursorX=78
-CursorY=501
-TopLine=479
+[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ29tZXhQcm9jZXNzb0ltcC5wYXM=]
+Module=C:\Projetos\Atlasweb\ComexProcessoImp.pas
+CursorX=1
+CursorY=667
+TopLine=667
 LeftCol=1
 Elisions=
 Bookmarks=
-EditViewName=Borland.FormDesignerView
+EditViewName=C:\Projetos\Atlasweb\ComexProcessoImp.pas
 
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ2FkT3BlcmFjYW9GaXNjYWwucGFz]
-Module=C:\Projetos\Atlasweb\CadOperacaoFiscal.pas
-CursorX=74
-CursorY=132
-TopLine=118
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Projetos\Atlasweb\CadOperacaoFiscal.pas
-
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcRmF0UGVkaWRvTkYucGFz]
-Module=C:\Projetos\Atlasweb\FatPedidoNF.pas
-CursorX=25
-CursorY=339
-TopLine=324
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVx1bmlHVUlGb3JtLnBhcw==]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\uniGUIForm.pas
-CursorX=1
-CursorY=1817
-TopLine=1794
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29t
-cG9uZW50c1x1bmlGaWxlVXBsb2FkLnBhcw==]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Components\uniFileUpload.pas
-CursorX=5
-CursorY=1904
-TopLine=1863
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Components\uniFileUpload.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29t
-cG9uZW50c1x1bmlGaWxlVXBsb2FkLnBhcw==]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Components\uniFileUpload.pas
-CursorX=1
-CursorY=1319
-TopLine=1296
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29t
-cG9uZW50c1x1bmlGaWxlVXBsb2FkLnBhcw==]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Components\uniFileUpload.pas
-CursorX=1
-CursorY=1319
-TopLine=1299
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Components\uniFileUpload.pas
-
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcRmF0UGVkaWRvSXRlbnNEVUlNUEl0ZW0ucGFz]
-Module=C:\Projetos\Atlasweb\FatPedidoItensDUIMPItem.pas
-CursorX=1
-CursorY=213
-TopLine=209
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVx1bmlHVUlGb3JtLnBhcw==]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\uniGUIForm.pas
-CursorX=1
-CursorY=1817
-TopLine=1792
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=
-
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ2FkRGVzdGluYXRhcmlvcy5wYXM=]
-Module=C:\Projetos\Atlasweb\CadDestinatarios.pas
+[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcTWFpbk1vZHVsZS5wYXM=]
+Module=C:\Projetos\Atlasweb\MainModule.pas
 CursorX=1
 CursorY=1
 TopLine=1
 LeftCol=1
 Elisions=
 Bookmarks=
-EditViewName=Borland.FormDesignerView
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1567
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1567
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1570
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1570
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1570
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1570
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1570
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxmaXJlZGFjXEZpcmVEQUMuQ29tcC5EYXRhU2V0LnBhcw==]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.DataSet.pas
-CursorX=1
-CursorY=7062
-TopLine=7039
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.DataSet.pas
-[ClosedView_QzpcUHJvZ3JhbSBGaWxlcyAoeDg2KVxGTVNvZnRcRnJhbWV3b3JrXHVuaUdVSVxTb3VyY2VcQ29y
-ZVxVbmlHVUlTZXNzaW9uTWFuYWdlci5wYXM=]
-Module=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
-CursorX=1
-CursorY=1590
-TopLine=1570
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=C:\Program Files (x86)\FMSoft\Framework\uniGUI\Source\Core\UniGUISessionManager.pas
+EditViewName=C:\Projetos\Atlasweb\MainModule.pas
 
-[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ29tZXhJbnZvaWNlLnBhcw==]
-Module=C:\Projetos\Atlasweb\ComexInvoice.pas
-CursorX=173
-CursorY=1024
-TopLine=998
-LeftCol=1
-Elisions=
-Bookmarks={1,849,1}
-EditViewName=C:\Projetos\Atlasweb\ComexInvoice.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxmaXJlZGFjXEZpcmVEQUMuQ29tcC5DbGllbnQucGFz]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.Client.pas
-CursorX=86
-CursorY=11453
-TopLine=11413
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxmaXJlZGFjXEZpcmVEQUMuQ29tcC5DbGllbnQucGFz]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.Client.pas
+[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ29tZXhQTy5wYXM=]
+Module=C:\Projetos\Atlasweb\ComexPO.pas
 CursorX=1
-CursorY=11438
-TopLine=11413
+CursorY=779
+TopLine=765
 LeftCol=1
 Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.Client.pas
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxmaXJlZGFjXEZpcmVEQUMuQ29tcC5DbGllbnQucGFz]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.Client.pas
-CursorX=1
-CursorY=11438
-TopLine=11413
-LeftCol=1
-Elisions=
-Bookmarks=
-EditViewName=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.Client.pas
+Bookmarks={1,508,1}
+EditViewName=C:\Projetos\Atlasweb\ComexPO.pas
 
-[ClosedView_YzpccHJvZ3JhbSBmaWxlcyAoeDg2KVxlbWJhcmNhZGVyb1xzdHVkaW9cMzcuMFxzb3VyY2VcZGF0
-YVxmaXJlZGFjXEZpcmVEQUMuQ29tcC5DbGllbnQucGFz]
-Module=c:\program files (x86)\embarcadero\studio\37.0\source\data\firedac\FireDAC.Comp.Client.pas
+[ClosedView_QzpcUHJvamV0b3NcQXRsYXN3ZWJcQ29tZXhQT0ltcG9ydGFyLnBhcw==]
+Module=C:\Projetos\Atlasweb\ComexPOImportar.pas
 CursorX=1
-CursorY=11438
-TopLine=11413
+CursorY=489
+TopLine=487
 LeftCol=1
 Elisions=
 Bookmarks=
-EditViewName=
+EditViewName=C:\Projetos\Atlasweb\ComexPOImportar.pas
 

@@ -112,9 +112,10 @@ uses
   NFeDistribuicao in 'NFeDistribuicao.pas',
   Container in 'Container.pas' {fContainer: TUniFrame},
   ComexSimulacaoImp in 'ComexSimulacaoImp.pas' {fComexSimulacaoImp: TUniFrame},
-  ComexDUIMP in 'ComexDUIMP.pas',
   ComexAPI in 'ComexAPI.pas',
-  Backup in 'Backup.pas' {fBackup: TUniFrame};
+  Backup in 'Backup.pas' {fBackup: TUniFrame},
+  ComexDUIMP in 'ComexDUIMP.pas',
+  DespDUIMP in 'DespDUIMP.pas' {fDespDUIMP: TUniFrame};
 
 (*uses p/gerador*)
 

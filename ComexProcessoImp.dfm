@@ -4,7 +4,6 @@ object fComexProcessoImp: TfComexProcessoImp
   Width = 1300
   Height = 1200
   OnCreate = uniFrameCreate
-  OnDestroy = uniFrameDestroy
   TabOrder = 0
   object pBarraNav: TUniPanel
     Left = 0
@@ -139,7 +138,7 @@ object fComexProcessoImp: TfComexProcessoImp
     Width = 1300
     Height = 1165
     Hint = ''
-    ActivePage = TabSheet3
+    ActivePage = UniTabSheet3
     Align = alClient
     TabOrder = 0
     object aLista: TUniTabSheet
@@ -268,1635 +267,1746 @@ object fComexProcessoImp: TfComexProcessoImp
     end
     object TabSheet1: TUniTabSheet
       Hint = ''
-      Caption = 'Dados do Processo'
-      object UniScrollBox2: TUniScrollBox
+      Caption = 'Capa do Processo'
+      AutoScroll = True
+      DesignSize = (
+        1292
+        1137)
+      ScrollHeight = 673
+      object UniPanel1: TUniPanel
+        Left = 16
+        Top = 19
+        Width = 1031
+        Height = 654
+        Hint = ''
+        Enabled = False
+        ShowHint = True
+        ParentShowHint = False
+        Anchors = [akTop]
+        TabOrder = 0
+        ClientEvents.UniEvents.Strings = (
+          
+            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+            ' '#39'Ficha'#39';'#13#10'}')
+        BorderStyle = ubsNone
+        ShowCaption = False
+        TitleAlign = taCenter
+        Title = 'DADOS GERAIS'
+        Caption = ''
+        Color = clTeal
+        object PainelInterno2: TUniPanel
+          Tag = 1
+          AlignWithMargins = True
+          Left = 10
+          Top = 503
+          Width = 593
+          Height = 142
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
+          ShowHint = True
+          TabOrder = 1
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
+          ShowCaption = False
+          TitleVisible = True
+          Title = 'CONTROLE DO DESPACHO'
+          Caption = ''
+          object cData_RegistroDeclaracao: TUniDBDateTimePicker
+            Left = 11
+            Top = 34
+            Width = 300
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Data_Registro'
+            DataSource = dsProcessosImp
+            DateTime = 45000.000000000000000000
+            DateFormat = 'dd/MM/yyyy'
+            TimeFormat = 'HH:mm:ss'
+            TabOrder = 1
+            BorderStyle = ubsInset
+            FieldLabel = 'Data do Registro'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            OnExit = cData_RegistroDeclaracaoExit
+            OnChange = cData_RegistroDeclaracaoChange
+          end
+          object cNumero_Declaracao: TUniDBEdit
+            Left = 11
+            Top = 7
+            Width = 300
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'DUIMP'
+            DataSource = dsProcessosImp
+            MaxLength = 13
+            TabOrder = 2
+            FieldLabel = 'DUIMP N'#186
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+            OnChange = cNumero_DeclaracaoChange
+          end
+          object cData_DesembaracoDeclaracao: TUniDBDateTimePicker
+            Left = 11
+            Top = 88
+            Width = 300
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Data_Desembaraco'
+            DataSource = dsProcessosImp
+            DateTime = 45000.000000000000000000
+            DateFormat = 'dd/MM/yyyy'
+            TimeFormat = 'HH:mm:ss'
+            TabOrder = 3
+            BorderStyle = ubsInset
+            FieldLabel = 'Data do Desembara'#231'o'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+          end
+          object cCanal: TUniDBComboBox
+            Left = 11
+            Top = 61
+            Width = 300
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Canal_SISCOMEX'
+            DataSource = dsProcessosImp
+            Items.Strings = (
+              'Verde'
+              'Amarelo'
+              'Vemelho'
+              'Cinza')
+            TabOrder = 4
+            FieldLabel = 'Canal'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            IconItems = <>
+            Mode = umNameValue
+          end
+        end
+        object PainelInterno3: TUniPanel
+          Tag = 1
+          AlignWithMargins = True
+          Left = 610
+          Top = 184
+          Width = 410
+          Height = 103
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
+          ShowHint = True
+          TabOrder = 2
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
+          ShowCaption = False
+          TitleVisible = True
+          Title = 'PAR'#194'METROS DE C'#193'LCULO'
+          Caption = ''
+          object cPreco_Venda: TUniDBCheckBox
+            Left = 16
+            Top = 5
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'Preco_Venda'
+            DataSource = dsProcessosImp
+            Caption = 'Utiliza o valor de entrada dos produtos como valor de venda'
+            TabOrder = 1
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+          object cRateia_FretePeso: TUniDBCheckBox
+            Left = 16
+            Top = 28
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'Rateia_FretePeso'
+            DataSource = dsProcessosImp
+            Caption = 'Este processo rateia o valor das despesas pelo peso.'
+            TabOrder = 2
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+          object cRemover_FreteNacBC: TUniDBCheckBox
+            Left = 16
+            Top = 52
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'Remover_FreteNacBC'
+            DataSource = dsProcessosImp
+            Caption = 
+              'Remover Valor do Frete em Territ'#243'rio Nacional da B.C. dos Impost' +
+              'os'
+            TabOrder = 3
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+        end
+        object UniPanel11: TUniPanel
+          Tag = 1
+          Left = 10
+          Top = 9
+          Width = 593
+          Height = 306
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 3
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
+          ShowCaption = False
+          TitleVisible = True
+          Title = 'PROCESSO'
+          Caption = ''
+          object cProcesso_Abertura: TUniDBDateTimePicker
+            Left = 11
+            Top = 88
+            Width = 283
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Data_Abertura'
+            DataSource = dsProcessosImp
+            DateTime = 45000.000000000000000000
+            DateFormat = 'dd/MM/yyyy'
+            TimeFormat = 'HH:mm:ss'
+            TabOrder = 1
+            BorderStyle = ubsInset
+            FieldLabel = 'Abertura'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            OnChange = cProcesso_AberturaChange
+          end
+          object cData: TUniDBDateTimePicker
+            Left = 11
+            Top = 61
+            Width = 283
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Data'
+            DataSource = dsProcessosImp
+            DateTime = 45000.000000000000000000
+            DateFormat = 'dd/MM/yyyy'
+            TimeFormat = 'HH:mm:ss'
+            TabOrder = 2
+            BorderStyle = ubsInset
+            FieldLabel = 'Data'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+          end
+          object cProcesso: TUniDBEdit
+            Left = 11
+            Top = 34
+            Width = 283
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Processo'
+            DataSource = dsProcessosImp
+            TabOrder = 3
+            FieldLabel = 'Processo N'#186
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+            OnChange = cProcessoChange
+            OnExit = cProcessoExit
+          end
+          object cEmpresa: TUniDBLookupComboBox
+            Left = 11
+            Top = 7
+            Width = 571
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'CNPJ;Unidade;Estado'
+            ListSource = dsEmpresas
+            KeyField = 'CNPJ'
+            ListFieldIndex = 0
+            BorderStyle = ubsInset
+            DataField = 'Empresa'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 4
+            Color = clWindow
+            RemoteQuery = True
+            FieldLabel = 'Empresa'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+          end
+          object cProcesso_Mestre: TUniDBLookupComboBox
+            Left = 301
+            Top = 37
+            Width = 281
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Processo'
+            ListSource = dstMestre
+            KeyField = 'Processo'
+            ListFieldIndex = 0
+            BorderStyle = ubsInset
+            DataField = 'Processo_Mestre'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 5
+            Color = clWindow
+            FieldLabel = 'Mestre'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+            OnExit = cProcesso_MestreExit
+          end
+          object cReferencia_Cliente: TUniDBEdit
+            Left = 11
+            Top = 115
+            Width = 283
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Referencia_Cliente'
+            DataSource = dsProcessosImp
+            TabOrder = 6
+            FieldLabel = 'Ref.(Cliente)'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cReferencia_Despachante: TUniDBEdit
+            Left = 11
+            Top = 142
+            Width = 283
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Referencia_Despachante'
+            DataSource = dsProcessosImp
+            TabOrder = 7
+            FieldLabel = 'Ref.(Despachante)'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object clResponsavel: TUniDBLookupComboBox
+            Left = 11
+            Top = 169
+            Width = 571
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Matricula;Nome'
+            ListSource = dstUsuarios
+            KeyField = 'Matricula'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Responsavel'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 8
+            Color = clWindow
+            FieldLabel = 'Respons'#225'vel'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+          end
+          object cProcesso_Fechamento: TUniDBDateTimePicker
+            Left = 11
+            Top = 223
+            Width = 283
+            Height = 25
+            Hint = ''
+            Enabled = False
+            ShowHint = True
+            DataField = 'Data_Fechamento'
+            DataSource = dsProcessosImp
+            DateTime = 45000.000000000000000000
+            DateFormat = 'dd/MM/yyyy'
+            TimeFormat = 'HH:mm:ss'
+            TabOrder = 9
+            BorderStyle = ubsInset
+            FieldLabel = 'Fechamento'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+          end
+          object cData_Encerramento: TUniDBDateTimePicker
+            Left = 11
+            Top = 250
+            Width = 283
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Data_Encerramento'
+            DataSource = dsProcessosImp
+            DateTime = 45000.000000000000000000
+            DateFormat = 'dd/MM/yyyy'
+            TimeFormat = 'HH:mm:ss'
+            TabOrder = 10
+            BorderStyle = ubsInset
+            FieldLabel = 'Encerramento'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+          end
+          object cReferencia_DataEntrega: TUniDBDateTimePicker
+            Left = 11
+            Top = 196
+            Width = 283
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Referencia_DataEntrega'
+            DataSource = dsProcessosImp
+            DateTime = 45000.000000000000000000
+            DateFormat = 'dd/MM/yyyy'
+            TimeFormat = 'HH:mm:ss'
+            TabOrder = 11
+            BorderStyle = ubsInset
+            FieldLabel = 'Data da Entrega'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+          end
+        end
+        object UniPanel13: TUniPanel
+          Tag = 1
+          AlignWithMargins = True
+          Left = 10
+          Top = 323
+          Width = 593
+          Height = 172
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 4
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
+          ShowCaption = False
+          TitleVisible = True
+          Title = 'ENQUADRAMENTO DA IMPORTA'#199#195'O'
+          Caption = ''
+          object cIncentivo: TUniDBLookupComboBox
+            Left = 9
+            Top = 35
+            Width = 571
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Codigo; Estado; Nome'
+            ListSource = dstBeneficio
+            KeyField = 'Nome'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Beneficio_Fiscal'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 1
+            Color = clWindow
+            FieldLabel = 'Incentivo Fiscal'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+          end
+          object clCliente: TUniDBLookupComboBox
+            Left = 9
+            Top = 62
+            Width = 571
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Codigo;Nome'
+            ListSource = dstClientes
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Cliente'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 2
+            Color = clWindow
+            FieldLabel = 'Cliente'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+            OnExit = clClienteExit
+          end
+          object clModalidade_Importacao: TUniDBLookupComboBox
+            Left = 9
+            Top = 8
+            Width = 571
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Codigo;Descricao'
+            ListSource = dstModal
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Modalidade'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 3
+            Color = clWindow
+            FieldLabel = 'Modalidade'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+            OnExit = clModalidade_ImportacaoExit
+          end
+          object cMotivo_SituacaoEspecial: TUniDBLookupComboBox
+            Left = 9
+            Top = 89
+            Width = 571
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Codigo;Descricao'
+            ListSource = dsMotivoEsp
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Motivo_SituacaoEspecial'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 4
+            Color = clWindow
+            MatchFieldWidth = False
+            FieldLabel = 'Situa'#231#227'o Especial desp.'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+          end
+          object cRegime_Aduaneiro: TUniDBLookupComboBox
+            Left = 9
+            Top = 116
+            Width = 571
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Codigo;Descricao'
+            ListSource = dsRegimes
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Regime_Aduaneiro'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 5
+            Color = clWindow
+            MatchFieldWidth = False
+            FieldLabel = 'Regime Aduaneiro'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+          end
+        end
+        object UniPanel14: TUniPanel
+          Tag = 1
+          AlignWithMargins = True
+          Left = 610
+          Top = 9
+          Width = 410
+          Height = 80
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 5
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
+          ShowCaption = False
+          TitleVisible = True
+          Title = 'PAR'#194'METROS ADUANEIROS'
+          Caption = ''
+          object UniDBCheckBox1: TUniDBCheckBox
+            Left = 16
+            Top = 4
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'Courrier'
+            DataSource = dsProcessosImp
+            Caption = 'Courrier'
+            TabOrder = 1
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laRight
+            FieldLabelSeparator = ' '
+          end
+          object UniDBCheckBox4: TUniDBCheckBox
+            Left = 16
+            Top = 28
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'DA'
+            DataSource = dsProcessosImp
+            Caption = 'Desemb.Aduaneiro (DA)'
+            TabOrder = 2
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+        end
+        object UniPanel15: TUniPanel
+          Tag = 1
+          AlignWithMargins = True
+          Left = 610
+          Top = 96
+          Width = 410
+          Height = 80
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 6
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
+          ShowCaption = False
+          TitleVisible = True
+          Title = 'PAR'#194'METROS TRIBUT'#193'RIOS'
+          Caption = ''
+          object cICMS_DIferido: TUniDBCheckBox
+            Left = 16
+            Top = 4
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'ICMS_DIferido'
+            DataSource = dsProcessosImp
+            Caption = 'ICMS Diferido'
+            TabOrder = 1
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+          object UniDBCheckBox7: TUniDBCheckBox
+            Left = 16
+            Top = 28
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'Exonerado'
+            DataSource = dsProcessosImp
+            Caption = 'Exonerado'
+            TabOrder = 2
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+        end
+        object UniPanel16: TUniPanel
+          Tag = 1
+          AlignWithMargins = True
+          Left = 610
+          Top = 295
+          Width = 410
+          Height = 80
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
+          ShowHint = True
+          ParentShowHint = False
+          TabOrder = 7
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
+          ShowCaption = False
+          TitleVisible = True
+          Title = 'CONTROLE OPERACIONAL'
+          Caption = ''
+          object UniDBCheckBox8: TUniDBCheckBox
+            Left = 16
+            Top = 28
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'Estoque_Bloqueado'
+            DataSource = dsProcessosImp
+            Caption = 'Estoque da Declara'#231#227'o Bloqueado'
+            TabOrder = 1
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+          object UniDBCheckBox2: TUniDBCheckBox
+            Left = 16
+            Top = 4
+            Width = 360
+            Height = 18
+            Hint = ''
+            ShowHint = True
+            DataField = 'Desativado'
+            DataSource = dsProcessosImp
+            Caption = 'Desativado'
+            TabOrder = 2
+            ParentColor = False
+            Color = clBtnFace
+            FieldLabelWidth = 120
+            FieldLabelAlign = laTop
+            FieldLabelSeparator = ' '
+          end
+        end
+      end
+    end
+    object UniTabSheet3: TUniTabSheet
+      Hint = ''
+      Caption = 'Faturas'
+      object UniDBGrid1: TUniDBGrid
         Left = 0
         Top = 0
         Width = 1292
         Height = 1137
         Hint = ''
+        DataSource = dsInvoice
+        Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgMultiSelect, dgCancelOnExit]
+        WebOptions.PageSize = 35
+        LoadMask.Message = 'Carregando dados ...'
+        ForceFit = True
         Align = alClient
+        TabOrder = 0
+        ParentColor = False
+        Color = clWhite
+        OnDblClick = bEditarClick
+      end
+    end
+    object UniTabSheet2: TUniTabSheet
+      Hint = ''
+      Caption = 'Valores'
+      DesignSize = (
+        1292
+        1137)
+      object UniPanel8: TUniPanel
+        Left = 37
+        Top = 24
+        Width = 769
+        Height = 524
+        Hint = ''
+        Enabled = False
+        ShowHint = True
+        ParentShowHint = False
+        Anchors = [akTop]
+        TabOrder = 0
         ClientEvents.UniEvents.Strings = (
           
-            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
-            '= '#39'Pasta'#39';'#13#10'}')
-        TabOrder = 0
-        DesignSize = (
-          1290
-          1135)
-        ScrollHeight = 1081
-        ScrollWidth = 1099
-        object UniPanel1: TUniPanel
-          Left = 18
-          Top = 23
-          Width = 1129
-          Height = 839
+            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+            ' '#39'Ficha'#39';'#13#10'}')
+        BorderStyle = ubsNone
+        ShowCaption = False
+        TitleAlign = taCenter
+        Title = 'DADOS GERAIS'
+        Caption = ''
+        Color = clTeal
+        object PainelInterno1: TUniPanel
+          Tag = 1
+          AlignWithMargins = True
+          Left = 10
+          Top = 10
+          Width = 749
+          Height = 504
           Hint = ''
-          Enabled = False
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          Margins.Bottom = 10
           ShowHint = True
           ParentShowHint = False
-          Anchors = [akTop]
-          TabOrder = 0
+          Align = alClient
+          TabOrder = 1
           ClientEvents.UniEvents.Strings = (
             
-              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
-              ' '#39'Ficha'#39';'#13#10'}')
-          BorderStyle = ubsNone
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+              '= '#39'CaixaSimples'#39';'#13#10'}')
+          BorderStyle = ubsInset
           ShowCaption = False
-          TitleAlign = taCenter
-          Title = 'DADOS GERAIS'
+          TitleVisible = True
+          Title = 'VALORES DO PROCESSO'
           Caption = ''
-          Color = clTeal
-          object PainelInterno1: TUniPanel
-            Left = 618
-            Top = 299
-            Width = 500
-            Height = 529
+          object cFOB: TUniDBEdit
+            Left = 376
+            Top = 116
+            Width = 364
+            Height = 25
             Hint = ''
             ShowHint = True
+            DataField = 'Valor_FOB'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
             TabOrder = 1
-            ClientEvents.UniEvents.Strings = (
-              
-                'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
-                '= '#39'CaixaSimples'#39';'#13#10'}')
+            TabStop = False
+            ReadOnly = True
+            InputMask.MaskChar = #0
+            FieldLabel = 'FOB (Real)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
             BorderStyle = ubsInset
-            ShowCaption = False
-            TitleVisible = True
-            Title = 'VALORES DO PROCESSO'
-            Caption = ''
-            object cFOB: TUniDBEdit
-              Left = 252
-              Top = 116
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_FOB'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 1
-              TabStop = False
-              ReadOnly = True
-              InputMask.MaskChar = #0
-              FieldLabel = 'FOB (Real)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cFrete: TUniDBEdit
-              Left = 252
-              Top = 170
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_Frete'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 2
-              TabStop = False
-              ReadOnly = True
-              InputMask.MaskChar = #0
-              FieldLabel = 'Frete (Real)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cAliquota_ICMS: TUniDBEdit
-              Left = 252
-              Top = 386
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Aliquota_ICMS'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 3
-              InputMask.MaskChar = #0
-              FieldLabel = '% ICMS'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cAliquota_ICMSChange
-            end
-            object cSeguro: TUniDBEdit
-              Left = 252
-              Top = 224
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_Seguro'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 4
-              InputMask.MaskChar = #0
-              FieldLabel = 'Seguro (Real)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cValor_ICMS: TUniDBEdit
-              Left = 8
-              Top = 386
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_ICMS'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 5
-              InputMask.MaskChar = #0
-              FieldLabel = 'Valor ICMS(R$)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cTaxa_FOB: TUniDBEdit
-              Left = 372
-              Top = 8
-              Width = 120
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Taxa_FOB'
-              DataSource = dsProcessosImp
-              TabOrder = 6
-              TabStop = False
-              ReadOnly = True
-              FieldLabel = 'Taxa'
-              FieldLabelWidth = 40
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cTaxa_FOBChange
-            end
-            object cTaxa_Frete: TUniDBEdit
-              Left = 372
-              Top = 35
-              Width = 120
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Taxa_Frete'
-              DataSource = dsProcessosImp
-              TabOrder = 7
-              TabStop = False
-              ReadOnly = True
-              FieldLabel = 'Taxa'
-              FieldLabelWidth = 40
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cTaxa_Seguro: TUniDBEdit
-              Left = 372
-              Top = 62
-              Width = 120
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Taxa_Seguro'
-              DataSource = dsProcessosImp
-              TabOrder = 8
-              TabStop = False
-              ReadOnly = True
-              FieldLabel = 'Taxa'
-              FieldLabelWidth = 40
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cValor_PIS: TUniDBEdit
-              Left = 8
-              Top = 305
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_PIS'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 9
-              InputMask.MaskChar = #0
-              FieldLabel = 'PIS Majorado'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cValor_COFINS: TUniDBEdit
-              Left = 8
-              Top = 332
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_COFINS'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 10
-              InputMask.MaskChar = #0
-              FieldLabel = 'COFINS Major.'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cII: TUniDBEdit
-              Left = 8
-              Top = 278
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_II'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 11
-              InputMask.MaskChar = #0
-              FieldLabel = 'II (R$)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cValor_IPI: TUniDBEdit
-              Left = 252
-              Top = 278
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_IPI'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 12
-              InputMask.MaskChar = #0
-              FieldLabel = 'IPI (R$)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object clMoeda_FOB: TUniDBLookupComboBox
-              Left = 8
-              Top = 8
-              Width = 360
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              ListField = 'Simbolo; Nome'
-              ListSource = dstMoedas
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Moeda_FOB'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 13
-              Color = clWindow
-              FieldLabel = 'Moeda FOB'
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
-            object cFOB_ME: TUniDBEdit
-              Left = 8
-              Top = 116
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_FOBME'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 14
-              InputMask.MaskChar = #0
-              FieldLabel = 'FOB (ME)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cFOB_MEChange
-            end
-            object clMoeda_Frete: TUniDBLookupComboBox
-              Left = 8
-              Top = 35
-              Width = 360
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              ListField = 'Simbolo; Nome'
-              ListSource = dstMoedas
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Moeda_Frete'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 15
-              Color = clWindow
-              FieldLabel = 'Moeda Frete'
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
-            object cFrete_ME: TUniDBEdit
-              Left = 8
-              Top = 170
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_FreteME'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 16
-              InputMask.MaskChar = #0
-              FieldLabel = 'Frete (ME)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cFrete_MEChange
-            end
-            object clMoeda_Seguro: TUniDBLookupComboBox
-              Left = 8
-              Top = 62
-              Width = 360
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              ListField = 'Simbolo; Nome'
-              ListSource = dstMoedas
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Moeda_Seguro'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 17
-              Color = clWindow
-              FieldLabel = 'Moeda Seguro'
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
-            object cSeguro_ME: TUniDBEdit
-              Left = 8
-              Top = 224
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_SeguroME'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 18
-              InputMask.MaskChar = #0
-              FieldLabel = 'Seguro (ME)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cAd_Valorem: TUniDBEdit
-              Left = 252
-              Top = 251
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_AdValorem'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 19
-              ClearButton = True
-              InputMask.MaskChar = #0
-              FieldLabel = 'Acr'#233'scimo(Real)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cAdValorem: TUniFormattedNumberEdit
-              Left = 8
-              Top = 251
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              BorderStyle = ubsInset
-              Alignment = taRightJustify
-              TabOrder = 20
-              TabStop = False
-              ReadOnly = True
-              FieldLabel = 'Acr'#233'scimo (ME)'
-              DecimalSeparator = ','
-              ThousandSeparator = '.'
-            end
-            object cValor_Dumping: TUniDBEdit
-              Left = 8
-              Top = 359
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_Dumping'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 21
-              InputMask.MaskChar = #0
-              FieldLabel = 'Anti-Dumping (R$)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cTaxa_SISCOMEX: TUniDBEdit
-              Left = 252
-              Top = 359
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_TaxaSISCOMEX'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 22
-              InputMask.MaskChar = #0
-              FieldLabel = 'Taxa SISCOMEX'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cReducao_ICMS: TUniDBEdit
-              Left = 8
-              Top = 413
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Reducao_ICMS'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 23
-              InputMask.MaskChar = #0
-              FieldLabel = 'Red.% ICMS'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cFOB_MEAdicoes: TUniDBEdit
-              Left = 8
-              Top = 89
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_FOBMEAdicoes'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 24
-              TabStop = False
-              ReadOnly = True
-              InputMask.MaskChar = #0
-              FieldLabel = 'FOB Adi'#231#245'es(ME)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cFOB_Adicoes: TUniDBEdit
-              Left = 252
-              Top = 89
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_FOBAdicoes'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 25
-              TabStop = False
-              ReadOnly = True
-              InputMask.MaskChar = #0
-              FieldLabel = 'FOB Adi'#231#245'es(Real)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cReducao_BC: TUniDBEdit
-              Left = 252
-              Top = 414
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Reducao_BC'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 26
-              InputMask.MaskChar = #0
-              FieldLabel = '%Red.BC ICMS'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cValor_PIS2: TUniDBEdit
-              Left = 252
-              Top = 305
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_PIS2'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 27
-              InputMask.MaskChar = #0
-              FieldLabel = 'Valor PIS'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cValor_COFINS2: TUniDBEdit
-              Left = 252
-              Top = 332
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_COFINS2'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 28
-              InputMask.MaskChar = #0
-              FieldLabel = 'Valor COFINS'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cAFRMM: TUniDBEdit
-              Left = 8
-              Top = 440
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_AFRMM'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 29
-              InputMask.MaskChar = #0
-              FieldLabel = 'AFRMM'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cFOB_SemADVal: TUniFormattedNumberEdit
-              Left = 252
-              Top = 143
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              BorderStyle = ubsInset
-              Alignment = taRightJustify
-              TabOrder = 30
-              TabStop = False
-              ReadOnly = True
-              FieldLabel = 'FOB s/Adval (Real)'
-              DecimalSeparator = ','
-              ThousandSeparator = '.'
-            end
-            object cFOB_SemADValReal: TUniFormattedNumberEdit
-              Left = 8
-              Top = 143
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              BorderStyle = ubsInset
-              Alignment = taRightJustify
-              TabOrder = 31
-              TabStop = False
-              ReadOnly = True
-              FieldLabel = 'FOB s/Adval (ME)'
-              DecimalSeparator = ','
-              ThousandSeparator = '.'
-            end
-            object cFrete_NacionalReal: TUniDBEdit
-              Left = 252
-              Top = 197
-              Width = 240
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_FreteNacionalReal'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 32
-              TabStop = False
-              ReadOnly = True
-              InputMask.MaskChar = #0
-              FieldLabel = 'Frete Terr.Nac.(Real)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cFrete_NacionalME: TUniDBEdit
-              Left = 8
-              Top = 197
-              Width = 240
-              Height = 25
-              Hint = ''
-              ParentCustomHint = False
-              ShowHint = True
-              DataField = 'Valor_FreteNacionalME'
-              DataSource = dsProcessosImp
-              Alignment = taRightJustify
-              TabOrder = 33
-              InputMask.MaskChar = #0
-              FieldLabel = 'Frete Terr.Nac.(ME)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
           end
-          object PainelInterno2: TUniPanel
-            Left = 10
-            Top = 8
-            Width = 602
-            Height = 820
+          object cFrete: TUniDBEdit
+            Left = 376
+            Top = 170
+            Width = 364
+            Height = 25
             Hint = ''
             ShowHint = True
+            DataField = 'Valor_Frete'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
             TabOrder = 2
-            ClientEvents.UniEvents.Strings = (
-              
-                'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
-                '= '#39'CaixaSimples'#39';'#13#10'}')
+            TabStop = False
+            ReadOnly = True
+            InputMask.MaskChar = #0
+            FieldLabel = 'Frete (Real)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
             BorderStyle = ubsInset
-            ShowCaption = False
-            TitleVisible = True
-            Title = 'DADOS DO PROCESSO'
-            Caption = ''
-            object cData_RegistroDeclaracao: TUniDBDateTimePicker
-              Left = 312
-              Top = 333
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Data_Registro'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 1
-              BorderStyle = ubsInset
-              FieldLabel = 'Data do Registro'
-              FieldLabelSeparator = ' '
-              OnExit = cData_RegistroDeclaracaoExit
-              OnChange = cData_RegistroDeclaracaoChange
-            end
-            object cNumero_Declaracao: TUniDBEdit
-              Left = 8
-              Top = 333
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'DUIMP'
-              DataSource = dsProcessosImp
-              MaxLength = 13
-              TabOrder = 2
-              FieldLabel = 'DUIMP N'#186
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cNumero_DeclaracaoChange
-            end
-            object cData_DesembaracoDeclaracao: TUniDBDateTimePicker
-              Left = 8
-              Top = 360
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Data_Desembaraco'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 3
-              BorderStyle = ubsInset
-              FieldLabel = 'Data do Desembara'#231'o'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object cVolumes: TUniDBEdit
-              Left = 8
-              Top = 738
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Volumes'
-              DataSource = dsProcessosImp
-              TabOrder = 4
-              FieldLabel = 'Volumes'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cVolumesChange
-            end
-            object cQuantidade: TUniDBEdit
-              Left = 8
-              Top = 711
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Quantidade'
-              DataSource = dsProcessosImp
-              TabOrder = 5
-              FieldLabel = 'Quantidade Total'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cPeso_Liquido: TUniDBEdit
-              Left = 8
-              Top = 765
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Peso_Liquido'
-              DataSource = dsProcessosImp
-              TabOrder = 6
-              FieldLabel = 'Peso L'#237'quido'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cPeso_Bruto: TUniDBEdit
-              Left = 312
-              Top = 765
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Peso_Bruto'
-              DataSource = dsProcessosImp
-              TabOrder = 7
-              FieldLabel = 'Peso Bruto'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cEspecie: TUniDBEdit
-              Left = 312
-              Top = 736
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Especie'
-              DataSource = dsProcessosImp
-              TabOrder = 8
-              FieldLabel = 'Esp'#233'cie'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cVolumesChange
-            end
-            object cProcesso: TUniDBEdit
-              Left = 8
-              Top = 36
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Processo'
-              DataSource = dsProcessosImp
-              TabOrder = 9
-              FieldLabel = 'Processo N'#186
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-              OnChange = cProcessoChange
-              OnExit = cProcessoExit
-            end
-            object clCliente: TUniDBLookupComboBox
-              Left = 8
-              Top = 252
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo;Nome'
-              ListSource = dstClientes
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Cliente'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 10
-              Color = clWindow
-              FieldLabel = 'Cliente'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-              OnExit = clClienteExit
-            end
-            object cProcesso_Abertura: TUniDBDateTimePicker
-              Left = 8
-              Top = 63
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Data_Abertura'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 11
-              BorderStyle = ubsInset
-              FieldLabel = 'Abertura'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              OnChange = cProcesso_AberturaChange
-            end
-            object cProcesso_Fechamento: TUniDBDateTimePicker
-              Left = 312
-              Top = 63
-              Width = 280
-              Height = 25
-              Hint = ''
-              Enabled = False
-              ShowHint = True
-              DataField = 'Data_Fechamento'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 12
-              BorderStyle = ubsInset
-              FieldLabel = 'Fechamento'
-              FieldLabelSeparator = ' '
-            end
-            object clModalidade_Importacao: TUniDBLookupComboBox
-              Left = 8
-              Top = 279
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo;Descricao'
-              ListSource = dstModal
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Modalidade'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 13
-              Color = clWindow
-              FieldLabel = 'Modalidade'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-              OnExit = clModalidade_ImportacaoExit
-            end
-            object cIncentivo: TUniDBLookupComboBox
-              Left = 8
-              Top = 198
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo; Estado; Nome'
-              ListSource = dstBeneficio
-              KeyField = 'Nome'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Beneficio_Fiscal'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 14
-              Color = clWindow
-              FieldLabel = 'Incentivo Fiscal'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object clResponsavel: TUniDBLookupComboBox
-              Left = 8
-              Top = 306
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Matricula;Nome'
-              ListSource = dstUsuarios
-              KeyField = 'Matricula'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Responsavel'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 15
-              Color = clWindow
-              FieldLabel = 'Respons'#225'vel'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
-            object cProcesso_Mestre: TUniDBLookupComboBox
-              Left = 8
-              Top = 117
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Processo'
-              ListSource = dstMestre
-              KeyField = 'Processo'
-              ListFieldIndex = 0
-              BorderStyle = ubsInset
-              DataField = 'Processo_Mestre'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 16
-              Color = clWindow
-              FieldLabel = 'Mestre'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-              OnExit = cProcesso_MestreExit
-            end
-            object cData_Encerramento: TUniDBDateTimePicker
-              Left = 8
-              Top = 90
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Data_Encerramento'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 17
-              BorderStyle = ubsInset
-              FieldLabel = 'Encerramento'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object cCondicaoVenda: TUniDBLookupComboBox
-              Left = 8
-              Top = 225
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo;Descricao'
-              ListSource = dstIncoterms
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Incoterms'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 18
-              Color = clWindow
-              FieldLabel = 'INCOTERMS'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object cReferencia_Cliente: TUniDBEdit
-              Left = 8
-              Top = 144
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Referencia_Cliente'
-              DataSource = dsProcessosImp
-              TabOrder = 19
-              FieldLabel = 'Ref.(Cliente)'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cReferencia_DataEntrega: TUniDBDateTimePicker
-              Left = 312
-              Top = 144
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Referencia_DataEntrega'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 20
-              BorderStyle = ubsInset
-              FieldLabel = 'Data da Entrega'
-              FieldLabelSeparator = ' '
-            end
-            object cData: TUniDBDateTimePicker
-              Left = 312
-              Top = 36
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Data'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 21
-              BorderStyle = ubsInset
-              FieldLabel = 'Data'
-              FieldLabelSeparator = ' '
-            end
-            object cReferencia_Despachante: TUniDBEdit
-              Left = 8
-              Top = 171
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Referencia_Despachante'
-              DataSource = dsProcessosImp
-              TabOrder = 22
-              FieldLabel = 'Ref.(Despachante)'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cNavio_DataChegada: TUniDBDateTimePicker
-              Left = 312
-              Top = 549
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Navio_DataChegada'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 23
-              BorderStyle = ubsInset
-              FieldLabel = 'Data da Chegada'
-              FieldLabelSeparator = ' '
-            end
-            object cNumero_Fatura: TUniDBEdit
-              Left = 8
-              Top = 387
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Numero_Fatura'
-              DataSource = dsProcessosImp
-              TabOrder = 24
-              FieldLabel = 'Fatura N'#186
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cNome_Transporte: TUniDBEdit
-              Left = 312
-              Top = 522
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Nome_Transporte'
-              DataSource = dsProcessosImp
-              TabOrder = 25
-              FieldLabel = 'Nome Transporte'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cConhecimento: TUniDBEdit
-              Left = 312
-              Top = 576
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Conhecimento_Embarque'
-              DataSource = dsProcessosImp
-              TabOrder = 26
-              FieldLabel = 'Conhec. Embarque'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cAgencia_Maritima: TUniDBEdit
-              Left = 8
-              Top = 603
-              Width = 584
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Agencia_Maritima'
-              DataSource = dsProcessosImp
-              TabOrder = 27
-              FieldLabel = 'Ag'#234'ncia'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cNavio_DataPrevista: TUniDBDateTimePicker
-              Left = 8
-              Top = 549
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Navio_DataPrevista'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 28
-              BorderStyle = ubsInset
-              FieldLabel = 'Data Prevista'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object clTipo_Mercadoria: TUniDBLookupComboBox
-              Left = 8
-              Top = 495
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo;Descricao'
-              ListSource = dstFuncaoProd
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Tipo_Mercadoria'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 29
-              Color = clWindow
-              FieldLabel = 'Tipo Mercadoria'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
-            object cData_Fatura: TUniDBDateTimePicker
-              Left = 312
-              Top = 387
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Data_Fatura'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 30
-              BorderStyle = ubsInset
-              FieldLabel = 'Data'
-              FieldLabelSeparator = ' '
-            end
-            object cDocumento_Carga: TUniDBEdit
-              Left = 8
-              Top = 576
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Documento_Carga'
-              DataSource = dsProcessosImp
-              TabOrder = 31
-              FieldLabel = 'Documento de Carga N'#186
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cValor_FaturaME: TUniDBEdit
-              Left = 8
-              Top = 414
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Valor_FaturaME'
-              DataSource = dsProcessosImp
-              TabOrder = 32
-              FieldLabel = 'Valor Fatura (ME)'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cData_BL: TUniDBDateTimePicker
-              Left = 8
-              Top = 630
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Data_BL'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 33
-              BorderStyle = ubsInset
-              FieldLabel = 'Data BL'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object cCondicaoCambio: TUniDBLookupComboBox
-              Left = 8
-              Top = 441
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo; Descricao'
-              ListSource = dstCondCambial
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Condicao_Cambio'
-              DataSource = dsProcessosImp
-              TabOrder = 34
-              Color = clWindow
-              FieldLabel = 'Condi'#231#227'o Cambial'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object clFornecedor: TUniDBLookupComboBox
-              Left = 8
-              Top = 468
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo;Nome'
-              ListSource = dstExportador
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Exportador'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 35
-              Color = clWindow
-              FieldLabel = 'Exportador'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
-            object cROF_Numero: TUniDBEdit
-              Left = 8
-              Top = 657
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'ROF_Numero'
-              DataSource = dsProcessosImp
-              TabOrder = 36
-              FieldLabel = 'ROF N'#186
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object cROF_Emissao: TUniDBDateTimePicker
-              Left = 8
-              Top = 684
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'ROF_Emissao'
-              DataSource = dsProcessosImp
-              DateTime = 45000.000000000000000000
-              DateFormat = 'dd/MM/yyyy'
-              TimeFormat = 'HH:mm:ss'
-              TabOrder = 37
-              BorderStyle = ubsInset
-              FieldLabel = 'Emiss'#227'o'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-            end
-            object cROF_Dias: TUniDBEdit
-              Left = 312
-              Top = 657
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'ROF_Dias'
-              DataSource = dsProcessosImp
-              TabOrder = 38
-              FieldLabel = 'Vencimento (Dias)'
-              FieldLabelSeparator = ' '
-              BorderStyle = ubsInset
-            end
-            object clVia_Transporte: TUniDBLookupComboBox
-              Left = 8
-              Top = 522
-              Width = 300
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'Codigo;Descricao'
-              ListSource = dstViaTransp
-              KeyField = 'Codigo'
-              ListFieldIndex = 1
-              BorderStyle = ubsInset
-              DataField = 'Via_Transporte'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 39
-              Color = clWindow
-              FieldLabel = 'Via de Transporte'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
-            object cCanal: TUniDBComboBox
-              Left = 312
-              Top = 90
-              Width = 280
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              DataField = 'Canal_SISCOMEX'
-              DataSource = dsProcessosImp
-              Items.Strings = (
-                'Verde'
-                'Amarelo'
-                'Vemelho'
-                'Cinza')
-              TabOrder = 40
-              FieldLabel = 'Canal'
-              FieldLabelSeparator = ' '
-              IconItems = <>
-              Mode = umNameValue
-            end
-            object cEmpresa: TUniDBLookupComboBox
-              Left = 8
-              Top = 9
-              Width = 585
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              ListField = 'CNPJ;Unidade;Estado'
-              ListSource = dsEmpresas
-              KeyField = 'CNPJ'
-              ListFieldIndex = 0
-              BorderStyle = ubsInset
-              DataField = 'Empresa'
-              DataSource = dsProcessosImp
-              AnyMatch = True
-              TabOrder = 41
-              Color = clWindow
-              RemoteQuery = True
-              FieldLabel = 'Empresa'
-              FieldLabelWidth = 120
-              FieldLabelSeparator = ' '
-              NormalizeString = True
-              Style = csDropDown
-            end
           end
-          object PainelInterno3: TUniPanel
-            Left = 618
-            Top = 8
-            Width = 500
-            Height = 285
+          object cAliquota_ICMS: TUniDBEdit
+            Left = 376
+            Top = 386
+            Width = 364
+            Height = 25
             Hint = ''
             ShowHint = True
+            DataField = 'Aliquota_ICMS'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
             TabOrder = 3
-            ClientEvents.UniEvents.Strings = (
-              
-                'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
-                '= '#39'CaixaSimples'#39';'#13#10'}')
+            InputMask.MaskChar = #0
+            FieldLabel = '% ICMS'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
             BorderStyle = ubsInset
-            ShowCaption = False
-            TitleVisible = True
-            Title = 'CARACTER'#205'STICAS DA IMPORTA'#199#195'O'
-            Caption = ''
-            object cPreco_Venda: TUniDBCheckBox
-              Left = 8
-              Top = 108
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Preco_Venda'
-              DataSource = dsProcessosImp
-              Caption = 'Utiliza o valor de entrada dos produtos como valor de venda'
-              TabOrder = 1
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object cRateia_FretePeso: TUniDBCheckBox
-              Left = 8
-              Top = 128
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Rateia_FretePeso'
-              DataSource = dsProcessosImp
-              Caption = 'Este processo rateia o valor das despesas pelo peso.'
-              TabOrder = 2
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object cRemover_FreteNacBC: TUniDBCheckBox
-              Left = 8
-              Top = 148
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Remover_FreteNacBC'
-              DataSource = dsProcessosImp
-              Caption = 
-                'Remover Valor do Frete em Territ'#243'rio Nacional da B.C. dos Impost' +
-                'os'
-              TabOrder = 3
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object cICMS_DIferido: TUniDBCheckBox
-              Left = 8
-              Top = 88
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'ICMS_DIferido'
-              DataSource = dsProcessosImp
-              Caption = 'ICMS Diferido'
-              TabOrder = 4
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox1: TUniDBCheckBox
-              Left = 8
-              Top = 8
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Courrier'
-              DataSource = dsProcessosImp
-              Caption = 'Courrier'
-              TabOrder = 5
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laRight
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox2: TUniDBCheckBox
-              Left = 8
-              Top = 228
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Desativado'
-              DataSource = dsProcessosImp
-              Caption = 'Desativado'
-              TabOrder = 6
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox3: TUniDBCheckBox
-              Left = 8
-              Top = 48
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Entreposto'
-              DataSource = dsProcessosImp
-              Caption = 'Entreposto'
-              TabOrder = 7
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox4: TUniDBCheckBox
-              Left = 8
-              Top = 28
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'DA'
-              DataSource = dsProcessosImp
-              Caption = 'Desemb.Aduaneiro (DA)'
-              TabOrder = 8
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox5: TUniDBCheckBox
-              Left = 8
-              Top = 68
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Admissao_Temporaria'
-              DataSource = dsProcessosImp
-              Caption = 'Adm.Tempor'#225'ria'
-              TabOrder = 9
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox6: TUniDBCheckBox
-              Left = 8
-              Top = 187
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Apuracao_PISCOFINS'
-              DataSource = dsProcessosImp
-              Caption = 'Apura PIS/COFINS'
-              TabOrder = 10
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox7: TUniDBCheckBox
-              Left = 8
-              Top = 168
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Exonerado'
-              DataSource = dsProcessosImp
-              Caption = 'Exonerado'
-              TabOrder = 11
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
-            object UniDBCheckBox8: TUniDBCheckBox
-              Left = 8
-              Top = 208
-              Width = 360
-              Height = 18
-              Hint = ''
-              ShowHint = True
-              DataField = 'Estoque_Bloqueado'
-              DataSource = dsProcessosImp
-              Caption = 'Estoque da Declara'#231#227'o Bloqueado'
-              TabOrder = 12
-              ParentColor = False
-              Color = clBtnFace
-              FieldLabelWidth = 120
-              FieldLabelAlign = laTop
-              FieldLabelSeparator = ' '
-            end
+            OnChange = cAliquota_ICMSChange
+          end
+          object cSeguro: TUniDBEdit
+            Left = 376
+            Top = 224
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_Seguro'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 4
+            InputMask.MaskChar = #0
+            FieldLabel = 'Seguro (Real)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cValor_ICMS: TUniDBEdit
+            Left = 8
+            Top = 386
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_ICMS'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 5
+            InputMask.MaskChar = #0
+            FieldLabel = 'Valor ICMS(R$)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cTaxa_FOB: TUniDBEdit
+            Left = 542
+            Top = 8
+            Width = 198
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Taxa_FOB'
+            DataSource = dsProcessosImp
+            TabOrder = 6
+            TabStop = False
+            ReadOnly = True
+            FieldLabel = 'Taxa'
+            FieldLabelWidth = 40
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+            OnChange = cTaxa_FOBChange
+          end
+          object cTaxa_Frete: TUniDBEdit
+            Left = 542
+            Top = 35
+            Width = 198
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Taxa_Frete'
+            DataSource = dsProcessosImp
+            TabOrder = 7
+            TabStop = False
+            ReadOnly = True
+            FieldLabel = 'Taxa'
+            FieldLabelWidth = 40
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cTaxa_Seguro: TUniDBEdit
+            Left = 542
+            Top = 62
+            Width = 198
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Taxa_Seguro'
+            DataSource = dsProcessosImp
+            TabOrder = 8
+            TabStop = False
+            ReadOnly = True
+            FieldLabel = 'Taxa'
+            FieldLabelWidth = 40
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cValor_PIS: TUniDBEdit
+            Left = 8
+            Top = 305
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_PIS'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 9
+            InputMask.MaskChar = #0
+            FieldLabel = 'PIS Majorado'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cValor_COFINS: TUniDBEdit
+            Left = 8
+            Top = 332
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_COFINS'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 10
+            InputMask.MaskChar = #0
+            FieldLabel = 'COFINS Major.'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cII: TUniDBEdit
+            Left = 8
+            Top = 278
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_II'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 11
+            InputMask.MaskChar = #0
+            FieldLabel = 'II (R$)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cValor_IPI: TUniDBEdit
+            Left = 376
+            Top = 278
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_IPI'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 12
+            InputMask.MaskChar = #0
+            FieldLabel = 'IPI (R$)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object clMoeda_FOB: TUniDBLookupComboBox
+            Left = 8
+            Top = 8
+            Width = 530
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            ListField = 'Simbolo; Nome'
+            ListSource = dstMoedas
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Moeda_FOB'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 13
+            Color = clWindow
+            FieldLabel = 'Moeda FOB'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+          end
+          object cFOB_ME: TUniDBEdit
+            Left = 8
+            Top = 116
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_FOBME'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 14
+            InputMask.MaskChar = #0
+            FieldLabel = 'FOB (ME)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+            OnChange = cFOB_MEChange
+          end
+          object clMoeda_Frete: TUniDBLookupComboBox
+            Left = 8
+            Top = 35
+            Width = 530
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            ListField = 'Simbolo; Nome'
+            ListSource = dstMoedas
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Moeda_Frete'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 15
+            Color = clWindow
+            FieldLabel = 'Moeda Frete'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+          end
+          object cFrete_ME: TUniDBEdit
+            Left = 8
+            Top = 170
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_FreteME'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 16
+            InputMask.MaskChar = #0
+            FieldLabel = 'Frete (ME)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+            OnChange = cFrete_MEChange
+          end
+          object clMoeda_Seguro: TUniDBLookupComboBox
+            Left = 8
+            Top = 62
+            Width = 530
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            ListField = 'Simbolo; Nome'
+            ListSource = dstMoedas
+            KeyField = 'Codigo'
+            ListFieldIndex = 1
+            BorderStyle = ubsInset
+            DataField = 'Moeda_Seguro'
+            DataSource = dsProcessosImp
+            AnyMatch = True
+            TabOrder = 17
+            Color = clWindow
+            FieldLabel = 'Moeda Seguro'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            NormalizeString = True
+            Style = csDropDown
+          end
+          object cSeguro_ME: TUniDBEdit
+            Left = 8
+            Top = 224
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_SeguroME'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 18
+            InputMask.MaskChar = #0
+            FieldLabel = 'Seguro (ME)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cAd_Valorem: TUniDBEdit
+            Left = 376
+            Top = 251
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_AdValorem'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 19
+            ClearButton = True
+            InputMask.MaskChar = #0
+            FieldLabel = 'Acr'#233'scimo(Real)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cAdValorem: TUniFormattedNumberEdit
+            Left = 8
+            Top = 251
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            BorderStyle = ubsInset
+            Alignment = taRightJustify
+            TabOrder = 20
+            TabStop = False
+            ReadOnly = True
+            FieldLabel = 'Acr'#233'scimo (ME)'
+            FieldLabelWidth = 160
+            DecimalSeparator = ','
+            ThousandSeparator = '.'
+          end
+          object cValor_Dumping: TUniDBEdit
+            Left = 8
+            Top = 359
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_Dumping'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 21
+            InputMask.MaskChar = #0
+            FieldLabel = 'Anti-Dumping (R$)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cTaxa_SISCOMEX: TUniDBEdit
+            Left = 376
+            Top = 359
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_TaxaSISCOMEX'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 22
+            InputMask.MaskChar = #0
+            FieldLabel = 'Taxa SISCOMEX'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cReducao_ICMS: TUniDBEdit
+            Left = 8
+            Top = 413
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Reducao_ICMS'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 23
+            InputMask.MaskChar = #0
+            FieldLabel = 'Red.% ICMS'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cFOB_MEAdicoes: TUniDBEdit
+            Left = 8
+            Top = 89
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_FOBMEAdicoes'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 24
+            TabStop = False
+            ReadOnly = True
+            InputMask.MaskChar = #0
+            FieldLabel = 'FOB Adi'#231#245'es(ME)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cFOB_Adicoes: TUniDBEdit
+            Left = 376
+            Top = 89
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_FOBAdicoes'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 25
+            TabStop = False
+            ReadOnly = True
+            InputMask.MaskChar = #0
+            FieldLabel = 'FOB Adi'#231#245'es(Real)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cReducao_BC: TUniDBEdit
+            Left = 376
+            Top = 414
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Reducao_BC'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 26
+            InputMask.MaskChar = #0
+            FieldLabel = '%Red.BC ICMS'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cValor_PIS2: TUniDBEdit
+            Left = 376
+            Top = 305
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_PIS2'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 27
+            InputMask.MaskChar = #0
+            FieldLabel = 'Valor PIS'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cValor_COFINS2: TUniDBEdit
+            Left = 376
+            Top = 332
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_COFINS2'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 28
+            InputMask.MaskChar = #0
+            FieldLabel = 'Valor COFINS'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cAFRMM: TUniDBEdit
+            Left = 8
+            Top = 440
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_AFRMM'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 29
+            InputMask.MaskChar = #0
+            FieldLabel = 'AFRMM'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cFOB_SemADVal: TUniFormattedNumberEdit
+            Left = 376
+            Top = 143
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            BorderStyle = ubsInset
+            Alignment = taRightJustify
+            TabOrder = 30
+            TabStop = False
+            ReadOnly = True
+            FieldLabel = 'FOB s/Adval (Real)'
+            FieldLabelWidth = 160
+            DecimalSeparator = ','
+            ThousandSeparator = '.'
+          end
+          object cFOB_SemADValReal: TUniFormattedNumberEdit
+            Left = 8
+            Top = 143
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            BorderStyle = ubsInset
+            Alignment = taRightJustify
+            TabOrder = 31
+            TabStop = False
+            ReadOnly = True
+            FieldLabel = 'FOB s/Adval (ME)'
+            FieldLabelWidth = 160
+            DecimalSeparator = ','
+            ThousandSeparator = '.'
+          end
+          object cFrete_NacionalReal: TUniDBEdit
+            Left = 376
+            Top = 197
+            Width = 364
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Valor_FreteNacionalReal'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 32
+            TabStop = False
+            ReadOnly = True
+            InputMask.MaskChar = #0
+            FieldLabel = 'Frete Terr.Nac.(Real)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
+          end
+          object cFrete_NacionalME: TUniDBEdit
+            Left = 8
+            Top = 197
+            Width = 364
+            Height = 25
+            Hint = ''
+            ParentCustomHint = False
+            ShowHint = True
+            DataField = 'Valor_FreteNacionalME'
+            DataSource = dsProcessosImp
+            Alignment = taRightJustify
+            TabOrder = 33
+            InputMask.MaskChar = #0
+            FieldLabel = 'Frete Territo'#243'rio Nacional (ME)'
+            FieldLabelWidth = 160
+            FieldLabelSeparator = ' '
+            BorderStyle = ubsInset
           end
         end
-        object UniContainerPanel1: TUniContainerPanel
-          Left = 235
-          Top = 1068
-          Width = 864
-          Height = 13
+      end
+    end
+    object UniTabSheet1: TUniTabSheet
+      Hint = ''
+      Caption = 'Dados da Carga'
+      DesignSize = (
+        1292
+        1137)
+      object UniPanel2: TUniPanel
+        Left = 37
+        Top = 33
+        Width = 708
+        Height = 300
+        Hint = ''
+        Enabled = False
+        ShowHint = True
+        ParentShowHint = False
+        Anchors = [akTop]
+        TabOrder = 0
+        ClientEvents.UniEvents.Strings = (
+          
+            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+            ' '#39'Ficha'#39';'#13#10'}')
+        BorderStyle = ubsSolid
+        TitleAlign = taCenter
+        Title = 'DADOS DA CARGA'
+        Caption = ''
+        Color = clWindow
+        object cConhecimento: TUniDBEdit
+          Left = 16
+          Top = 120
+          Width = 327
+          Height = 25
           Hint = ''
-          ParentColor = False
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Conhecimento_Embarque'
+          DataSource = dsProcessosImp
           TabOrder = 1
+          FieldLabel = 'Conhec. Embarque'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+        end
+        object cAgencia_Maritima: TUniDBEdit
+          Left = 16
+          Top = 147
+          Width = 664
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Agencia_Maritima'
+          DataSource = dsProcessosImp
+          TabOrder = 2
+          FieldLabel = 'Ag'#234'ncia'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+        end
+        object cNavio_DataPrevista: TUniDBDateTimePicker
+          Left = 16
+          Top = 66
+          Width = 327
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Navio_DataPrevista'
+          DataSource = dsProcessosImp
+          DateTime = 45000.000000000000000000
+          DateFormat = 'dd/MM/yyyy'
+          TimeFormat = 'HH:mm:ss'
+          TabOrder = 3
+          BorderStyle = ubsInset
+          FieldLabel = 'Data Prevista'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+        end
+        object clTipo_Mercadoria: TUniDBLookupComboBox
+          Left = 16
+          Top = 12
+          Width = 664
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          ListField = 'Codigo;Descricao'
+          ListSource = dstFuncaoProd
+          KeyField = 'Codigo'
+          ListFieldIndex = 1
+          BorderStyle = ubsInset
+          DataField = 'Tipo_Mercadoria'
+          DataSource = dsProcessosImp
+          AnyMatch = True
+          TabOrder = 4
+          Color = clWindow
+          FieldLabel = 'Tipo Mercadoria'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          NormalizeString = True
+          Style = csDropDown
+        end
+        object clVia_Transporte: TUniDBLookupComboBox
+          Left = 16
+          Top = 39
+          Width = 327
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          ListField = 'Codigo;Descricao'
+          ListSource = dstViaTransp
+          KeyField = 'Codigo'
+          ListFieldIndex = 1
+          BorderStyle = ubsInset
+          DataField = 'Via_Transporte'
+          DataSource = dsProcessosImp
+          AnyMatch = True
+          TabOrder = 5
+          Color = clWindow
+          MatchFieldWidth = False
+          FieldLabel = 'Via de Transporte'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          NormalizeString = True
+          Style = csDropDown
+        end
+        object cDocumento_CargaTipo: TUniDBComboBox
+          Left = 16
+          Top = 93
+          Width = 327
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          AnyMatch = True
+          DataField = 'Documento_CargaTipo'
+          DataSource = dsProcessosImp
+          Style = csDropDownList
+          Items.Strings = (
+            'CE'
+            'RUC')
+          TabOrder = 6
+          FieldLabel = 'Tipo Documento Carga'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          IconItems = <>
+          NormalizeString = True
+          SelectOnFocus = True
+        end
+        object cQuantidade: TUniDBEdit
+          Left = 16
+          Top = 174
+          Width = 327
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Quantidade'
+          DataSource = dsProcessosImp
+          TabOrder = 7
+          FieldLabel = 'Quantidade Total'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+        end
+        object cVolumes: TUniDBEdit
+          Left = 16
+          Top = 201
+          Width = 327
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Volumes'
+          DataSource = dsProcessosImp
+          TabOrder = 8
+          FieldLabel = 'Volumes'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+          OnChange = cVolumesChange
+        end
+        object cPeso_Liquido: TUniDBEdit
+          Left = 16
+          Top = 228
+          Width = 327
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Peso_Liquido'
+          DataSource = dsProcessosImp
+          TabOrder = 9
+          FieldLabel = 'Peso L'#237'quido'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+        end
+        object cEspecie: TUniDBEdit
+          Left = 347
+          Top = 201
+          Width = 333
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Especie'
+          DataSource = dsProcessosImp
+          TabOrder = 10
+          FieldLabel = 'Esp'#233'cie'
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+          OnChange = cVolumesChange
+        end
+        object cPeso_Bruto: TUniDBEdit
+          Left = 347
+          Top = 228
+          Width = 333
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Peso_Bruto'
+          DataSource = dsProcessosImp
+          TabOrder = 11
+          FieldLabel = 'Peso Bruto'
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+        end
+        object cNavio_DataChegada: TUniDBDateTimePicker
+          Left = 347
+          Top = 67
+          Width = 333
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Navio_DataChegada'
+          DataSource = dsProcessosImp
+          DateTime = 45000.000000000000000000
+          DateFormat = 'dd/MM/yyyy'
+          TimeFormat = 'HH:mm:ss'
+          TabOrder = 12
+          BorderStyle = ubsInset
+          FieldLabel = 'Data da Chegada'
+          FieldLabelSeparator = ' '
+        end
+        object cNome_Transporte: TUniDBEdit
+          Left = 347
+          Top = 40
+          Width = 333
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Nome_Transporte'
+          DataSource = dsProcessosImp
+          TabOrder = 13
+          FieldLabel = 'Nome Transporte'
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+        end
+        object cDocumento_Carga: TUniDBEdit
+          Left = 347
+          Top = 94
+          Width = 333
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          ParentShowHint = False
+          DataField = 'Documento_Carga'
+          DataSource = dsProcessosImp
+          TabOrder = 14
+          FieldLabel = 'Doc.Carga N'#186
+          FieldLabelSeparator = ' '
+          BorderStyle = ubsInset
+        end
+        object cData_BL: TUniDBDateTimePicker
+          Left = 16
+          Top = 255
+          Width = 327
+          Height = 25
+          Hint = ''
+          ShowHint = True
+          DataField = 'Data_BL'
+          DataSource = dsProcessosImp
+          DateTime = 45000.000000000000000000
+          DateFormat = 'dd/MM/yyyy'
+          TimeFormat = 'HH:mm:ss'
+          TabOrder = 15
+          BorderStyle = ubsInset
+          FieldLabel = 'Data BL'
+          FieldLabelWidth = 120
+          FieldLabelSeparator = ' '
         end
       end
     end
@@ -2077,7 +2187,7 @@ object fComexProcessoImp: TfComexProcessoImp
           end
           object GroupBox6: TUniGroupBox
             Left = 20
-            Top = 383
+            Top = 378
             Width = 763
             Height = 228
             Hint = ''
@@ -2205,7 +2315,7 @@ object fComexProcessoImp: TfComexProcessoImp
             object clPrevisao_FreteTransportador: TUniDBLookupComboBox
               Left = 11
               Top = 72
-              Width = 640
+              Width = 723
               Height = 25
               Hint = ''
               ShowHint = True
@@ -2305,7 +2415,7 @@ object fComexProcessoImp: TfComexProcessoImp
             object clPrevisao_ArmazemFornecedor: TUniDBLookupComboBox
               Left = 11
               Top = 126
-              Width = 640
+              Width = 723
               Height = 25
               Hint = ''
               ShowHint = True
@@ -2350,7 +2460,7 @@ object fComexProcessoImp: TfComexProcessoImp
             DataField = 'Valor_MargemLucro'
             DataSource = dsProcessosImp
             TabOrder = 10
-            FieldLabel = '.'
+            FieldLabel = 'Margem Valor Agregado'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             BorderStyle = ubsInset
@@ -2365,7 +2475,7 @@ object fComexProcessoImp: TfComexProcessoImp
             DataField = 'Valor_DescontoOperacional'
             DataSource = dsProcessosImp
             TabOrder = 11
-            FieldLabel = '.'
+            FieldLabel = 'Desconto Operacional'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             BorderStyle = ubsInset
@@ -2380,7 +2490,7 @@ object fComexProcessoImp: TfComexProcessoImp
             DataField = 'Valor_DescontoAdicional'
             DataSource = dsProcessosImp
             TabOrder = 12
-            FieldLabel = '.'
+            FieldLabel = 'Desconto Adicional'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             BorderStyle = ubsInset
@@ -2619,9 +2729,9 @@ object fComexProcessoImp: TfComexProcessoImp
           1135)
         ScrollHeight = 1625
         object UniPanel4: TUniPanel
-          Left = 180
+          Left = 90
           Top = 23
-          Width = 811
+          Width = 831
           Height = 1602
           Hint = ''
           Enabled = False
@@ -2642,7 +2752,7 @@ object fComexProcessoImp: TfComexProcessoImp
             AlignWithMargins = True
             Left = 10
             Top = 10
-            Width = 791
+            Width = 811
             Height = 1582
             Hint = ''
             Margins.Left = 10
@@ -2653,11 +2763,17 @@ object fComexProcessoImp: TfComexProcessoImp
             DataField = 'Texto'
             DataSource = dsTexto
             BorderStyle = ubsInset
+            ScrollBars = ssBoth
             ParentFont = False
             Font.Height = -12
             Font.Name = 'Courier New'
             Align = alClient
             TabOrder = 1
+            ParentColor = True
+            ClientEvents.UniEvents.Strings = (
+              
+                'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+                '= '#39'MemoCourrier'#39';'#13#10'}')
             FieldLabel = 'Informa'#231#245'es Complementares'
             FieldLabelWidth = 120
             FieldLabelAlign = laTop
@@ -3821,49 +3937,49 @@ object fComexProcessoImp: TfComexProcessoImp
     SQL.Strings = (
       'SELECT Processo FROM ProcessosImp')
     Left = 41
-    Top = 176
+    Top = 192
   end
   object dstMestre: TDataSource
     DataSet = tMestre
     Left = 41
-    Top = 224
+    Top = 248
   end
   object tClientes: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Nome from Destinatarios where Cliente = 1')
     Left = 41
-    Top = 272
+    Top = 304
   end
   object dstClientes: TDataSource
     DataSet = tClientes
     Left = 41
-    Top = 320
+    Top = 360
   end
   object tIncoterms: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'SELECT * FROM Incoterms'
       '')
-    Left = 116
-    Top = 176
+    Left = 132
+    Top = 192
   end
   object dstIncoterms: TDataSource
     DataSet = tIncoterms
-    Left = 116
-    Top = 224
+    Left = 132
+    Top = 248
   end
   object tUsuarios: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'SELECT * FROM Usuarios')
     Left = 41
-    Top = 368
+    Top = 416
   end
   object dstUsuarios: TDataSource
     DataSet = tUsuarios
     Left = 41
-    Top = 416
+    Top = 472
   end
   object MenuCusto: TPopupMenu
     Left = 618
@@ -3957,16 +4073,6 @@ object fComexProcessoImp: TfComexProcessoImp
       Origin = 'Processo'
       Size = 15
     end
-    object ProcessosImpIncoterms: TStringField
-      FieldName = 'Incoterms'
-      Origin = 'Incoterms'
-      FixedChar = True
-      Size = 3
-    end
-    object ProcessosImpEntreposto: TBooleanField
-      FieldName = 'Entreposto'
-      Origin = 'Entreposto'
-    end
     object ProcessosImpDUIMP: TStringField
       FieldName = 'DUIMP'
       Origin = 'DUIMP'
@@ -3980,38 +4086,53 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Data_Desembaraco'
       Origin = 'Data_Desembaraco'
     end
-    object ProcessosImpValor_FOB: TBCDField
+    object ProcessosImpData_Abertura: TDateField
+      FieldName = 'Data_Abertura'
+      Origin = 'Data_Abertura'
+    end
+    object ProcessosImpData_Fechamento: TDateField
+      FieldName = 'Data_Fechamento'
+      Origin = 'Data_Fechamento'
+    end
+    object ProcessosImpValor_FOB: TFMTBCDField
       FieldName = 'Valor_FOB'
       Origin = 'Valor_FOB'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_Frete: TBCDField
+    object ProcessosImpValor_Frete: TFMTBCDField
       FieldName = 'Valor_Frete'
       Origin = 'Valor_Frete'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_Seguro: TBCDField
+    object ProcessosImpValor_Seguro: TFMTBCDField
       FieldName = 'Valor_Seguro'
       Origin = 'Valor_Seguro'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_II: TBCDField
+    object ProcessosImpValor_II: TFMTBCDField
       FieldName = 'Valor_II'
       Origin = 'Valor_II'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpICMS_DIferido: TBooleanField
       FieldName = 'ICMS_DIferido'
       Origin = 'ICMS_DIferido'
     end
-    object ProcessosImpAliquota_ICMS: TBCDField
+    object ProcessosImpAliquota_ICMS: TFMTBCDField
       FieldName = 'Aliquota_ICMS'
       Origin = 'Aliquota_ICMS'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_ICMS: TBCDField
+    object ProcessosImpValor_ICMS: TFMTBCDField
       FieldName = 'Valor_ICMS'
       Origin = 'Valor_ICMS'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpUF_Desembaraco: TStringField
       FieldName = 'UF_Desembaraco'
@@ -4019,81 +4140,93 @@ object fComexProcessoImp: TfComexProcessoImp
       FixedChar = True
       Size = 2
     end
-    object ProcessosImpQuantidade: TBCDField
+    object ProcessosImpQuantidade: TFMTBCDField
       FieldName = 'Quantidade'
       Origin = 'Quantidade'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpVolumes: TBCDField
+    object ProcessosImpVolumes: TFMTBCDField
       FieldName = 'Volumes'
       Origin = 'Volumes'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpEspecie: TStringField
       FieldName = 'Especie'
       Origin = 'Especie'
     end
-    object ProcessosImpQuantidade_Liberada: TBCDField
+    object ProcessosImpQuantidade_Liberada: TFMTBCDField
       FieldName = 'Quantidade_Liberada'
       Origin = 'Quantidade_Liberada'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpQuantidade_Digitada: TBCDField
+    object ProcessosImpQuantidade_Digitada: TFMTBCDField
       FieldName = 'Quantidade_Digitada'
       Origin = 'Quantidade_Digitada'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpPeso_Bruto: TBCDField
+    object ProcessosImpPeso_Bruto: TFMTBCDField
       FieldName = 'Peso_Bruto'
       Origin = 'Peso_Bruto'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpPeso_Liquido: TBCDField
+    object ProcessosImpPeso_Liquido: TFMTBCDField
       FieldName = 'Peso_Liquido'
       Origin = 'Peso_Liquido'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpNumero_Fatura: TStringField
-      FieldName = 'Numero_Fatura'
-      Origin = 'Numero_Fatura'
-      Size = 40
-    end
-    object ProcessosImpData_Fatura: TDateField
-      FieldName = 'Data_Fatura'
-      Origin = 'Data_Fatura'
-    end
-    object ProcessosImpValor_FOBME: TBCDField
+    object ProcessosImpValor_FOBME: TFMTBCDField
       FieldName = 'Valor_FOBME'
       Origin = 'Valor_FOBME'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpMoeda_FOB: TSmallintField
       FieldName = 'Moeda_FOB'
       Origin = 'Moeda_FOB'
     end
-    object ProcessosImpTaxa_FOB: TBCDField
+    object ProcessosImpTaxa_FOB: TFMTBCDField
       FieldName = 'Taxa_FOB'
       Origin = 'Taxa_FOB'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_FreteME: TBCDField
+    object ProcessosImpValor_FreteME: TFMTBCDField
       FieldName = 'Valor_FreteME'
       Origin = 'Valor_FreteME'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpMoeda_Frete: TSmallintField
       FieldName = 'Moeda_Frete'
       Origin = 'Moeda_Frete'
     end
-    object ProcessosImpTaxa_Frete: TBCDField
+    object ProcessosImpTaxa_Frete: TFMTBCDField
       FieldName = 'Taxa_Frete'
       Origin = 'Taxa_Frete'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_SeguroME: TBCDField
+    object ProcessosImpValor_SeguroME: TFMTBCDField
       FieldName = 'Valor_SeguroME'
       Origin = 'Valor_SeguroME'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpMoeda_Seguro: TSmallintField
       FieldName = 'Moeda_Seguro'
       Origin = 'Moeda_Seguro'
     end
-    object ProcessosImpTaxa_Seguro: TBCDField
+    object ProcessosImpTaxa_Seguro: TFMTBCDField
       FieldName = 'Taxa_Seguro'
       Origin = 'Taxa_Seguro'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpCondicao_Pgto: TStringField
       FieldName = 'Condicao_Pgto'
@@ -4122,7 +4255,12 @@ object fComexProcessoImp: TfComexProcessoImp
     object ProcessosImpConhecimento_Embarque: TStringField
       FieldName = 'Conhecimento_Embarque'
       Origin = 'Conhecimento_Embarque'
-      Size = 30
+      Size = 35
+    end
+    object ProcessosImpDocumento_Carga: TStringField
+      FieldName = 'Documento_Carga'
+      Origin = 'Documento_Carga'
+      Size = 35
     end
     object ProcessosImpData_DOC: TDateField
       FieldName = 'Data_DOC'
@@ -4161,10 +4299,6 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Bloqueado'
       Origin = 'Bloqueado'
     end
-    object ProcessosImpExportador: TSmallintField
-      FieldName = 'Exportador'
-      Origin = 'Exportador'
-    end
     object ProcessosImpRE_Numero: TStringField
       FieldName = 'RE_Numero'
       Origin = 'RE_Numero'
@@ -4181,22 +4315,26 @@ object fComexProcessoImp: TfComexProcessoImp
     object ProcessosImpCanal_SISCOMEX: TStringField
       FieldName = 'Canal_SISCOMEX'
       Origin = 'Canal_SISCOMEX'
-      Size = 8
+      FixedChar = True
+      Size = 2
     end
-    object ProcessosImpValor_PIS: TBCDField
+    object ProcessosImpValor_PIS: TFMTBCDField
       FieldName = 'Valor_PIS'
       Origin = 'Valor_PIS'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_COFINS: TBCDField
+    object ProcessosImpValor_COFINS: TFMTBCDField
       FieldName = 'Valor_COFINS'
       Origin = 'Valor_COFINS'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_IPI: TBCDField
+    object ProcessosImpValor_IPI: TFMTBCDField
       FieldName = 'Valor_IPI'
       Origin = 'Valor_IPI'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpVencimento_Cambio: TSmallintField
       FieldName = 'Vencimento_Cambio'
@@ -4206,15 +4344,11 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Courrier'
       Origin = 'Courrier'
     end
-    object ProcessosImpDocumento_Carga: TStringField
-      FieldName = 'Documento_Carga'
-      Origin = 'Documento_Carga'
-      Size = 30
-    end
-    object ProcessosImpValor_AdValorem: TBCDField
+    object ProcessosImpValor_AdValorem: TFMTBCDField
       FieldName = 'Valor_AdValorem'
       Origin = 'Valor_AdValorem'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpBeneficio_Fiscal: TStringField
       FieldName = 'Beneficio_Fiscal'
@@ -4263,17 +4397,23 @@ object fComexProcessoImp: TfComexProcessoImp
       Origin = 'CNPJ_Importado'
       Size = 14
     end
-    object ProcessosImpMargem_Lucro: TBCDField
+    object ProcessosImpMargem_Lucro: TFMTBCDField
       FieldName = 'Margem_Lucro'
       Origin = 'Margem_Lucro'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpDesconto_Operacional: TBCDField
+    object ProcessosImpDesconto_Operacional: TFMTBCDField
       FieldName = 'Desconto_Operacional'
       Origin = 'Desconto_Operacional'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpDesconto_Adicional: TBCDField
+    object ProcessosImpDesconto_Adicional: TFMTBCDField
       FieldName = 'Desconto_Adicional'
       Origin = 'Desconto_Adicional'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpData_Encerramento: TDateField
       FieldName = 'Data_Encerramento'
@@ -4282,11 +4422,6 @@ object fComexProcessoImp: TfComexProcessoImp
     object ProcessosImpData_BL: TDateField
       FieldName = 'Data_BL'
       Origin = 'Data_BL'
-    end
-    object ProcessosImpValor_FaturaME: TBCDField
-      FieldName = 'Valor_FaturaME'
-      Origin = 'Valor_FaturaME'
-      DisplayFormat = ',##0.00'
     end
     object ProcessosImpData_PrevFaturamento: TDateField
       FieldName = 'Data_PrevFaturamento'
@@ -4304,85 +4439,96 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Desativado'
       Origin = 'Desativado'
     end
-    object ProcessosImpValor_FatorFaturamento: TBCDField
+    object ProcessosImpValor_FatorFaturamento: TFMTBCDField
       FieldName = 'Valor_FatorFaturamento'
       Origin = 'Valor_FatorFaturamento'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_FatorSISCOMEX: TBCDField
+    object ProcessosImpValor_FatorSISCOMEX: TFMTBCDField
       FieldName = 'Valor_FatorSISCOMEX'
       Origin = 'Valor_FatorSISCOMEX'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_MargemLucro: TBCDField
+    object ProcessosImpValor_MargemLucro: TFMTBCDField
       FieldName = 'Valor_MargemLucro'
       Origin = 'Valor_MargemLucro'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_DescontoAdicional: TBCDField
+    object ProcessosImpValor_DescontoAdicional: TFMTBCDField
       FieldName = 'Valor_DescontoAdicional'
       Origin = 'Valor_DescontoAdicional'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_DescontoOperacional: TBCDField
+    object ProcessosImpValor_DescontoOperacional: TFMTBCDField
       FieldName = 'Valor_DescontoOperacional'
       Origin = 'Valor_DescontoOperacional'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_Dumping: TBCDField
+    object ProcessosImpValor_Dumping: TFMTBCDField
       FieldName = 'Valor_Dumping'
       Origin = 'Valor_Dumping'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpCondicao_Cambio: TSmallintField
-      FieldName = 'Condicao_Cambio'
-      Origin = 'Condicao_Cambio'
-    end
-    object ProcessosImpPais_Origem: TStringField
+    object ProcessosImpPais_Origem: TSmallintField
       FieldName = 'Pais_Origem'
       Origin = 'Pais_Origem'
-      Size = 4
     end
-    object ProcessosImpValor_TaxaSISCOMEX: TBCDField
+    object ProcessosImpValor_TaxaSISCOMEX: TFMTBCDField
       FieldName = 'Valor_TaxaSISCOMEX'
       Origin = 'Valor_TaxaSISCOMEX'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpReducao_ICMS: TBCDField
+    object ProcessosImpReducao_ICMS: TFMTBCDField
       FieldName = 'Reducao_ICMS'
       Origin = 'Reducao_ICMS'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpObservacao: TMemoField
       FieldName = 'Observacao'
       Origin = 'Observacao'
       BlobType = ftMemo
     end
-    object ProcessosImpValor_FOBMEAdicoes: TBCDField
+    object ProcessosImpValor_FOBMEAdicoes: TFMTBCDField
       FieldName = 'Valor_FOBMEAdicoes'
       Origin = 'Valor_FOBMEAdicoes'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_FOBAdicoes: TBCDField
+    object ProcessosImpValor_FOBAdicoes: TFMTBCDField
       FieldName = 'Valor_FOBAdicoes'
       Origin = 'Valor_FOBAdicoes'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpDA: TBooleanField
       FieldName = 'DA'
       Origin = 'DA'
     end
-    object ProcessosImpReducao_BC: TBCDField
+    object ProcessosImpReducao_BC: TFMTBCDField
       FieldName = 'Reducao_BC'
       Origin = 'Reducao_BC'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_PIS2: TBCDField
+    object ProcessosImpValor_PIS2: TFMTBCDField
       FieldName = 'Valor_PIS2'
       Origin = 'Valor_PIS2'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_COFINS2: TBCDField
+    object ProcessosImpValor_COFINS2: TFMTBCDField
       FieldName = 'Valor_COFINS2'
       Origin = 'Valor_COFINS2'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpMemorando_Exportacao: TIntegerField
       FieldName = 'Memorando_Exportacao'
@@ -4414,37 +4560,53 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Banco'
       Origin = 'Banco'
     end
-    object ProcessosImpReducao_PIS: TBCDField
+    object ProcessosImpReducao_PIS: TFMTBCDField
       FieldName = 'Reducao_PIS'
       Origin = 'Reducao_PIS'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpReducao_COFINS: TBCDField
+    object ProcessosImpReducao_COFINS: TFMTBCDField
       FieldName = 'Reducao_COFINS'
       Origin = 'Reducao_COFINS'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpPIS_NFEntrada: TBCDField
+    object ProcessosImpPIS_NFEntrada: TFMTBCDField
       FieldName = 'PIS_NFEntrada'
       Origin = 'PIS_NFEntrada'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpPIS_NFESaida: TBCDField
+    object ProcessosImpPIS_NFESaida: TFMTBCDField
       FieldName = 'PIS_NFESaida'
       Origin = 'PIS_NFESaida'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpCOFINS_NFEntrada: TBCDField
+    object ProcessosImpCOFINS_NFEntrada: TFMTBCDField
       FieldName = 'COFINS_NFEntrada'
       Origin = 'COFINS_NFEntrada'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpCOFINS_NFESaida: TBCDField
+    object ProcessosImpCOFINS_NFESaida: TFMTBCDField
       FieldName = 'COFINS_NFESaida'
       Origin = 'COFINS_NFESaida'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpPIS_Majorada: TBCDField
+    object ProcessosImpPIS_Majorada: TFMTBCDField
       FieldName = 'PIS_Majorada'
       Origin = 'PIS_Majorada'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpCOFINS_Majorada: TBCDField
+    object ProcessosImpCOFINS_Majorada: TFMTBCDField
       FieldName = 'COFINS_Majorada'
       Origin = 'COFINS_Majorada'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpSuspensao_Impostos: TBooleanField
       FieldName = 'Suspensao_Impostos'
@@ -4459,10 +4621,6 @@ object fComexProcessoImp: TfComexProcessoImp
       Origin = 'Referencia_Cliente'
       Size = 15
     end
-    object ProcessosImpAdmissao_Temporaria: TBooleanField
-      FieldName = 'Admissao_Temporaria'
-      Origin = 'Admissao_Temporaria'
-    end
     object ProcessosImpCondicao_Pagamento: TSmallintField
       FieldName = 'Condicao_Pagamento'
       Origin = 'Condicao_Pagamento'
@@ -4471,43 +4629,49 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Data_PrevFrete'
       Origin = 'Data_PrevFrete'
     end
-    object ProcessosImpValor_FatorFrete: TBCDField
+    object ProcessosImpValor_FatorFrete: TFMTBCDField
       FieldName = 'Valor_FatorFrete'
       Origin = 'Valor_FatorFrete'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpPrevisao_FreteTransportador: TSmallintField
       FieldName = 'Previsao_FreteTransportador'
       Origin = 'Previsao_FreteTransportador'
     end
-    object ProcessosImpValor_FatorSISCOMEXReal: TBCDField
+    object ProcessosImpValor_FatorSISCOMEXReal: TFMTBCDField
       FieldName = 'Valor_FatorSISCOMEXReal'
       Origin = 'Valor_FatorSISCOMEXReal'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_FatorFreteReal: TBCDField
+    object ProcessosImpValor_FatorFreteReal: TFMTBCDField
       FieldName = 'Valor_FatorFreteReal'
       Origin = 'Valor_FatorFreteReal'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_FatorFaturamentoReal: TBCDField
+    object ProcessosImpValor_FatorFaturamentoReal: TFMTBCDField
       FieldName = 'Valor_FatorFaturamentoReal'
       Origin = 'Valor_FatorFaturamentoReal'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpData_PrevArmazem: TDateField
       FieldName = 'Data_PrevArmazem'
       Origin = 'Data_PrevArmazem'
     end
-    object ProcessosImpValor_FatorArmazem: TBCDField
+    object ProcessosImpValor_FatorArmazem: TFMTBCDField
       FieldName = 'Valor_FatorArmazem'
       Origin = 'Valor_FatorArmazem'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_FatorArmazemReal: TBCDField
+    object ProcessosImpValor_FatorArmazemReal: TFMTBCDField
       FieldName = 'Valor_FatorArmazemReal'
       Origin = 'Valor_FatorArmazemReal'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpPrevisao_ArmazemFornecedor: TSmallintField
       FieldName = 'Previsao_ArmazemFornecedor'
@@ -4549,10 +4713,11 @@ object fComexProcessoImp: TfComexProcessoImp
       Origin = 'Consignatario_CNPJ'
       Size = 14
     end
-    object ProcessosImpValor_AFRMM: TBCDField
+    object ProcessosImpValor_AFRMM: TFMTBCDField
       FieldName = 'Valor_AFRMM'
       Origin = 'Valor_AFRMM'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpPreco_Venda: TBooleanField
       FieldName = 'Preco_Venda'
@@ -4589,19 +4754,6 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Data'
       Origin = 'Data'
     end
-    object ProcessosImpROF_Numero: TStringField
-      FieldName = 'ROF_Numero'
-      Origin = 'ROF_Numero'
-      Size = 8
-    end
-    object ProcessosImpROF_Emissao: TDateField
-      FieldName = 'ROF_Emissao'
-      Origin = 'ROF_Emissao'
-    end
-    object ProcessosImpROF_Dias: TSmallintField
-      FieldName = 'ROF_Dias'
-      Origin = 'ROF_Dias'
-    end
     object ProcessosImpNotificar: TSmallintField
       FieldName = 'Notificar'
       Origin = 'Notificar'
@@ -4628,37 +4780,43 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Remover_FreteNacBC'
       Origin = 'Remover_FreteNacBC'
     end
-    object ProcessosImpValor_FreteNacionalME: TBCDField
+    object ProcessosImpValor_FreteNacionalME: TFMTBCDField
       FieldName = 'Valor_FreteNacionalME'
       Origin = 'Valor_FreteNacionalME'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpValor_FreteNacionalReal: TBCDField
+    object ProcessosImpValor_FreteNacionalReal: TFMTBCDField
       FieldName = 'Valor_FreteNacionalReal'
       Origin = 'Valor_FreteNacionalReal'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpRecinto_Aduaneiro: TIntegerField
       FieldName = 'Recinto_Aduaneiro'
       Origin = 'Recinto_Aduaneiro'
     end
-    object ProcessosImpAd_Valorem: TBCDField
+    object ProcessosImpAd_Valorem: TFMTBCDField
       FieldName = 'Ad_Valorem'
       Origin = 'Ad_Valorem'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpArmazem: TSmallintField
       FieldName = 'Armazem'
       Origin = 'Armazem'
     end
-    object ProcessosImpCIDE_ValorDevido: TBCDField
+    object ProcessosImpCIDE_ValorDevido: TFMTBCDField
       FieldName = 'CIDE_ValorDevido'
       Origin = 'CIDE_ValorDevido'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
-    object ProcessosImpCIDE_ValorRecolher: TBCDField
+    object ProcessosImpCIDE_ValorRecolher: TFMTBCDField
       FieldName = 'CIDE_ValorRecolher'
       Origin = 'CIDE_ValorRecolher'
-      DisplayFormat = ',##0.00'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpEnquadramento_Operacao: TStringField
       FieldName = 'Enquadramento_Operacao'
@@ -4710,6 +4868,15 @@ object fComexProcessoImp: TfComexProcessoImp
       Origin = 'Numero_TFA'
       Size = 15
     end
+    object ProcessosImpOrigem: TStringField
+      FieldName = 'Origem'
+      Origin = 'Origem'
+      Size = 30
+    end
+    object ProcessosImpPais: TSmallintField
+      FieldName = 'Pais'
+      Origin = 'Pais'
+    end
     object ProcessosImpPrioridade_Carga: TIntegerField
       FieldName = 'Prioridade_Carga'
       Origin = 'Prioridade_Carga'
@@ -4723,9 +4890,11 @@ object fComexProcessoImp: TfComexProcessoImp
       Origin = 'Transporte_Viagem'
       Size = 15
     end
-    object ProcessosImpTUP: TBCDField
+    object ProcessosImpTUP: TFMTBCDField
       FieldName = 'TUP'
       Origin = 'TUP'
+      Precision = 18
+      Size = 6
     end
     object ProcessosImpUltima_Atualizacao: TSQLTimeStampField
       FieldName = 'Ultima_Atualizacao'
@@ -4735,30 +4904,26 @@ object fComexProcessoImp: TfComexProcessoImp
       FieldName = 'Via_EspecialTransp'
       Origin = 'Via_EspecialTransp'
     end
-    object ProcessosImpOrigem: TStringField
-      FieldName = 'Origem'
-      Origin = 'Origem'
-      Size = 30
-    end
-    object ProcessosImpPais: TStringField
-      FieldName = 'Pais'
-      Origin = 'Pais'
+    object ProcessosImpDocumento_CargaTipo: TStringField
+      FieldName = 'Documento_CargaTipo'
+      Origin = 'Documento_CargaTipo'
       FixedChar = True
-      Size = 4
+      Size = 3
     end
-    object ProcessosImpData_Abertura: TDateField
-      FieldName = 'Data_Abertura'
-      Origin = 'Data_Abertura'
+    object ProcessosImpMotivo_SituacaoEspecial: TStringField
+      FieldName = 'Motivo_SituacaoEspecial'
+      Origin = 'Motivo_SituacaoEspecial'
+      Size = 5
     end
-    object ProcessosImpData_Fechamento: TDateField
-      FieldName = 'Data_Fechamento'
-      Origin = 'Data_Fechamento'
+    object ProcessosImpRegime_Aduaneiro: TSmallintField
+      FieldName = 'Regime_Aduaneiro'
+      Origin = 'Regime_Aduaneiro'
     end
   end
   object dsProcessosImp: TDataSource
     DataSet = ProcessosImp
     Left = 41
-    Top = 126
+    Top = 134
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -4774,159 +4939,159 @@ object fComexProcessoImp: TfComexProcessoImp
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'SELECT Codigo, Nome FROM BeneficioFiscal')
-    Left = 116
+    Left = 132
     Top = 78
   end
   object dstBeneficio: TDataSource
     DataSet = tBeneficio
-    Left = 116
-    Top = 126
+    Left = 132
+    Top = 134
   end
   object tModal: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'SELECT Codigo, Descricao FROM ModalidadeImportacao'
       '')
-    Left = 116
-    Top = 272
+    Left = 132
+    Top = 304
   end
   object dstModal: TDataSource
     DataSet = tModal
-    Left = 116
-    Top = 320
+    Left = 132
+    Top = 360
   end
   object tCondCambial: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'SELECT * FROM CondicaoCambial'
       '')
-    Left = 116
-    Top = 368
+    Left = 132
+    Top = 416
   end
   object dstCondCambial: TDataSource
     DataSet = tCondCambial
-    Left = 116
-    Top = 416
+    Left = 132
+    Top = 472
   end
   object tExportador: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Nome from Destinatarios where Exportador = 1')
     Left = 41
-    Top = 464
+    Top = 528
   end
   object dstExportador: TDataSource
     DataSet = tExportador
     Left = 41
-    Top = 512
+    Top = 584
   end
   object tFuncaoProd: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Descricao from FuncaoProduto')
-    Left = 116
-    Top = 464
+    Left = 132
+    Top = 528
   end
   object dstFuncaoProd: TDataSource
     DataSet = tFuncaoProd
-    Left = 116
-    Top = 512
+    Left = 132
+    Top = 584
   end
   object tViaTransp: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Descricao from ViaTransporte')
     Left = 41
-    Top = 560
+    Top = 640
   end
   object dstViaTransp: TDataSource
     DataSet = tViaTransp
     Left = 41
-    Top = 608
+    Top = 696
   end
   object tMoedas: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Nome, Simbolo from Moedas')
-    Left = 117
-    Top = 560
+    Left = 132
+    Top = 640
   end
   object dstMoedas: TDataSource
     DataSet = tMoedas
-    Left = 117
-    Top = 608
+    Left = 132
+    Top = 696
   end
   object tRecintoAdua: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Nome from RecintoAduaneiro')
-    Left = 41
-    Top = 656
+    Left = 313
+    Top = 78
   end
   object dstRecintoAdua: TDataSource
     DataSet = tRecintoAdua
-    Left = 41
-    Top = 704
+    Left = 313
+    Top = 134
   end
   object tEstados: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select UF, Nome from Estados')
-    Left = 116
-    Top = 656
+    Left = 316
+    Top = 414
   end
   object dstEstados: TDataSource
     DataSet = tEstados
-    Left = 116
-    Top = 704
+    Left = 316
+    Top = 470
   end
   object tPaises: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Nome from Paises')
-    Left = 41
-    Top = 752
+    Left = 313
+    Top = 192
   end
   object dstPaises: TDataSource
     DataSet = tPaises
-    Left = 41
-    Top = 800
+    Left = 313
+    Top = 248
   end
   object tLocalDesemb: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Nome from Paises')
-    Left = 116
-    Top = 752
+    Left = 316
+    Top = 528
   end
   object dstLocalDesemb: TDataSource
     DataSet = tLocalDesemb
-    Left = 116
-    Top = 800
+    Left = 316
+    Top = 584
   end
   object tCSTPIS: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Descricao from CSTPIS')
-    Left = 41
-    Top = 848
+    Left = 313
+    Top = 304
   end
   object dstCSTPIS: TDataSource
     DataSet = tCSTPIS
-    Left = 41
-    Top = 896
+    Left = 316
+    Top = 360
   end
   object tCSTCOFINS: TFDQuery
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select Codigo, Descricao from CSTCOFINS')
-    Left = 116
-    Top = 848
+    Left = 316
+    Top = 640
   end
   object dstCSTCOFINS: TDataSource
     DataSet = tCSTCOFINS
-    Left = 116
-    Top = 896
+    Left = 316
+    Top = 696
   end
   object Texto: TFDQuery
     BeforePost = ProcessosImpBeforePost
@@ -4940,18 +5105,18 @@ object fComexProcessoImp: TfComexProcessoImp
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'select * from ProcessosTexto')
-    Left = 193
+    Left = 225
     Top = 78
   end
   object dsTexto: TDataSource
     DataSet = Texto
-    Left = 193
-    Top = 126
+    Left = 225
+    Top = 134
   end
   object dstFinanceiro: TDataSource
     DataSet = tFinanceiro
-    Left = 193
-    Top = 224
+    Left = 225
+    Top = 248
   end
   object tFinanceiro: TFDQuery
     BeforePost = ProcessosImpBeforePost
@@ -4965,8 +5130,8 @@ object fComexProcessoImp: TfComexProcessoImp
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'select * from ProcessosTexto')
-    Left = 193
-    Top = 176
+    Left = 225
+    Top = 192
   end
   object tPlano: TFDQuery
     BeforePost = ProcessosImpBeforePost
@@ -4980,13 +5145,13 @@ object fComexProcessoImp: TfComexProcessoImp
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'select * from PlanoContas')
-    Left = 193
-    Top = 272
+    Left = 225
+    Top = 304
   end
   object dstPlano: TDataSource
     DataSet = tPlano
-    Left = 193
-    Top = 320
+    Left = 225
+    Top = 360
   end
   object Empresas: TFDQuery
     Filtered = True
@@ -5001,8 +5166,8 @@ object fComexProcessoImp: TfComexProcessoImp
       '      ,Estado'
       'from   Empresas'
       'order by CNPJ, Numero_Filial')
-    Left = 190
-    Top = 368
+    Left = 225
+    Top = 416
     object EmpresasRazao_Social: TStringField
       FieldName = 'Razao_Social'
       Origin = 'Razao_Social'
@@ -5032,7 +5197,58 @@ object fComexProcessoImp: TfComexProcessoImp
   end
   object dsEmpresas: TDataSource
     DataSet = Empresas
-    Left = 190
-    Top = 416
+    Left = 225
+    Top = 472
+  end
+  object MotivoEsp: TFDQuery
+    Filtered = True
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      'select * from MotivoSituacao')
+    Left = 225
+    Top = 528
+  end
+  object dsMotivoEsp: TDataSource
+    DataSet = MotivoEsp
+    Left = 225
+    Top = 584
+  end
+  object Regimes: TFDQuery
+    Filtered = True
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      'select * from RegimesAduaneiros')
+    Left = 225
+    Top = 640
+  end
+  object dsRegimes: TDataSource
+    DataSet = Regimes
+    Left = 225
+    Top = 696
+  end
+  object Invoice: TFDQuery
+    AggregatesActive = True
+    MasterSource = dsProcessosImp
+    MasterFields = 'Empresa;Processo'
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      'select inv.Numero'
+      '      ,inv.Data'
+      '      ,inv.Total_FaturaME'
+      '      ,inv.Total_Fatura'
+      '      ,inv.Condicao_Cambio'
+      '      ,Exportador = dst.Nome'
+      '      ,inv.Numero_ROF'
+      '      ,inv.Data_Vencimento'
+      '      ,inv.INCOTERMS'
+      'from Invoice inv'
+      'inner join Destinatarios dst on  dst.Codigo = inv.Exportador')
+    Left = 401
+    Top = 78
+  end
+  object dsInvoice: TDataSource
+    DataSet = Invoice
+    Left = 401
+    Top = 134
   end
 end

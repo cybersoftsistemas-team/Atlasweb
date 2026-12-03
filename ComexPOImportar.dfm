@@ -99,10 +99,6 @@ object fComexPOImportar: TfComexPOImportar
         'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
         '= '#39'Pasta'#39';'#13#10'}')
     TabOrder = 1
-    ExplicitLeft = 5
-    ExplicitTop = 10
-    ExplicitWidth = 1319
-    ExplicitHeight = 624
     object TabSheet2: TUniTabSheet
       Hint = ''
       ImageIndex = 1
@@ -111,10 +107,6 @@ object fComexPOImportar: TfComexPOImportar
         
           'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
           '= '#39'FichaSSombra'#39';'#13#10'}')
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 1325
-      ExplicitHeight = 610
       object UniPanel1: TUniPanel
         AlignWithMargins = True
         Left = 3
@@ -127,7 +119,6 @@ object fComexPOImportar: TfComexPOImportar
         BorderStyle = ubsInset
         ShowCaption = False
         Caption = 'UniPanel1'
-        ExplicitWidth = 1319
         object cArqProd: TUniEdit
           Left = 5
           Top = 6
@@ -241,8 +232,6 @@ object fComexPOImportar: TfComexPOImportar
             '= '#39'FichaSSombra'#39';'#13#10'}')
         BorderStyle = ubsInset
         Caption = 'UniPanel2'
-        ExplicitWidth = 1319
-        ExplicitHeight = 505
         object Grade: TUniStringGrid
           AlignWithMargins = True
           Left = 4
@@ -261,7 +250,7 @@ object fComexPOImportar: TfComexPOImportar
           ColCount = 2
           DefaultColWidth = 120
           DefaultRowHeight = 25
-          Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSizing, goColSizing, goAlwaysShowEditor, goThumbTracking]
+          Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goRowSizing, goColSizing, goThumbTracking]
           CustomizableCells = False
           Columns = <>
           BorderStyle = ubsInset
@@ -272,10 +261,6 @@ object fComexPOImportar: TfComexPOImportar
           Font.Height = -13
           Font.Name = 'Calibri'
           Font.Style = [fsBold]
-          ExplicitLeft = 20
-          ExplicitTop = -23
-          ExplicitWidth = 1068
-          ExplicitHeight = 320
         end
         object UniPanel3: TUniPanel
           AlignWithMargins = True
@@ -289,8 +274,6 @@ object fComexPOImportar: TfComexPOImportar
           BorderStyle = ubsInset
           ShowCaption = False
           Caption = 'UniPanel3'
-          ExplicitLeft = 1092
-          ExplicitHeight = 334
           object cCampos: TUniListBox
             AlignWithMargins = True
             Left = 4
@@ -309,7 +292,6 @@ object fComexPOImportar: TfComexPOImportar
             FieldLabel = 'Campos da tabela'
             FieldLabelAlign = laTop
             OnDblClick = cCamposDblClick
-            ExplicitHeight = 288
           end
           object UniPanel4: TUniPanel
             AlignWithMargins = True
@@ -323,7 +305,6 @@ object fComexPOImportar: TfComexPOImportar
             BorderStyle = ubsInset
             ShowCaption = False
             Caption = 'UniPanel4'
-            ExplicitTop = 298
             object bAdicionar: TUniSpeedButton
               Left = 154
               Top = 1
@@ -564,13 +545,9 @@ object fComexPOImportar: TfComexPOImportar
         
           'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
           ' '#39'FichaSSombra'#39';'#13#10'}')
-      ExplicitLeft = 0
-      ExplicitTop = 0
-      ExplicitWidth = 1325
-      ExplicitHeight = 610
       DesignSize = (
         1331
-        614)
+        616)
       object cLinhaIniPO: TUniSpinEdit
         Left = 14
         Top = 40
@@ -607,7 +584,7 @@ object fComexPOImportar: TfComexPOImportar
       object GradePO: TUniDBGrid
         AlignWithMargins = True
         Left = 3
-        Top = 165
+        Top = 167
         Width = 1325
         Height = 449
         Hint = ''
@@ -743,7 +720,6 @@ object fComexPOImportar: TfComexPOImportar
         Caption = '&Importar'
         Anchors = [akTop, akRight]
         TabOrder = 2
-        ExplicitLeft = 2023
       end
       object cApagarPO: TUniCheckBox
         Left = 212
@@ -781,7 +757,7 @@ object fComexPOImportar: TfComexPOImportar
         Left = 3
         Top = 3
         Width = 1325
-        Height = 611
+        Height = 613
         Hint = ''
         Margins.Bottom = 0
         BorderStyle = ubsInset

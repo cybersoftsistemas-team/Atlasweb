@@ -129,10 +129,10 @@ $(PreBuildEvent)]]></PreBuildEvent>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <UWP_DelphiLogo44>AtlasWeb_Icon4.ico</UWP_DelphiLogo44>
         <UWP_DelphiLogo150>AtlasWeb_Icon4.ico</UWP_DelphiLogo150>
-        <VerInfo_Keys>CompanyName=Cybersoft;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.66;InternalName=ERPImporta;LegalCopyright=;LegalTrademarks=;OriginalFilename=ERP Importa;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
+        <VerInfo_Keys>CompanyName=Cybersoft;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.69;InternalName=ERPImporta;LegalCopyright=;LegalTrademarks=;OriginalFilename=ERP Importa;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
         <Icon_MainIcon>AtlasWeb_Icon4.ico</Icon_MainIcon>
         <VerInfo_AutoIncVersion>true</VerInfo_AutoIncVersion>
-        <VerInfo_Build>66</VerInfo_Build>
+        <VerInfo_Build>69</VerInfo_Build>
         <VerInfo_Locale>1033</VerInfo_Locale>
         <DCC_Define>RELEASE</DCC_Define>
         <PostBuildEvent><![CDATA[ren "$(OUTPUTPATH)" "AtlasWeb.dep"
@@ -505,10 +505,15 @@ $(PostBuildEvent)]]></PostBuildEvent>
             <Form>fComexSimulacaoImp</Form>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
-        <DCCReference Include="ComexDUIMP.pas"/>
         <DCCReference Include="ComexAPI.pas"/>
         <DCCReference Include="Backup.pas">
             <Form>fBackup</Form>
+            <DesignClass>TUniFrame</DesignClass>
+        </DCCReference>
+        <DCCReference Include="ComexDUIMP.pas"/>
+        <DCCReference Include="DespDUIMP.pas">
+            <Form>fDespDUIMP</Form>
+            <FormType>dfm</FormType>
             <DesignClass>TUniFrame</DesignClass>
         </DCCReference>
         <BuildConfiguration Include="Base">

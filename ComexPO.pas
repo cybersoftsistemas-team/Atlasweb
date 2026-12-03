@@ -24,7 +24,7 @@ type
     ProcessosHistorico: TFDQuery;
     TipoProduto: TFDQuery;
     ViaTransporte: TFDQuery;
-    TiposProcesso: TFDQuery;
+    Modalidades: TFDQuery;
     Paises: TFDQuery;
     Moedas: TFDQuery;
     INCOTERMS: TFDQuery;
@@ -51,7 +51,7 @@ type
     dsINCOTERMS: TDataSource;
     dsMoedas: TDataSource;
     dsPaises: TDataSource;
-    dsTiposProcesso: TDataSource;
+    dsModalidades: TDataSource;
     dsViaTransporte: TDataSource;
     dsTipoProduto: TDataSource;
     dsProcessosHistorico: TDataSource;
@@ -79,15 +79,6 @@ type
     cPesquisa: TUniEdit;
     UniPanel1: TUniPanel;
     Grade2: TUniDBGrid;
-    Panel3: TUniPanel;
-    Navegaitens: TUniDBNavigator;
-    bAddItem: TUniSpeedButton;
-    bEditItem: TUniSpeedButton;
-    bExcItem: TUniSpeedButton;
-    bCancItem: TUniSpeedButton;
-    bSalvarItem: TUniSpeedButton;
-    cItensValor: TUniFormattedNumberEdit;
-    cItensQtde: TUniFormattedNumberEdit;
     pFichaItem: TUniContainerPanel;
     cQtde: TUniDBEdit;
     cValor: TUniDBEdit;
@@ -127,7 +118,6 @@ type
     POItensItem: TSmallintField;
     POItensCodigo_Mercadoria: TSmallintField;
     POItensCodigo_Fabricante: TStringField;
-    POItensDescricao: TMemoField;
     POItensPosicao: TSmallintField;
     POItensOrdem: TStringField;
     POItensQuantidade: TFMTBCDField;
@@ -144,6 +134,19 @@ type
     cFabricante: TUniDBLookupComboBox;
     Fabricantes: TFDQuery;
     dsFabricantes: TDataSource;
+    UniContainerPanel2: TUniContainerPanel;
+    UniContainerPanel1: TUniContainerPanel;
+    cItensValor: TUniFormattedNumberEdit;
+    cItensQtde: TUniFormattedNumberEdit;
+    uComexDUIMP: TUniPanel;
+    Navegaitens: TUniDBNavigator;
+    bAddItem: TUniSpeedButton;
+    bEditItem: TUniSpeedButton;
+    bExcItem: TUniSpeedButton;
+    bCancItem: TUniSpeedButton;
+    bSalvarItem: TUniSpeedButton;
+    POItensDescricao: TStringField;
+    POItensTotal: TCurrencyField;
     procedure UniFrameCreate(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado:boolean);
@@ -171,6 +174,7 @@ type
     procedure POItensAfterDelete(DataSet: TDataSet);
     procedure POItensCalcFields(DataSet: TDataSet);
     procedure bArqClick(Sender: TObject);
+    procedure cModalidadeChange(Sender: TObject);
   private
     procedure AbreProcesso;
     { Private declarations }
@@ -206,24 +210,33 @@ begin
           sql.add('select * from PO order by Data');
           open;
      end;
+//     with POItens do begin
+//          sql.Clear;
+//          sql.Add('select * from POItens');
+//          open;
+//     end;
      with POItens do begin
-          sql.Clear;
-          sql.Add('select * from POItens where Registro_PO = :PO order by Item');
-          parambyname('PO').value := PO.fieldbyname('Registro').AsString;
+          close;
+          sql.clear;
+          sql.add('select * from POItens');
+          sql.add('where Registro_PO = :Registro');
+          sql.add('order by Item');
           open;
      end;
      with Produtos do begin
           sql.clear;
           sql.add('select Codigo');
-          sql.add('      ,Descricao');
+          sql.add('      ,Descricao_Reduzida');
           sql.add('      ,NCM');
           sql.add('      ,Quantidade_Unidade');
           sql.add('      ,Quantidade_Volumes');
           sql.add('      ,Fabricante');
           sql.add('from Produtos');
-          sql.add('where isnull(Desativado, 0) = 0');
-          //sql.Add('and Cliente = :pCliente');
-          //parambyname('pCliente').AsInteger := PO.fieldbyname('Cliente').AsInteger;
+          sql.add('where Desativado <> 1');
+          if PO.fieldbyname('Cliente').AsInteger > 0 then begin
+             sql.Add('and Cliente = :Cli');
+             parambyname('Cli').AsInteger := PO.fieldbyname('Cliente').AsInteger;
+          end;
           open;
      end;
      with Empresas do begin
@@ -293,10 +306,14 @@ begin
           sql.Add('select * from Paises order by Nome');
           Open;
      end;
-     with TiposProcesso do begin
-          sql.Clear;
-          sql.Add('select Codigo, Descricao from ModalidadeImportacao order by Codigo');
-          Open;
+     with Modalidades do begin
+          sql.clear;
+          sql.add('select Codigo');
+          sql.add('      ,Descricao');
+          sql.add('      ,Exige_Cliente');
+          sql.add('from ModalidadeImportacao');
+          sql.add('order by Codigo');
+          open;
      end;
      with ViaTransporte do begin
           sql.Clear;
@@ -462,6 +479,7 @@ end;
 
 procedure TfComexPO.cClienteChange(Sender: TObject);
 begin
+{
      with Produtos do begin
           sql.Clear;
           if PO.fieldbyname('Cliente').AsInteger > 0 then begin
@@ -472,6 +490,29 @@ begin
           end;
           open;
      end;
+}
+     with Produtos do begin
+          sql.clear;
+          sql.add('select Codigo');
+          sql.add('      ,Descricao_Reduzida');
+          sql.add('      ,NCM');
+          sql.add('      ,Quantidade_Unidade');
+          sql.add('      ,Quantidade_Volumes');
+          sql.add('      ,Fabricante');
+          sql.add('from Produtos');
+          sql.add('where Desativado <> 1');
+          if PO.fieldbyname('Cliente').AsInteger > 0 then begin
+             sql.Add('and Cliente = :Cli');
+             parambyname('Cli').AsInteger := PO.fieldbyname('Cliente').AsInteger;
+          end;
+          open;
+     end;
+
+end;
+
+procedure TfComexPO.cModalidadeChange(Sender: TObject);
+begin
+     cCliente.Enabled := Modalidades.FieldByName('Exige_Cliente').AsBoolean;
 end;
 
 procedure TfComexPO.bImprimirClick(Sender: TObject);
@@ -514,7 +555,7 @@ begin
                     cProcesso.Enabled := not Empresas.fieldbyname('Processo_Automatico').asboolean;
                     cPO.Enabled       := not Empresas.fieldbyname('PO_Automatico').asboolean;
 
-                    if not Empresas.fieldbyname('Processo_Automatico').asboolean then begin
+                    if Empresas.fieldbyname('Processo_Automatico').asboolean then begin
                        cProcesso.SetFocus;
                     end else begin
                        if not Empresas.fieldbyname('PO_Automatico').asboolean then begin
@@ -534,34 +575,31 @@ end;
 
 procedure TfComexPO.bExcluirClick(Sender: TObject);
 begin
-     with PO do begin
-          try
-             MessageDlg('Deseja realmente excluir estes dados?'+#13+#13+FieldByName('Numero').AsString, mtConfirmation, mbYesNo,
-                       procedure(Comp:TComponent; ARes: Integer)
-                       begin
-                            if ARes = mrYes then begin
-                               with POItens do begin
-                                    try
-                                       sql.clear;
-                                       sql.add('delete from POItens where Empresa = :pEmp and PO = :pPO');
-                                       parambyname('pEmp').AsString := PO.fieldbyname('Empresa').AsString;
-                                       parambyname('pPO').AsString  := PO.fieldbyname('Numero').AsString;
-                                       execute;
-                                    except on E: Exception do
-                                       begin
-                                            abort;
-                                            MessageDlgN('Erro desconhecida, não pode excluir os itens do PO!'+#13+E.Message, mtError, [mbOK]);
-                                       end;
-                                    end;
-                               end;
-                               Delete;
-                               Alerta.Text := 'PO excluído do banco de dados!';
-                               Alerta.Execute;
-                            end;
-                       end);
-          except on E: Exception do
-             MessageDlgN('Falha desconhecida, não pode excluir o PO!'+#13+E.Message, mtError, [mbOK]);
-          end;
+     try
+        MessageDlg('Deseja realmente excluir estes dados?'+#13+#13+PO.FieldByName('Numero').AsString, mtConfirmation, mbYesNo,
+                  procedure(Comp:TComponent; ARes: Integer)
+                  begin
+                       if ARes = mrYes then begin
+                          try
+                             with ttemp do begin
+                                  sql.clear;
+                                  sql.add('delete from POItens where Registro_PO = :reg');
+                                  parambyname('reg').asinteger := PO.fieldbyname('Registro').asinteger;
+                                  execsql;
+                             end;
+                          except on E: Exception do
+                             begin
+                                  MessageDlgN('Erro desconhecida, não pode excluir os itens do PO!'+#13+E.Message, mtError, [mbOK]);
+                                  abort;
+                             end;
+                          end;
+                          PO.Delete;
+                          Alerta.Text := 'PO excluído do banco de dados!';
+                          Alerta.Execute;
+                       end;
+                  end);
+     except on E: Exception do
+        MessageDlgN('Falha desconhecida, não pode excluir o PO!'+#13+E.Message, mtError, [mbOK]);
      end;
 end;
 
@@ -585,8 +623,8 @@ begin
            if CampoVazio(cLocalEnt  ,'Local de Entrega')  then Abort;
            if CampoVazio(cCondCambio,'Condição de Venda') then Abort;
            if CampoVazio(cMoeda     ,'Moeda')             then Abort;
-           if (fieldbyname('Modalidade').asinteger in [2, 3]) and (fieldbyname('Cliente').AsInteger = 0) then begin
-              Alerta.Text := 'CLIENTE é obrigatório para '+TiposProcesso.fieldbyname('Descricao').asstring;
+           if (Modalidades.fieldbyname('Exige_Cliente').asboolean) and (fieldbyname('Cliente').AsInteger = 0) then begin
+              Alerta.Text := 'CLIENTE é obrigatório para '+Modalidades.fieldbyname('Descricao').asstring;
               Alerta.Execute;
               cCliente.setfocus;
               Abort;
@@ -788,7 +826,7 @@ begin
 //                       ParamByName('pPO').value      := PO.fieldbyname('Numero').value;
 //                       open;
 //                  end;
-                  fieldbyname('Item').Value := GeraCodigo('ItensPO', 'Item');
+                  fieldbyname('Item').Value := GeraCodigo('POItens', 'Item');
                end;
 //               fieldbyname('Registro').Value           := GeraCodigo('POItens', 'Registro');
                fieldbyname('Fabricante').Value         := Produtos.fieldbyname('Fabricante').value;
