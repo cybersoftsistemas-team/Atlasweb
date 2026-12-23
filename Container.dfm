@@ -77,7 +77,7 @@ object fContainer: TfContainer
       TabOrder = 2
       OnClick = bExcluirClick
     end
-    object bGravar: TUniSpeedButton
+    object bSalvar: TUniSpeedButton
       Left = 287
       Top = 0
       Width = 41
@@ -90,7 +90,7 @@ object fContainer: TfContainer
       Images = UniMainModule.imgBotoes
       ImageIndex = 4
       TabOrder = 3
-      OnClick = bGravarClick
+      OnClick = bSalvarClick
     end
     object bCancelar: TUniSpeedButton
       Left = 328
@@ -121,20 +121,6 @@ object fContainer: TfContainer
       ImageIndex = 7
       TabOrder = 6
       OnClick = bSairClick
-    end
-    object cTravar: TUniCheckBox
-      AlignWithMargins = True
-      Left = 460
-      Top = 6
-      Width = 161
-      Height = 26
-      Hint = ''
-      Margins.Left = 50
-      Margins.Top = 6
-      Caption = 'Travara Dados'
-      Align = alLeft
-      TabOrder = 8
-      OnClick = cTravarClick
     end
   end
   object Pasta: TUniPageControl
@@ -201,10 +187,110 @@ object fContainer: TfContainer
         Height = 845
         Hint = ''
         DataSource = dsContainer
+        Options = [dgTitles, dgColLines, dgRowLines, dgRowSelect, dgAlwaysShowSelection, dgAutoRefreshRow]
         ReadOnly = True
         LoadMask.Message = 'Loading data...'
+        ForceFit = True
+        StripeRows = False
         Align = alClient
         TabOrder = 1
+        Columns = <
+          item
+            FieldName = 'Numero'
+            Title.Alignment = taCenter
+            Title.Caption = 'N'#250'mero'
+            Title.Font.Style = [fsBold]
+            Width = 124
+            ReadOnly = True
+          end
+          item
+            FieldName = 'Processo'
+            Title.Alignment = taCenter
+            Title.Caption = 'Processo'
+            Title.Font.Style = [fsBold]
+            Width = 94
+            ReadOnly = True
+          end
+          item
+            FieldName = 'Data_Entrada'
+            Title.Alignment = taCenter
+            Title.Caption = 'Data'
+            Title.Font.Style = [fsBold]
+            Width = 64
+            Alignment = taCenter
+            ReadOnly = True
+            GroupHeader = 'ENTRADA'
+          end
+          item
+            FieldName = 'Hora_Entrada'
+            Title.Alignment = taCenter
+            Title.Caption = 'Hora'
+            Title.Font.Style = [fsBold]
+            Width = 64
+            Alignment = taCenter
+            ReadOnly = True
+            GroupHeader = 'ENTRADA'
+          end
+          item
+            FieldName = 'Free_Time'
+            Title.Alignment = taCenter
+            Title.Caption = 'Free Time'
+            Title.Font.Style = [fsBold]
+            Width = 64
+            ReadOnly = True
+          end
+          item
+            FieldName = 'Tipo'
+            Title.Alignment = taCenter
+            Title.Caption = 'Tipo'
+            Title.Font.Style = [fsBold]
+            Width = 184
+            ReadOnly = True
+          end
+          item
+            FieldName = 'Tamanho'
+            Title.Alignment = taCenter
+            Title.Caption = 'Tamanho'
+            Title.Font.Style = [fsBold]
+            Width = 64
+            ReadOnly = True
+          end
+          item
+            FieldName = 'Armador'
+            Title.Alignment = taCenter
+            Title.Caption = 'Armador'
+            Title.Font.Style = [fsBold]
+            Width = 304
+            ReadOnly = True
+          end
+          item
+            FieldName = 'Terminal'
+            Title.Alignment = taCenter
+            Title.Caption = 'Terminal'
+            Title.Font.Style = [fsBold]
+            Width = 304
+            ReadOnly = True
+          end
+          item
+            FieldName = 'Data_Entrega'
+            Title.Alignment = taCenter
+            Title.Caption = 'Data'
+            Title.Font.Style = [fsBold]
+            Width = 64
+            Alignment = taCenter
+            ReadOnly = True
+            GroupHeader = 'ENTREGA'
+          end
+          item
+            FieldName = 'Hora_Entrega'
+            Title.Alignment = taCenter
+            Title.Caption = 'Hora'
+            Title.Font.Style = [fsBold]
+            Width = 64
+            Alignment = taCenter
+            ReadOnly = True
+            GroupHeader = 'ENTREGA'
+          end>
       end
     end
     object aFicha: TUniTabSheet
@@ -232,9 +318,10 @@ object fContainer: TfContainer
         object pFicha: TUniPanel
           Left = 121
           Top = 26
-          Width = 509
-          Height = 726
+          Width = 570
+          Height = 691
           Hint = ''
+          Enabled = False
           ShowHint = True
           ParentShowHint = False
           Anchors = [akTop]
@@ -250,7 +337,7 @@ object fContainer: TfContainer
           object cProcesso: TUniDBLookupComboBox
             Left = 21
             Top = 45
-            Width = 466
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
@@ -261,6 +348,7 @@ object fContainer: TfContainer
             BorderStyle = ubsInset
             DataField = 'Processo'
             DataSource = dsContainer
+            AnyMatch = True
             TabOrder = 0
             Color = clWindow
             FieldLabel = 'Processo'
@@ -271,8 +359,8 @@ object fContainer: TfContainer
           object cNumero: TUniDBEdit
             Tag = 1
             Left = 21
-            Top = 183
-            Width = 466
+            Top = 99
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -284,16 +372,16 @@ object fContainer: TfContainer
             FieldLabelSeparator = ' '
             SelectOnFocus = True
             BorderStyle = ubsInset
-            OnChange = cNumeroChange
           end
           object cTipoEmbarque: TUniDBComboBox
             Tag = 1
             Left = 21
             Top = 72
-            Width = 466
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
+            AnyMatch = True
             DataField = 'Tipo_Embarque'
             DataSource = dsContainer
             Items.Strings = (
@@ -313,8 +401,8 @@ object fContainer: TfContainer
           object cConhecimento: TUniDBEdit
             Tag = 1
             Left = 21
-            Top = 318
-            Width = 466
+            Top = 207
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
@@ -330,8 +418,8 @@ object fContainer: TfContainer
           object cTipo: TUniDBEdit
             Tag = 1
             Left = 21
-            Top = 210
-            Width = 466
+            Top = 126
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -346,9 +434,9 @@ object fContainer: TfContainer
           end
           object cTamanho: TUniDBEdit
             Tag = 1
-            Left = 21
-            Top = 237
-            Width = 466
+            Left = 287
+            Top = 126
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -364,8 +452,8 @@ object fContainer: TfContainer
           object cArmador: TUniDBEdit
             Tag = 1
             Left = 21
-            Top = 264
-            Width = 466
+            Top = 153
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
@@ -381,8 +469,8 @@ object fContainer: TfContainer
           object cTerminal: TUniDBEdit
             Tag = 1
             Left = 21
-            Top = 291
-            Width = 466
+            Top = 180
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
@@ -398,7 +486,7 @@ object fContainer: TfContainer
           object cData_Entrada: TUniDBDateTimePicker
             Tag = 1
             Left = 21
-            Top = 399
+            Top = 261
             Width = 262
             Height = 25
             Hint = ''
@@ -418,8 +506,8 @@ object fContainer: TfContainer
           object cHora_Entrada: TUniDBEdit
             Tag = 1
             Left = 287
-            Top = 399
-            Width = 200
+            Top = 261
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -428,7 +516,7 @@ object fContainer: TfContainer
             TabOrder = 9
             InputType = 'time'
             FieldLabel = 'Hora entrada'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             SelectOnFocus = True
             BorderStyle = ubsInset
@@ -436,7 +524,7 @@ object fContainer: TfContainer
           end
           object cPrevisao_SaidaData: TUniDBDateTimePicker
             Left = 21
-            Top = 453
+            Top = 315
             Width = 262
             Height = 25
             Hint = ''
@@ -454,8 +542,8 @@ object fContainer: TfContainer
           end
           object cHora_Saida: TUniDBEdit
             Left = 287
-            Top = 453
-            Width = 200
+            Top = 315
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -464,16 +552,16 @@ object fContainer: TfContainer
             TabOrder = 11
             InputType = 'time'
             FieldLabel = 'Hora sa'#237'da'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             SelectOnFocus = True
             BorderStyle = ubsInset
           end
           object cFreeTime: TUniDBEdit
             Tag = 1
-            Left = 21
-            Top = 372
-            Width = 182
+            Left = 287
+            Top = 99
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -489,8 +577,8 @@ object fContainer: TfContainer
           end
           object cValorDemurrage: TUniDBEdit
             Tag = 1
-            Left = 21
-            Top = 561
+            Left = 287
+            Top = 396
             Width = 262
             Height = 25
             Hint = ''
@@ -507,8 +595,8 @@ object fContainer: TfContainer
           end
           object cTaxa: TUniDBEdit
             Left = 287
-            Top = 588
-            Width = 200
+            Top = 423
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -516,7 +604,7 @@ object fContainer: TfContainer
             DataSource = dsContainer
             TabOrder = 14
             FieldLabel = 'Taxa'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             SelectOnFocus = True
             BorderStyle = ubsInset
@@ -525,67 +613,73 @@ object fContainer: TfContainer
           object cArmazem: TUniDBLookupComboBox
             Tag = 1
             Left = 21
-            Top = 345
-            Width = 466
+            Top = 234
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
-            ListField = 'Nome'
+            ListField = 'CNPJ;Nome'
             ListSource = dsArmazens
             KeyField = 'Codigo'
-            ListFieldIndex = 0
+            ListFieldIndex = 1
             BorderStyle = ubsInset
             DataField = 'Armazem'
             DataSource = dsContainer
+            AnyMatch = True
             TabOrder = 15
             Color = clWindow
+            MatchFieldWidth = False
             FieldLabel = 'Armaz'#233'm'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
           end
-          object DBLookupComboBox3: TUniDBLookupComboBox
+          object cTransportadora_Entrada: TUniDBLookupComboBox
             Left = 21
-            Top = 426
-            Width = 466
+            Top = 288
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
-            ListField = 'Nome'
+            ListField = 'CNPJ;Nome'
             ListSource = dsTransportadores
             KeyField = 'Codigo'
-            ListFieldIndex = 0
+            ListFieldIndex = 1
             BorderStyle = ubsInset
             DataField = 'Transportadora_Entrada'
             DataSource = dsContainer
+            AnyMatch = True
             TabOrder = 16
             Color = clWindow
+            MatchFieldWidth = False
             FieldLabel = 'Transportadora entrada'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
           end
           object cTransportadora_Entrega: TUniDBLookupComboBox
             Left = 21
-            Top = 507
-            Width = 466
+            Top = 369
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
-            ListField = 'Nome'
+            ListField = 'CNPJ;Nome'
             ListSource = dsTransportadores
             KeyField = 'Codigo'
-            ListFieldIndex = 0
+            ListFieldIndex = 1
             BorderStyle = ubsInset
             DataField = 'Transportadora_Entrega'
             DataSource = dsContainer
+            AnyMatch = True
             TabOrder = 17
             Color = clWindow
+            MatchFieldWidth = False
             FieldLabel = 'Transportadora sa'#237'da'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
           end
           object cDataEntrega: TUniDBDateTimePicker
             Left = 21
-            Top = 480
+            Top = 342
             Width = 262
             Height = 25
             Hint = ''
@@ -604,8 +698,8 @@ object fContainer: TfContainer
           end
           object cHora_Entrega: TUniDBEdit
             Left = 287
-            Top = 480
-            Width = 200
+            Top = 342
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
@@ -614,14 +708,14 @@ object fContainer: TfContainer
             TabOrder = 19
             InputType = 'time'
             FieldLabel = 'Hora entrega'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             SelectOnFocus = True
             BorderStyle = ubsInset
           end
           object cData_Pagamento: TUniDBDateTimePicker
             Left = 21
-            Top = 534
+            Top = 396
             Width = 262
             Height = 25
             Hint = ''
@@ -639,9 +733,9 @@ object fContainer: TfContainer
           end
           object cObservacao: TUniDBMemo
             Left = 21
-            Top = 642
-            Width = 466
-            Height = 64
+            Top = 612
+            Width = 528
+            Height = 58
             Hint = ''
             ShowHint = True
             DataField = 'Observacao'
@@ -652,57 +746,16 @@ object fContainer: TfContainer
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
           end
-          object cMemoProcessos: TUniDBMemo
-            Left = 21
-            Top = 126
-            Width = 466
-            Height = 55
-            Hint = ''
-            ShowHint = True
-            DataField = 'Processos_Adicionais'
-            DataSource = dsContainer
-            BorderStyle = ubsInset
-            TabOrder = 22
-            FieldLabel = 'Processos adicionais'
-            FieldLabelWidth = 120
-            FieldLabelSeparator = ' '
-          end
-          object cAdicionarProcesso: TUniComboBox
-            Left = 21
-            Top = 99
-            Width = 438
-            Height = 25
-            Hint = ''
-            ShowHint = True
-            Text = ''
-            TabOrder = 24
-            FieldLabel = 'Adicionar processo'
-            FieldLabelWidth = 120
-            FieldLabelSeparator = ' '
-            IconItems = <>
-          end
-          object bAdicionarProcesso: TUniButton
-            Left = 462
-            Top = 99
-            Width = 25
-            Height = 25
-            Hint = ''
-            ShowHint = True
-            Caption = ''
-            TabOrder = 25
-            IconCls = 'add'
-            OnClick = bAdicionarProcessoClick
-          end
           object cDemurrage: TUniEdit
             Left = 21
-            Top = 588
+            Top = 423
             Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
             BorderStyle = ubsInset
             Text = ''
-            TabOrder = 26
+            TabOrder = 23
             ReadOnly = True
             FieldLabel = 'Dias de demurrage'
             FieldLabelWidth = 120
@@ -710,14 +763,14 @@ object fContainer: TfContainer
           end
           object cTotalME: TUniEdit
             Left = 21
-            Top = 615
+            Top = 585
             Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
             BorderStyle = ubsInset
             Text = ''
-            TabOrder = 28
+            TabOrder = 25
             ReadOnly = True
             FieldLabel = 'Total moeda estrangeira'
             FieldLabelWidth = 120
@@ -725,24 +778,25 @@ object fContainer: TfContainer
           end
           object cTotalReal: TUniEdit
             Left = 287
-            Top = 615
-            Width = 200
+            Top = 585
+            Width = 262
             Height = 25
             Hint = ''
             ShowHint = True
             BorderStyle = ubsInset
+            Alignment = taRightJustify
             Text = ''
-            TabOrder = 27
+            TabOrder = 24
             ReadOnly = True
             FieldLabel = 'Total em reais'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 120
             FieldLabelSeparator = ' '
           end
           object cEmpresa: TUniDBLookupComboBox
             Tag = 1
             Left = 21
             Top = 18
-            Width = 466
+            Width = 528
             Height = 25
             Hint = ''
             ShowHint = True
@@ -754,13 +808,192 @@ object fContainer: TfContainer
             DataField = 'Empresa'
             DataSource = dsContainer
             AnyMatch = True
-            TabOrder = 29
+            TabOrder = 26
             Color = clWindow
-            MatchFieldWidth = False
             FieldLabel = 'Empresa'
             FieldLabelWidth = 120
             FieldLabelSeparator = ' '
             OnChange = cProcessoChange
+          end
+          object cLacre: TUniDBEdit
+            Tag = 1
+            Left = 21
+            Top = 450
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Lacre'
+            DataSource = dsContainer
+            TabOrder = 27
+            FieldLabel = 'Lacre'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnExit = cFreeTimeExit
+          end
+          object cLacre_Adicional: TUniDBEdit
+            Tag = 1
+            Left = 287
+            Top = 450
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Lacre_Adicional'
+            DataSource = dsContainer
+            TabOrder = 28
+            FieldLabel = 'Lacre Adicional'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnExit = cFreeTimeExit
+          end
+          object cCodigo_ISO: TUniDBEdit
+            Tag = 1
+            Left = 21
+            Top = 477
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Codigo_ISO'
+            DataSource = dsContainer
+            TabOrder = 29
+            FieldLabel = 'C'#243'digo ISO'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnExit = cFreeTimeExit
+          end
+          object cTara: TUniDBEdit
+            Tag = 1
+            Left = 287
+            Top = 477
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Tara'
+            DataSource = dsContainer
+            TabOrder = 30
+            FieldLabel = 'Tara'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChange = cValorDemurrageChange
+          end
+          object cPeso_Liquido: TUniDBEdit
+            Tag = 1
+            Left = 21
+            Top = 504
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Peso_Liquido'
+            DataSource = dsContainer
+            TabOrder = 31
+            FieldLabel = 'Peso L'#237'quido'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChange = cValorDemurrageChange
+          end
+          object cPeso_Bruto: TUniDBEdit
+            Tag = 1
+            Left = 287
+            Top = 504
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Peso_Bruto'
+            DataSource = dsContainer
+            TabOrder = 32
+            FieldLabel = 'Peso Bruto'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChange = cValorDemurrageChange
+          end
+          object cVolumes: TUniDBEdit
+            Tag = 1
+            Left = 287
+            Top = 531
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Volumes'
+            DataSource = dsContainer
+            TabOrder = 33
+            FieldLabel = 'Volumes'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChange = cValorDemurrageChange
+          end
+          object cCubagem: TUniDBEdit
+            Tag = 1
+            Left = 21
+            Top = 531
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Cubagem'
+            DataSource = dsContainer
+            TabOrder = 34
+            FieldLabel = 'Cubagem'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChange = cValorDemurrageChange
+          end
+          object cTemperatura: TUniDBEdit
+            Tag = 1
+            Left = 287
+            Top = 558
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Temperatura'
+            DataSource = dsContainer
+            TabOrder = 35
+            FieldLabel = 'Temperatura'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChange = cValorDemurrageChange
+          end
+          object cEspecie: TUniDBEdit
+            Tag = 1
+            Left = 21
+            Top = 558
+            Width = 262
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            DataField = 'Especie'
+            DataSource = dsContainer
+            TabOrder = 36
+            FieldLabel = 'Esp'#233'cie'
+            FieldLabelWidth = 120
+            FieldLabelSeparator = ' '
+            SelectOnFocus = True
+            BorderStyle = ubsInset
+            OnChange = cValorDemurrageChange
           end
         end
       end
@@ -775,6 +1008,7 @@ object fContainer: TfContainer
     Top = 203
   end
   object Container: TFDQuery
+    Active = True
     Connection = UniMainModule.Conecta
     SQL.Strings = (
       'select * from Container')
@@ -804,6 +1038,8 @@ object fContainer: TfContainer
   end
   object Transportadores: TFDQuery
     Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      'select Codigo, Nome, cnpj from Destinatarios')
     Left = 47
     Top = 395
   end
@@ -850,11 +1086,11 @@ object fContainer: TfContainer
       'from  Empresas'
       'order by CNPJ, Filial')
     Left = 48
-    Top = 496
+    Top = 497
   end
   object dsEmpresas: TDataSource
     DataSet = Empresas
     Left = 48
-    Top = 547
+    Top = 548
   end
 end

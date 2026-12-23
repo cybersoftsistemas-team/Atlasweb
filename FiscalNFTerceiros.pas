@@ -8,7 +8,7 @@ uses
   uniDBEdit, uniDBMemo, uniBasicGrid, uniGUIBaseClasses, uniComboBox, UniGroupBox, uniSpinEdit, unimToggle, FireDAC.Comp.Client, Funcoes, Data.DB, uniSweetAlert, 
   FireDAC.Stan.Intf, FireDAC.Stan.Option, FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, 
   FireDAC.Comp.DataSet, uniMemo, uniRadioGroup, uniCheckBox, uniMultiItem, uniDBComboBox, uniLabel, uniImage, uniDBRadioGroup, Dialogo, Dateutils, uniFileUpload, 
-  uniStringGrid, System.AnsiStrings, FiscalNFTerceirosItens, Dialogs;
+  uniStringGrid, System.AnsiStrings, FiscalNFTerceirosItens, Dialogs, System.IOUtils;
 
 type
   TfFiscalNFTerceiros = class(TuniFrame)
@@ -469,6 +469,7 @@ begin
      MainForm.PagePrincipal.Pages[MainForm.PagePrincipal.ActivePageIndex].free;
 end;
 
+(*
 procedure TfFiscalNFTerceiros.bArquivosMultiCompleted(Sender: TObject; Files: TUniFileInfoArray);
 var
   i: Integer;
@@ -527,6 +528,127 @@ begin
         Importador.Free;
      end;
 end;
+*)
+
+procedure TfFiscalNFTerceiros.bArquivosMultiCompleted(
+  Sender: TObject; Files: TUniFileInfoArray);
+var
+   i: Integer;
+   Importador: TImportadorNFe;
+   Param: TImportaNFeParams;
+   mPasta, mArquivo: string;
+begin
+     // Verifica a pasta temporária da sessão.
+     if Trim(UniMainModule.mPathTemp) = '' then
+        raise Exception.Create(
+           'Pasta temporária da sessão não definida.');
+
+     // Pasta exclusiva para importação de XML.
+     mPasta := TPath.Combine(
+        UniMainModule.mPathTemp, 'Importacoes\NFe');
+
+     if not ForceDirectories(mPasta) then
+        raise Exception.Create(
+           'Não foi possível criar a pasta de importação.');
+
+     Importador := TImportadorNFe.Create(UniMainModule.Conecta);
+
+     try
+        Param := TImportaNFeParams.Create;
+
+        Importador.NFe.Operacao   := Operacao.FieldByName('Codigo').AsInteger;
+        Importador.NFe.MovInv     := Operacao.FieldByName('Movimenta_Inventario').AsBoolean;
+        Importador.NFe.MovEst     := Operacao.FieldByName('Movimenta_Estoque').AsBoolean;
+        Importador.NFe.MovEstRep  := Operacao.FieldByName('Movimenta_EstoqueRep').AsBoolean;
+        Importador.NFe.Empresa    := Empresas.FieldByName('CNPJ').AsString;
+        Importador.NFe.dEntrada   := cDataEnt.DateTime;
+        Importador.NFe.hEntrada   := Time;
+        Importador.NFe.EmitRamo   := RamosAtv.FieldByName('Codigo').AsInteger;
+        Importador.NFe.EmitIsento := cIsento.Checked;
+        Importador.NFe.EmitZonaF  := cZona_Franca.Checked;
+        Importador.NFe.EmitIST    := cInscricaoST.Checked;
+        Importador.NFe.EmitMicro  := cMicro.Checked;
+        Importador.NFe.CentCus    := iif(cCCusto.Text <> '',
+                                        CentroCusto.FieldByName('Codigo').AsString, '');
+
+        if Trim(cProcImp.Text) <> '' then begin
+           Importador.NFe.Proc      := ProcessoImp.FieldByName('Processo').AsString;
+           Importador.NFe.Declaracao := ProcessoImp.FieldByName('Declaracao').AsString;
+        end;
+
+        if Trim(cProcExp.Text) <> '' then begin
+           Importador.NFe.Proc      := ProcessoExp.FieldByName('Processo').AsString;
+           Importador.NFe.Declaracao := ProcessoExp.FieldByName('Declaracao').AsString;
+        end;
+
+        Param.SubstNF   := cSubst.Checked;
+        Param.Origem    := Origem.FieldByName('Codigo').AsInteger;
+        Param.TipoProd  := TipoProd.FieldByName('Codigo').AsInteger;
+        Param.ClassProd := ClassProd.FieldByName('Codigo').AsInteger;
+        Param.EmpresaUF := Empresas.FieldByName('Estado').AsString;
+
+        // Processa todos os arquivos recebidos.
+        for i := 0 to High(Files) do begin
+
+            mArquivo := '';
+
+            if cLog.RowCount <= i then
+               cLog.RowCount := i + 1;
+
+            cLog.Cells[0, i] := ExtractFileName(Files[i].OriginalFileName);
+            cLog.Cells[1, i] := '';
+
+            try
+               try
+                  // Verifica a extensão do arquivo.
+                  if not SameText(
+                     ExtractFileExt(Files[i].OriginalFileName), '.xml') then
+                     raise Exception.Create(
+                        'Somente arquivos XML são permitidos.');
+
+                  // Verifica se o arquivo recebido existe.
+                  if not TFile.Exists(Files[i].CacheFile) then
+                     raise Exception.Create(
+                        'Arquivo recebido não encontrado.');
+
+                  // Gera um nome exclusivo.
+                  mArquivo := TPath.Combine(
+                     mPasta, TGUID.NewGuid.ToString + '.xml');
+
+                  // Copia para a pasta privada da sessão.
+                  TFile.Copy(Files[i].CacheFile, mArquivo, False);
+
+                  // Importa o XML.
+                  Param.Arquivo := mArquivo;
+
+                  Importador.ImportarXML(Param);
+
+                  cLog.Cells[1, i] := 'SUCESSO';
+
+               except
+                  on E: Exception do begin
+                     cLog.Cells[1, i] := 'ERRO: ' + E.Message;
+                  end;
+               end;
+
+            finally
+               // Exclui a cópia temporária do XML.
+               if (mArquivo <> '') and TFile.Exists(mArquivo) then begin
+                  try
+                     TFile.Delete(mArquivo);
+                  except
+                     cLog.Cells[1, i] := cLog.Cells[1, i] +
+                        ' - Aviso: XML temporário não excluído.';
+                  end;
+               end;
+            end;
+        end;
+
+     finally
+        Importador.Free;
+     end;
+end;
+
 
 procedure TfFiscalNFTerceiros.bXMLClick(Sender: TObject);
 var

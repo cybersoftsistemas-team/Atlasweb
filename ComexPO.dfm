@@ -13,17 +13,18 @@ object fComexPO: TfComexPO
     Width = 1178
     Height = 833
     Hint = ''
-    ActivePage = pDados
+    ActivePage = pLista
     Align = alClient
     TabOrder = 0
     object pLista: TUniTabSheet
       Hint = ''
       Caption = 'Lista'
       object Grade: TUniDBGrid
-        Left = 0
-        Top = 27
-        Width = 1170
-        Height = 778
+        AlignWithMargins = True
+        Left = 3
+        Top = 30
+        Width = 1164
+        Height = 772
         Hint = ''
         TitleFont.Name = 'MS Sans Serif'
         DataSource = dsPO
@@ -42,7 +43,7 @@ object fComexPO: TfComexPO
             Title.Alignment = taCenter
             Title.Caption = 'PO N'#186
             Title.Font.Style = [fsBold]
-            Width = 116
+            Width = 130
             Font.Name = 'Calibri'
           end
           item
@@ -59,7 +60,7 @@ object fComexPO: TfComexPO
             Title.Alignment = taCenter
             Title.Caption = 'PROCESSO'
             Title.Font.Style = [fsBold]
-            Width = 140
+            Width = 208
             Font.Name = 'Calibri'
           end
           item
@@ -67,15 +68,7 @@ object fComexPO: TfComexPO
             Title.Alignment = taCenter
             Title.Caption = 'CLIENTE'
             Title.Font.Style = [fsBold]
-            Width = 300
-            Font.Name = 'Calibri'
-          end
-          item
-            FieldName = 'Exportador_Nome'
-            Title.Alignment = taCenter
-            Title.Caption = 'FORNECEDOR'
-            Title.Font.Style = [fsBold]
-            Width = 300
+            Width = 557
             Font.Name = 'Calibri'
           end>
       end
@@ -133,7 +126,7 @@ object fComexPO: TfComexPO
         Left = 132
         Top = 21
         Width = 616
-        Height = 555
+        Height = 530
         Hint = ''
         Enabled = False
         ShowHint = True
@@ -193,7 +186,7 @@ object fComexPO: TfComexPO
         end
         object cRequis: TUniDBEdit
           Left = 12
-          Top = 254
+          Top = 227
           Width = 592
           Height = 25
           Hint = ''
@@ -203,7 +196,7 @@ object fComexPO: TfComexPO
           ParentFont = False
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
-          TabOrder = 9
+          TabOrder = 8
           ClearButton = True
           FieldLabel = 'Requisitante'
           FieldLabelSeparator = ' '
@@ -212,7 +205,7 @@ object fComexPO: TfComexPO
         end
         object DBMemo1: TUniDBMemo
           Left = 12
-          Top = 443
+          Top = 416
           Width = 592
           Height = 72
           Hint = ''
@@ -223,7 +216,7 @@ object fComexPO: TfComexPO
           ParentFont = False
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
-          TabOrder = 17
+          TabOrder = 16
           ClearButton = True
           FieldLabel = 'Observa'#231#227'o'
           FieldLabelSeparator = ' '
@@ -250,35 +243,9 @@ object fComexPO: TfComexPO
           FieldLabel = 'Data'
           FieldLabelSeparator = ' '
         end
-        object cExportador: TUniDBLookupComboBox
-          Left = 12
-          Top = 200
-          Width = 592
-          Height = 25
-          Hint = ''
-          ShowHint = True
-          ListField = 'Codigo; Nome'
-          ListSource = dsExportadores
-          KeyField = 'Codigo'
-          ListFieldIndex = 0
-          BorderStyle = ubsInset
-          ClearButton = True
-          DataField = 'Exportador'
-          DataSource = dsPO
-          ParentFont = False
-          Font.Name = 'MS Sans Serif'
-          Font.Style = [fsBold]
-          AnyMatch = True
-          TabOrder = 7
-          Color = clWindow
-          FieldLabel = 'Exportador'
-          FieldLabelSeparator = ' '
-          ForceSelection = True
-          Style = csDropDown
-        end
         object cCondCambio: TUniDBLookupComboBox
           Left = 12
-          Top = 308
+          Top = 281
           Width = 592
           Height = 25
           Hint = ''
@@ -295,7 +262,7 @@ object fComexPO: TfComexPO
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           AnyMatch = True
-          TabOrder = 11
+          TabOrder = 10
           Color = clWindow
           FieldLabel = 'Condi'#231#227'o C'#226'mbial'
           FieldLabelSeparator = ' '
@@ -304,7 +271,7 @@ object fComexPO: TfComexPO
         end
         object cLocalEmb: TUniDBComboBox
           Left = 12
-          Top = 362
+          Top = 335
           Width = 592
           Height = 25
           Hint = ''
@@ -316,7 +283,7 @@ object fComexPO: TfComexPO
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           Sorted = True
-          TabOrder = 13
+          TabOrder = 12
           FieldLabel = 'Local de Embarque'
           FieldLabelSeparator = ' '
           ClearButton = True
@@ -324,7 +291,7 @@ object fComexPO: TfComexPO
         end
         object cLocalEnt: TUniDBComboBox
           Left = 12
-          Top = 389
+          Top = 362
           Width = 592
           Height = 25
           Hint = ''
@@ -336,7 +303,7 @@ object fComexPO: TfComexPO
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           Sorted = True
-          TabOrder = 14
+          TabOrder = 13
           FieldLabel = 'Local de Entrega'
           FieldLabelSeparator = ' '
           ClearButton = True
@@ -344,7 +311,7 @@ object fComexPO: TfComexPO
         end
         object cMoeda: TUniDBLookupComboBox
           Left = 12
-          Top = 416
+          Top = 389
           Width = 592
           Height = 25
           Hint = ''
@@ -361,7 +328,7 @@ object fComexPO: TfComexPO
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           AnyMatch = True
-          TabOrder = 15
+          TabOrder = 14
           Color = clWindow
           FieldLabel = 'Moeda'
           FieldLabelSeparator = ' '
@@ -370,7 +337,7 @@ object fComexPO: TfComexPO
         end
         object cPais: TUniDBLookupComboBox
           Left = 12
-          Top = 227
+          Top = 200
           Width = 592
           Height = 25
           Hint = ''
@@ -387,7 +354,7 @@ object fComexPO: TfComexPO
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           AnyMatch = True
-          TabOrder = 8
+          TabOrder = 7
           Color = clWindow
           FieldLabel = 'Pa'#237's de Origem'
           FieldLabelSeparator = ' '
@@ -450,7 +417,7 @@ object fComexPO: TfComexPO
         end
         object cVia: TUniDBLookupComboBox
           Left = 12
-          Top = 335
+          Top = 308
           Width = 592
           Height = 25
           Hint = ''
@@ -467,7 +434,7 @@ object fComexPO: TfComexPO
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           AnyMatch = True
-          TabOrder = 12
+          TabOrder = 11
           Color = clWindow
           FieldLabel = 'Via de Transporte'
           FieldLabelSeparator = ' '
@@ -476,7 +443,7 @@ object fComexPO: TfComexPO
         end
         object cTipo_Mercadoria: TUniDBLookupComboBox
           Left = 12
-          Top = 281
+          Top = 254
           Width = 592
           Height = 25
           Hint = ''
@@ -493,7 +460,7 @@ object fComexPO: TfComexPO
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
           AnyMatch = True
-          TabOrder = 10
+          TabOrder = 9
           Color = clWindow
           FieldLabel = 'Tipo Mercadoria'
           FieldLabelSeparator = ' '
@@ -502,7 +469,7 @@ object fComexPO: TfComexPO
         end
         object cTotal: TUniFormattedNumberEdit
           Left = 12
-          Top = 517
+          Top = 490
           Width = 228
           Height = 25
           Hint = ''
@@ -512,7 +479,7 @@ object fComexPO: TfComexPO
           ParentFont = False
           Font.Name = 'MS Sans Serif'
           Font.Style = [fsBold]
-          TabOrder = 16
+          TabOrder = 15
           TabStop = False
           Color = 16762566
           ReadOnly = True
@@ -583,7 +550,7 @@ object fComexPO: TfComexPO
       object UniPanel1: TUniPanel
         Left = 36
         Top = 19
-        Width = 813
+        Width = 805
         Height = 590
         Hint = ''
         ShowHint = True
@@ -604,9 +571,9 @@ object fComexPO: TfComexPO
         object Grade2: TUniDBGrid
           AlignWithMargins = True
           Left = 3
-          Top = 199
-          Width = 807
-          Height = 316
+          Top = 212
+          Width = 799
+          Height = 334
           Hint = ''
           ShowHint = True
           TitleFont.Color = clBlue
@@ -655,7 +622,7 @@ object fComexPO: TfComexPO
               Title.Alignment = taCenter
               Title.Caption = 'Descri'#231#227'o'
               Title.Font.Style = [fsBold]
-              Width = 346
+              Width = 313
               Font.Name = 'Calibri'
               Font.Style = [fsBold]
               ForceStringFormat = True
@@ -671,6 +638,7 @@ object fComexPO: TfComexPO
               Width = 60
               Font.Name = 'Calibri'
               Font.Style = [fsBold]
+              Alignment = taCenter
               ReadOnly = True
             end
             item
@@ -682,16 +650,18 @@ object fComexPO: TfComexPO
               Font.Name = 'Calibri'
               Font.Style = [fsBold]
               ReadOnly = True
+              DisplayFormat = ',##0.000'
             end
             item
               FieldName = 'Valor_Unitario'
               Title.Alignment = taCenter
-              Title.Caption = 'Valor'
+              Title.Caption = 'Unit'#225'rio'
               Title.Font.Style = [fsBold]
               Width = 89
               Font.Name = 'Calibri'
               Font.Style = [fsBold]
               ReadOnly = True
+              DisplayFormat = ',##0.0000'
             end
             item
               FieldName = 'Total'
@@ -702,13 +672,14 @@ object fComexPO: TfComexPO
               Font.Name = 'Calibri'
               Font.Style = [fsBold]
               ReadOnly = True
+              DisplayFormat = ',##0.00'
             end>
         end
         object pFichaItem: TUniContainerPanel
           Left = 0
           Top = 0
-          Width = 813
-          Height = 196
+          Width = 805
+          Height = 209
           Hint = ''
           Enabled = False
           ShowHint = True
@@ -717,8 +688,8 @@ object fComexPO: TfComexPO
           TabOrder = 2
           object cQtde: TUniDBEdit
             Left = 10
-            Top = 118
-            Width = 228
+            Top = 145
+            Width = 300
             Height = 25
             Hint = ''
             ShowHint = True
@@ -732,15 +703,15 @@ object fComexPO: TfComexPO
             TabOrder = 4
             ClearButton = True
             FieldLabel = 'Quantidade'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 90
             FieldLabelSeparator = ' '
             SelectOnFocus = True
             BorderStyle = ubsInset
           end
           object cValor: TUniDBEdit
             Left = 10
-            Top = 145
-            Width = 228
+            Top = 172
+            Width = 300
             Height = 25
             Hint = ''
             ShowHint = True
@@ -754,14 +725,14 @@ object fComexPO: TfComexPO
             TabOrder = 5
             ClearButton = True
             FieldLabel = 'Valor Unit'#225'rio'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 90
             FieldLabelSeparator = ' '
             SelectOnFocus = True
             BorderStyle = ubsInset
           end
           object cProduto: TUniDBLookupComboBox
             Left = 10
-            Top = 64
+            Top = 91
             Width = 783
             Height = 25
             Hint = ''
@@ -781,14 +752,14 @@ object fComexPO: TfComexPO
             TabOrder = 1
             Color = clWindow
             FieldLabel = 'Produto'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 90
             ForceSelection = True
             NormalizeString = True
             Style = csDropDown
           end
           object cQuantidade_Unidade: TUniDBEdit
             Left = 10
-            Top = 91
+            Top = 118
             Width = 228
             Height = 25
             Hint = ''
@@ -806,13 +777,13 @@ object fComexPO: TfComexPO
             ReadOnly = True
             ClearButton = True
             FieldLabel = 'Qtde.p/Unidade'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 90
             FieldLabelSeparator = ' '
             BorderStyle = ubsInset
           end
           object cQuantidade_Volumes: TUniDBEdit
             Left = 243
-            Top = 91
+            Top = 118
             Width = 228
             Height = 25
             Hint = ''
@@ -853,14 +824,14 @@ object fComexPO: TfComexPO
             Color = 16762566
             ReadOnly = True
             FieldLabel = 'PO N'#186
-            FieldLabelWidth = 80
+            FieldLabelWidth = 90
             FieldLabelSeparator = ' '
             BorderStyle = ubsInset
           end
           object cFabricante: TUniDBLookupComboBox
             Left = 10
             Top = 37
-            Width = 783
+            Width = 592
             Height = 25
             Hint = ''
             ShowHint = True
@@ -879,193 +850,146 @@ object fComexPO: TfComexPO
             TabOrder = 7
             Color = clWindow
             FieldLabel = 'Fabricante'
-            FieldLabelWidth = 80
+            FieldLabelWidth = 90
             ForceSelection = True
             NormalizeString = True
             Style = csDropDown
           end
+          object cExportador: TUniDBLookupComboBox
+            Left = 10
+            Top = 64
+            Width = 592
+            Height = 25
+            Hint = ''
+            ShowHint = True
+            ListField = 'Codigo; Nome'
+            ListSource = dsExportadores
+            KeyField = 'Codigo'
+            ListFieldIndex = 0
+            BorderStyle = ubsInset
+            ClearButton = True
+            DataField = 'Exportador'
+            DataSource = dsPOItens
+            ParentFont = False
+            Font.Name = 'MS Sans Serif'
+            Font.Style = [fsBold]
+            AnyMatch = True
+            TabOrder = 8
+            Color = clWindow
+            FieldLabel = 'Exportador'
+            FieldLabelWidth = 90
+            FieldLabelSeparator = ' '
+            ForceSelection = True
+            Style = csDropDown
+          end
         end
-        object UniContainerPanel2: TUniContainerPanel
-          Left = 0
-          Top = 518
-          Width = 813
-          Height = 72
+        object uComexDUIMP: TUniPanel
+          AlignWithMargins = True
+          Left = 3
+          Top = 552
+          Width = 799
+          Height = 35
           Hint = ''
           ShowHint = True
-          ParentColor = False
           Align = alBottom
           TabOrder = 3
-          object UniContainerPanel1: TUniContainerPanel
-            Left = 0
-            Top = 0
-            Width = 813
-            Height = 31
+          BorderStyle = ubsInset
+          Caption = ''
+          object Navegaitens: TUniDBNavigator
+            Left = 1
+            Top = 1
+            Width = 160
+            Height = 33
+            Cursor = crHandPoint
             Hint = ''
             ShowHint = True
-            ParentColor = False
-            Align = alClient
-            TabOrder = 1
-            object cItensValor: TUniFormattedNumberEdit
-              AlignWithMargins = True
-              Left = 454
-              Top = 3
-              Width = 200
-              Height = 25
-              Hint = ''
-              ShowHint = True
-              BorderStyle = ubsInset
-              Alignment = taRightJustify
-              ParentFont = False
-              Font.Height = -13
-              Font.Name = 'MS Sans Serif'
-              Font.Style = [fsBold]
-              Align = alRight
-              TabOrder = 1
-              TabStop = False
-              ReadOnly = True
-              ClientEvents.Enabled = False
-              FieldLabel = 'Valor Total'
-              FieldLabelWidth = 60
-              FieldLabelSeparator = ' '
-              DecimalSeparator = ','
-              ThousandSeparator = '.'
-            end
-            object cItensQtde: TUniFormattedNumberEdit
-              AlignWithMargins = True
-              Left = 660
-              Top = 3
-              Width = 143
-              Height = 25
-              Hint = ''
-              Margins.Right = 10
-              ShowHint = True
-              BorderStyle = ubsInset
-              Alignment = taRightJustify
-              ParentFont = False
-              Font.Height = -13
-              Font.Name = 'MS Sans Serif'
-              Font.Style = [fsBold]
-              Align = alRight
-              TabOrder = 2
-              TabStop = False
-              ReadOnly = True
-              ClientEvents.Enabled = False
-              FieldLabel = 'Itens'
-              FieldLabelWidth = 60
-              FieldLabelSeparator = ' '
-              DecimalPrecision = 0
-              DecimalSeparator = ','
-              ThousandSeparator = '.'
-            end
+            ParentShowHint = False
+            DataSource = dsPOItens
+            VisibleButtons = [nbFirst, nbPrior, nbNext, nbLast]
+            ConfirmDelete = False
+            IconSet = icsFontAwesome
+            Align = alLeft
+            TabOrder = 0
           end
-          object uComexDUIMP: TUniPanel
-            AlignWithMargins = True
-            Left = 3
-            Top = 34
-            Width = 807
-            Height = 35
-            Hint = ''
+          object bAddItem: TUniSpeedButton
+            Left = 161
+            Top = 1
+            Width = 41
+            Height = 33
+            Hint = 'Adicionar novo registro.'
             ShowHint = True
-            Align = alBottom
-            TabOrder = 2
-            BorderStyle = ubsInset
             Caption = ''
-            object Navegaitens: TUniDBNavigator
-              Left = 1
-              Top = 1
-              Width = 160
-              Height = 33
-              Cursor = crHandPoint
-              Hint = ''
-              ShowHint = True
-              ParentShowHint = False
-              DataSource = dsPOItens
-              VisibleButtons = [nbFirst, nbPrior, nbNext, nbLast]
-              ConfirmDelete = False
-              IconSet = icsFontAwesome
-              Align = alLeft
-              TabOrder = 0
-            end
-            object bAddItem: TUniSpeedButton
-              Left = 161
-              Top = 1
-              Width = 41
-              Height = 33
-              Hint = 'Adicionar novo registro.'
-              ShowHint = True
-              Caption = ''
-              Align = alLeft
-              ParentColor = False
-              IconAlign = iaCenter
-              Images = UniMainModule.imgBotoes
-              ImageIndex = 0
-              TabOrder = 2
-              OnClick = bAddItemClick
-            end
-            object bEditItem: TUniSpeedButton
-              Left = 202
-              Top = 1
-              Width = 41
-              Height = 33
-              Hint = 'Editar registro corrente.'
-              ShowHint = True
-              Caption = ''
-              Align = alLeft
-              ParentColor = False
-              IconAlign = iaCenter
-              Images = UniMainModule.imgBotoes
-              ImageIndex = 1
-              TabOrder = 3
-              OnClick = bEditItemClick
-            end
-            object bExcItem: TUniSpeedButton
-              Left = 243
-              Top = 1
-              Width = 41
-              Height = 33
-              Hint = 'Excluir reegistro corrente.'
-              ShowHint = True
-              Caption = ''
-              Align = alLeft
-              ParentColor = False
-              IconAlign = iaCenter
-              Images = UniMainModule.imgBotoes
-              ImageIndex = 2
-              TabOrder = 4
-              OnClick = bExcItemClick
-            end
-            object bCancItem: TUniSpeedButton
-              Left = 325
-              Top = 1
-              Width = 41
-              Height = 33
-              Hint = 'Cancelar modifica'#231#245'es feitas no registro corrente.'
-              ShowHint = True
-              Caption = ''
-              Align = alLeft
-              ParentColor = False
-              IconAlign = iaCenter
-              Images = UniMainModule.imgBotoes
-              ImageIndex = 3
-              TabOrder = 5
-              OnClick = bCancItemClick
-            end
-            object bSalvarItem: TUniSpeedButton
-              Left = 284
-              Top = 1
-              Width = 41
-              Height = 33
-              Hint = 'Salva o registro corrente.'
-              ShowHint = True
-              Caption = ''
-              Align = alLeft
-              ParentColor = False
-              IconAlign = iaCenter
-              Images = UniMainModule.imgBotoes
-              ImageIndex = 4
-              TabOrder = 6
-              OnClick = bSalvarItemClick
-            end
+            Align = alLeft
+            ParentColor = False
+            IconAlign = iaCenter
+            Images = UniMainModule.imgBotoes
+            ImageIndex = 0
+            TabOrder = 2
+            OnClick = bAddItemClick
+          end
+          object bEditItem: TUniSpeedButton
+            Left = 202
+            Top = 1
+            Width = 41
+            Height = 33
+            Hint = 'Editar registro corrente.'
+            ShowHint = True
+            Caption = ''
+            Align = alLeft
+            ParentColor = False
+            IconAlign = iaCenter
+            Images = UniMainModule.imgBotoes
+            ImageIndex = 1
+            TabOrder = 3
+            OnClick = bEditItemClick
+          end
+          object bExcItem: TUniSpeedButton
+            Left = 243
+            Top = 1
+            Width = 41
+            Height = 33
+            Hint = 'Excluir reegistro corrente.'
+            ShowHint = True
+            Caption = ''
+            Align = alLeft
+            ParentColor = False
+            IconAlign = iaCenter
+            Images = UniMainModule.imgBotoes
+            ImageIndex = 2
+            TabOrder = 4
+            OnClick = bExcItemClick
+          end
+          object bCancItem: TUniSpeedButton
+            Left = 325
+            Top = 1
+            Width = 41
+            Height = 33
+            Hint = 'Cancelar modifica'#231#245'es feitas no registro corrente.'
+            ShowHint = True
+            Caption = ''
+            Align = alLeft
+            ParentColor = False
+            IconAlign = iaCenter
+            Images = UniMainModule.imgBotoes
+            ImageIndex = 3
+            TabOrder = 5
+            OnClick = bCancItemClick
+          end
+          object bSalvarItem: TUniSpeedButton
+            Left = 284
+            Top = 1
+            Width = 41
+            Height = 33
+            Hint = 'Salva o registro corrente.'
+            ShowHint = True
+            Caption = ''
+            Align = alLeft
+            ParentColor = False
+            IconAlign = iaCenter
+            Images = UniMainModule.imgBotoes
+            ImageIndex = 4
+            TabOrder = 6
+            OnClick = bSalvarItemClick
           end
         end
       end
@@ -1176,7 +1100,7 @@ object fComexPO: TfComexPO
       OnClick = bSalvarClick
     end
     object bFechar: TUniSpeedButton
-      Left = 472
+      Left = 447
       Top = 0
       Width = 41
       Height = 35
@@ -1190,17 +1114,6 @@ object fComexPO: TfComexPO
       TabOrder = 7
       OnClick = bFecharClick
     end
-    object bImprimir: TUniButton
-      Left = 406
-      Top = 0
-      Width = 66
-      Height = 35
-      Hint = ''
-      Caption = 'Im&primir'
-      Align = alLeft
-      TabOrder = 8
-      OnClick = bImprimirClick
-    end
     object bArq: TUniButton
       Left = 365
       Top = 0
@@ -1211,12 +1124,29 @@ object fComexPO: TfComexPO
       ParentShowHint = False
       Caption = ''
       Align = alLeft
-      TabOrder = 9
+      TabOrder = 8
       ScaleButton = False
       Images = UniMainModule.imgBotoes
       ImageIndex = 9
       IconAlign = iaCenter
       OnClick = bArqClick
+    end
+    object bImprimir: TUniButton
+      Left = 406
+      Top = 0
+      Width = 41
+      Height = 35
+      Hint = 'Imprimir simula'#231#227'o'
+      ShowHint = True
+      ParentShowHint = False
+      Caption = ''
+      Align = alLeft
+      TabOrder = 9
+      ScaleButton = False
+      Images = UniMainModule.imgBotoes
+      ImageIndex = 28
+      IconAlign = iaCenter
+      OnClick = bImprimirClick
     end
   end
   object tTemp: TFDQuery
@@ -1260,10 +1190,6 @@ object fComexPO: TfComexPO
       FieldName = 'Processo'
       Origin = 'Processo'
       Size = 15
-    end
-    object POExportador: TSmallintField
-      FieldName = 'Exportador'
-      Origin = 'Exportador'
     end
     object PORequisitante: TStringField
       FieldName = 'Requisitante'
@@ -1326,16 +1252,6 @@ object fComexPO: TfComexPO
       FieldName = 'Tipo_Mercadoria'
       Origin = 'Tipo_Mercadoria'
     end
-    object POExportador_Nome: TStringField
-      FieldKind = fkLookup
-      FieldName = 'Exportador_Nome'
-      LookupDataSet = Exportadores
-      LookupKeyFields = 'Codigo'
-      LookupResultField = 'Nome'
-      KeyFields = 'Exportador'
-      Size = 60
-      Lookup = True
-    end
     object POCliente_Nome: TStringField
       FieldKind = fkLookup
       FieldName = 'Cliente_Nome'
@@ -1389,7 +1305,6 @@ object fComexPO: TfComexPO
     Top = 394
   end
   object Exportadores: TFDQuery
-    Active = True
     Connection = UniMainModule.Conecta
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
     UpdateOptions.AutoCommitUpdates = True
@@ -1404,7 +1319,6 @@ object fComexPO: TfComexPO
     Top = 607
   end
   object Clientes: TFDQuery
-    Active = True
     Connection = UniMainModule.Conecta
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
     UpdateOptions.AutoCommitUpdates = True
@@ -1618,6 +1532,7 @@ object fComexPO: TfComexPO
     end
     object POItensNCM: TStringField
       FieldName = 'NCM'
+      EditMask = '0000.00.00;0'
       Size = 8
     end
     object POItensFabricante: TSmallintField
@@ -1647,6 +1562,10 @@ object fComexPO: TfComexPO
       FieldKind = fkCalculated
       FieldName = 'Total'
       Calculated = True
+    end
+    object POItensExportador: TSmallintField
+      FieldName = 'Exportador'
+      Origin = 'Exportador'
     end
   end
   object dsPOItens: TDataSource

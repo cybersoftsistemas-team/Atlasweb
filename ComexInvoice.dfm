@@ -1945,7 +1945,6 @@ object fComexInvoice: TfComexInvoice
     Top = 518
   end
   object Invoice: TFDQuery
-    Active = True
     Connection = UniMainModule.Conecta
     FormatOptions.AssignedValues = [fvDataSnapCompatibility, fvFmtDisplayNumeric, fvFmtEditNumeric, fvCheckPrecision]
     FormatOptions.FmtDisplayNumeric = ',##0.00'
@@ -2481,7 +2480,6 @@ object fComexInvoice: TfComexInvoice
     Top = 200
   end
   object Produtos: TFDQuery
-    Active = True
     Connection = UniMainModule.Conecta
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
     UpdateOptions.AutoCommitUpdates = True
@@ -2527,20 +2525,6 @@ object fComexInvoice: TfComexInvoice
     Left = 262
     Top = 200
   end
-  object MetodoValoracao: TFDQuery
-    Connection = UniMainModule.Conecta
-    UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
-    UpdateOptions.AutoCommitUpdates = True
-    SQL.Strings = (
-      'SELECT * FROM MetodoValoracao')
-    Left = 262
-    Top = 253
-  end
-  object dsMetodoValoracao: TDataSource
-    DataSet = MetodoValoracao
-    Left = 262
-    Top = 306
-  end
   object Processos: TFDQuery
     Connection = UniMainModule.Conecta
     UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
@@ -2568,20 +2552,6 @@ object fComexInvoice: TfComexInvoice
     DataSet = PO
     Left = 262
     Top = 518
-  end
-  object genciaFinanciadora: TFDQuery
-    Connection = UniMainModule.Conecta
-    UpdateOptions.AssignedValues = [uvEUpdate, uvAutoCommitUpdates]
-    UpdateOptions.AutoCommitUpdates = True
-    SQL.Strings = (
-      'SELECT * FROM genciaFinanciadora')
-    Left = 262
-    Top = 571
-  end
-  object dsgenciaFinanciadora: TDataSource
-    DataSet = genciaFinanciadora
-    Left = 262
-    Top = 624
   end
   object MotivoCambial: TFDQuery
     Connection = UniMainModule.Conecta
@@ -2664,7 +2634,6 @@ object fComexInvoice: TfComexInvoice
     Top = 518
   end
   object Itens: TFDQuery
-    Active = True
     MasterSource = dsInvoice
     MasterFields = 'Registro'
     DetailFields = 'Empresa;Invoice'

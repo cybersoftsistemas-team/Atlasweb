@@ -133,7 +133,7 @@ object fCadDestinatarios: TfCadDestinatarios
     Height = 966
     Hint = ''
     BodyRTL = False
-    ActivePage = UniTabSheet1
+    ActivePage = UniTabSheet3
     Align = alClient
     TabOrder = 1
     ScreenMask.Message = 'AGUARDE. . .'
@@ -147,9 +147,10 @@ object fCadDestinatarios: TfCadDestinatarios
       ScreenMask.Message = 'Aguarde por favor. . .'
       ScreenMask.Target = aLista
       object pBarraPesq: TUniPanel
-        Left = 0
-        Top = 0
-        Width = 1394
+        AlignWithMargins = True
+        Left = 3
+        Top = 3
+        Width = 1388
         Height = 27
         Hint = ''
         Align = alTop
@@ -170,11 +171,18 @@ object fCadDestinatarios: TfCadDestinatarios
           BorderStyle = ubsInset
           Text = ''
           ParentFont = False
-          Font.Color = cl3DDkShadow
           Align = alLeft
           TabOrder = 1
-          EmptyText = 'Pesquisar'
+          EmptyText = 'Pesquisa'
+          ClientEvents.ExtEvents.Strings = (
+            
+              'afterrender=function afterrender(sender, eOpts)'#13#10'{'#13#10'    sender.i' +
+              'nputEl.dom.setAttribute('#39'autocomplete'#39', '#39'off'#39');'#13#10'    sender.inpu' +
+              'tEl.dom.setAttribute('#39'name'#39', '#39'atlas_pesquisa_destinatarios'#39');'#13#10#13 +
+              #10'    Ext.defer(function() {'#13#10'        sender.setValue('#39#39');'#13#10'    }' +
+              ', 500);'#13#10'}')
           ClearButton = True
+          FieldLabelSeparator = ' '
           OnKeyDown = cPesquisaKeyDown
         end
         object bPesquisa: TUniSpeedButton
@@ -195,9 +203,9 @@ object fCadDestinatarios: TfCadDestinatarios
       end
       object Grade: TUniDBGrid
         Left = 0
-        Top = 27
+        Top = 33
         Width = 1394
-        Height = 911
+        Height = 905
         Hint = ''
         HeaderTitleAlign = taCenter
         TitleFont.Height = -13
@@ -478,6 +486,7 @@ object fCadDestinatarios: TfCadDestinatarios
             DataSource = dsDestinatarios
             ParentFont = False
             Font.Style = [fsBold]
+            AnyMatch = True
             TabOrder = 9
             Color = clWindow
             FieldLabel = 'Munic'#237'pio'

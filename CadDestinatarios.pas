@@ -375,7 +375,7 @@ begin
            try
                LigaBotoes(false);
                Append;
-               cCodigo.setfocus;
+//               cCodigo.setfocus;
            except
                Showmessage('N„o pode adicionar um novo registro!');
            end;
@@ -406,7 +406,7 @@ begin
           try
               LigaBotoes(false);
               Destinatarios.Edit;
-              cCodigo.setfocus;
+//              cCodigo.setfocus;
           except
               Showmessage('N„o pode editar o registro corrente!');
           end;
@@ -419,7 +419,7 @@ begin
            try
                LigaBotoes2(false);
                Edit;
-               cModal.SetFocus;
+//               cModal.SetFocus;
            except
                Showmessage('N„o pode editar o registro corrente!');
            end;
@@ -507,7 +507,6 @@ begin
            if not Obriga(cNome, 'Nome') then abort;
            if not Obriga(cPais, 'Pais') then abort;
            if not Obriga(cIndicadorIE, 'Indicador_IE') then abort;
-           if not Obriga(cDesoneracao, 'Desoneracao') then abort;
 
            if FieldByName('Pais').Value = '1058' then begin
               if not Obriga(cEstado, 'Estado') then abort;
@@ -597,23 +596,29 @@ end;
 
 procedure TfCadDestinatarios.LigaBotoes(Estado: boolean);
 begin
-     Navega.Enabled        := Estado;
-     bEditar.Enabled       := Estado;
-     bExcluir.Enabled      := Estado;
-     bAdicionar.Enabled    := Estado;
-     bCancelar.Enabled     := not Estado;
-     bSalvar.Enabled       := not Estado;
-     pFicha1.Enabled       := not Estado;
-     pFicha2.Enabled       := not Estado;
-     pFicha3.Enabled       := not Estado;
-     pFicha4.Enabled       := not Estado;
-     pFicha5.Enabled       := not Estado;
-     pFicha6.Enabled       := not Estado;
-     pFicha7.Enabled       := not Estado;
-     pFicha10.Enabled      := not Estado;
-     pFicha11.Enabled      := not Estado;
-     pFicha12.Enabled      := not Estado;
-     Pasta.ActivePageIndex := 1;
+     Navega.Enabled     := Estado;
+     bEditar.Enabled    := Estado;
+     bExcluir.Enabled   := Estado;
+     bAdicionar.Enabled := Estado;
+     bCancelar.Enabled  := not Estado;
+     bSalvar.Enabled    := not Estado;
+     pFicha1.Enabled    := not Estado;
+     pFicha2.Enabled    := not Estado;
+     pFicha3.Enabled    := not Estado;
+     pFicha4.Enabled    := not Estado;
+     pFicha5.Enabled    := not Estado;
+     pFicha6.Enabled    := not Estado;
+     pFicha7.Enabled    := not Estado;
+     pFicha10.Enabled   := not Estado;
+     pFicha11.Enabled   := not Estado;
+     pFicha12.Enabled   := not Estado;
+
+     if not Estado then begin
+        if Pasta.ActivePageIndex = 0 then begin
+           Pasta.ActivePageIndex := 1;
+           cCodigo.SetFocus;
+        end;
+     end;
 end;
 
 procedure TfCadDestinatarios.UniDBFormattedNumberEdit2ChangeValue(Sender: TObject);
@@ -634,7 +639,6 @@ procedure TfCadDestinatarios.UniframeCreate(Sender: TObject);
 begin
       // Alinhando todas as fichas de dados ao centro do form.
       AlinharPanels(self, Pasta.Width);
-
       LigaBotoes(true);
       LigaBotoes2(true);
       Pasta.ActivePageIndex := 0;
@@ -684,24 +688,12 @@ begin
            sql.add('select Codigo, Descricao from TipoProduto');
            open;
       end;
-      with IndicadorIE do begin 
+      with IndicadorIE do begin
            sql.clear;
            sql.add('select Codigo, Descricao from IndicadorIE');
            open;
       end;
-      with Municipios do begin
-           sql.clear;
-           sql.add('select Codigo, UF, Nome from Municipios where UF = :pUF order by Nome');
-           ParamByName('pUF').AsString := Destinatarios.FieldByName('Estado').AsString;
-           open;
-      end;
-      {
-      with Regioes do begin 
-           sql.clear;
-           sql.add('select * from Regioes');
-           open;
-      end;     
-      }
+      cPesquisa.Clear;
 end;
 
 procedure TfCadDestinatarios.UniframeDestroy(Sender: TObject);
@@ -738,7 +730,12 @@ procedure TfCadDestinatarios.cEstadoChangeValue(Sender: TObject);
 begin
       with Municipios do begin
            sql.clear;
-           sql.add('select Codigo, UF, Nome from Municipios where UF = :pUF order by Nome');
+           sql.add('select Codigo');
+           sql.add('      ,UF');
+           sql.add('      ,Nome = translate(Nome collate Latin1_General_100_BIN2, N''¡¿¬√ƒ…» ÀÕÃŒœ”“‘’÷⁄Ÿ€‹«·‡‚„‰ÈËÍÎÌÏÓÔÛÚÙıˆ˙˘˚¸Á'', N''AAAAAEEEEIIIIOOOOOUUUUCaaaaaeeeeiiiiooooouuuuc'')');
+           sql.add('from Municipios');
+           sql.add('where UF = :pUF');
+           sql.add('order by Nome');
            ParamByName('pUF').AsString := Destinatarios.FieldByName('Estado').AsString;
            open;
       end;

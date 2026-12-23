@@ -2,11 +2,10 @@ unit Main;
 
 interface
 
-uses
-  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms, uniGUITypes, uniGUIAbstractClasses, uniGUIClasses, uniGUIRegClasses, uniGUIForm, uniGUIBaseClasses, uniPanel, uniPageControl,
-  uniGUIFrame, Vcl.Imaging.pngimage, uniImage, Vcl.Imaging.jpeg, uniImageList, uniTreeView, uniTreeMenu, uniMainMenu, Vcl.Menus, uniLabel, uniScrollBox, uniEdit, Funcoes, FireDAC.Stan.Intf, FireDAC.Stan.Option,
-  FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet, FireDAC.Comp.Client, System.Generics.Collections,
-  uniSweetAlert, uniButton, uniBitBtn, uniSpeedButton, Vcl.AppEvnts, uniMemo;
+uses Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms, uniGUITypes, uniGUIAbstractClasses, uniGUIClasses, uniGUIRegClasses, uniGUIForm, uniGUIBaseClasses, uniPanel, uniPageControl,
+     uniGUIFrame, Vcl.Imaging.pngimage, uniImage, Vcl.Imaging.jpeg, uniImageList, uniTreeView, uniTreeMenu, uniMainMenu, Vcl.Menus, uniLabel, uniScrollBox, uniEdit, Funcoes, FireDAC.Stan.Intf, FireDAC.Stan.Option,
+     FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, Data.DB, FireDAC.Comp.DataSet, FireDAC.Comp.Client, System.Generics.Collections,
+     uniSweetAlert, uniButton, uniBitBtn, uniSpeedButton, Vcl.AppEvnts, uniMemo, MaskUtils;
 
 type
   TMainForm = class(TUniForm)
@@ -41,14 +40,13 @@ type
     iLogoAtlas: TUniImage;
     procedure cPesquisaChange(Sender: TObject);
     procedure mnSairClick(Sender: TObject);
-//    procedure mnBackupClick(Sender: TObject);
     procedure bFecharTodosClick(Sender: TObject);
     procedure bMenuClick(Sender: TObject);
     procedure botao_Atalho(Sender: TObject);
     procedure UniFormBeforeShow(Sender: TObject);
     procedure UniFormCreate(Sender: TObject);
-    procedure UniButton1Click(Sender: TObject);
     procedure bFecharClick(Sender: TObject);
+    procedure UniFormShow(Sender: TObject);
   private
     { Private declarations }
     procedure CriaAba(nFrame: TuniFrame; dFrame: string; Fechar: Boolean);
@@ -149,7 +147,9 @@ uses
  ,Estoque_Imobilizado
  ,ComexDUIMP
  ,ComexAPI
- ,Backup;(*uses p/gerador*)
+ ,Backup
+ ,AtlasSeguranca
+ ,CadInfCompl;(*uses p/gerador*)
 
 function MainForm: TMainForm;
 begin
@@ -181,7 +181,6 @@ begin
      end;
 end;
 
-
 procedure TMainForm.CriaAba(nFrame: TuniFrame; dFrame: string; Fechar: Boolean);
 var
     TabSheet: TUniTabSheet;
@@ -198,15 +197,12 @@ begin
               end;
          end;
      end;
+
      TabSheet             := TUniTabSheet.Create(Self);
      TabSheet.PageControl := PagePrincipal;
      TabSheet.Caption     := dFrame;
      TabSheet.Closable    := Fechar;
-//     TabSheet.AlignmentControl := uniAlignmentClient;
-//     TabSheet.AlignmentControl := uniAlignmentServer;
-//     TabSheet.Layout           := 'fit';
-
-     FCurrentFrame := TUniframeClass(nFrame).Create(TabSheet);
+     FCurrentFrame        := TUniframeClass(nFrame).Create(TabSheet);
      with FCurrentFrame do begin
           Parent           := TabSheet;
           AlignWithMargins := false;
@@ -222,52 +218,7 @@ begin
      Refresh;
      PagePrincipal.ActivePage := TabSheet;
 end;
-{
-procedure TMainForm.CriaAba(nFrame: TUniFrame; dFrame: string; Fechar: Boolean);
-var
-    TabSheet      : TUniTabSheet;
-    FCurrentFrame : TUniFrame;
-    i             : Integer;
-begin
-     PagePrincipal.Visible := True;
 
-     // Verificando se a tela já está aberta.
-     for i := 0 to PagePrincipal.PageCount - 1 do begin
-         if PagePrincipal.Pages[i].Caption = dFrame then begin
-            PagePrincipal.ActivePageIndex := i;
-            Exit;
-         end;
-     end;
-
-     // Criando a aba.
-     TabSheet                  := TUniTabSheet.Create(Self);
-     TabSheet.PageControl      := PagePrincipal;
-     TabSheet.Caption          := dFrame;
-     TabSheet.Closable         := Fechar;
-     TabSheet.AlignmentControl := uniAlignmentClient;
-     TabSheet.Layout           := 'fit';
-
-     // Criando o frame.
-     FCurrentFrame := TUniFrameClass(nFrame).Create(TabSheet);
-
-     with FCurrentFrame do begin
-          Parent           := TabSheet;
-          AlignWithMargins := False;
-          Margins.Left     := 0;
-          Margins.Right    := 0;
-          Margins.Top      := 0;
-          Margins.Bottom   := 0;
-          Align            := alClient;
-     end;
-
-     // Traduzindo o formulário.
-     if UniMainModule.mIdioma <> 'pt-BR' then begin
-        TTradutor.TraduzirFormulario(FCurrentFrame, UniMainModule.mIdioma);
-     end;
-
-     PagePrincipal.ActivePage := TabSheet;
-end;
-}
 procedure TMainForm.mnSairClick(Sender: TObject);
 begin
      Close;
@@ -305,64 +256,68 @@ begin
         pMenu.Width := 350;
 end;
 
-procedure TMainForm.UniButton1Click(Sender: TObject);
-begin
-     fDUIMP.ShowModal;
-end;
-
 procedure TMainForm.UniFormBeforeShow(Sender: TObject);
 var
-   bAtalho: TuniImage;
-   Atalhos: TFDQuery;
-   mPath  : string;
+   bAtalho : TUniImage;
+   Atalhos : TFDQuery;
+   mPath   : String;
 begin
+     // Identificacao do usuario e da empresa.
+     with UniMainModule do begin
+          lUser.Caption := mUsuarioAtivo;
+          lEmpresa.Caption := FormatMaskText('##.###.###/####-##;0', mEmpresaAtiva)+' - '+mNomeEmpresa;
+     end;
+
      // Carrega os atalhos selecionados.
-     //lVersao.Caption := 'Versão '+VersaoEXE(Application.ExeName);
      mPath   := GetDLLPath+'files\images\icones\';
      Atalhos := TFDQuery.Create(nil);
-     with Atalhos do begin
-          Connection := UniMainModule.Conecta;
-          sql.clear;
-          sql.add('select * from Atalhos where Usuario = :pUsuario');
-          parambyname('pUsuario').asstring := UniMainModule.mUsuarioAtivo;
-          open;
-          first;
-          while not eof do begin
-                bAtalho := TuniImage.Create(self);
-                with bAtalho do begin
-                     Parent           := MainForm.pAtalhos;
-                     visible          := true;
-                     width            := MainForm.pAtalhos.Height;
-                     Caption          := fieldbyname('Titulo').asstring;
-                     Name             := fieldbyname('Form').asstring;
-                     ImageIndex       := 21;
-                     align            := alLeft;
-                     AlignWithMargins := true;
-                     center           := true;
-                     Enabled          := true;
-                     stretch          := true;
-                     Cursor           := crHandPoint;
-                     tag              := fieldbyname('Id').asinteger;
-                     hint             := fieldbyname('Titulo').asstring;
-                     ShowHint         := true;
-                     JSInterface.JSConfig('cls', ['icone-sombra']);
-                     if fileexists(mpath+fieldbyname('Icone').asstring) then begin
-                        Picture.LoadFromFile(mpath+fieldbyname('Icone').asstring);
-                     end else begin
-                        Picture.LoadFromFile(mpath+'Atalho.png');
-                     end;
-                     OnClick := MainForm.Botao_Atalho;
 
-                     // Definição da mascara de abertura dos módulos.
-                     JSInterface.JSConfig('cls', ['icone-sombra']);
-                     ClientEvents.ExtEvents.Values['click'] := '';
-                     ScreenMask.Enabled := True;
-                     ScreenMask.Message := 'Carregando '+fieldbyname('Titulo').asstring+', aguarde...';
-                end;
-                next;
-          end;
+     try
+        with Atalhos do begin
+             Connection := UniMainModule.Conecta;
+             SQL.Clear;
+             SQL.Add('select * from Atalhos');
+             SQL.Add('where Usuario = :pUsuario');
+             ParamByName('pUsuario').AsString := UniMainModule.mUsuarioAtivo;
+             Open;
+             First;
+             while not Eof do begin
+                   bAtalho := TUniImage.Create(Self);
+                   with bAtalho do begin
+                        Parent           := Self.pAtalhos;
+                        Visible          := True;
+                        Width            := Self.pAtalhos.Height;
+                        Caption          := FieldByName('Titulo').AsString;
+                        Name             := FieldByName('Form').AsString;
+                        ImageIndex       := 21;
+                        Align            := alLeft;
+                        AlignWithMargins := True;
+                        Center           := True;
+                        Enabled          := True;
+                        Stretch          := True;
+                        Cursor           := crHandPoint;
+                        Tag              := FieldByName('Id').AsInteger;
+                        Hint             := FieldByName('Titulo').AsString;
+                        ShowHint         := True;
+
+                        JSInterface.JSConfig('cls',['icone-sombra']);
+                        if FileExists(mPath+FieldByName('Icone').AsString) then
+                           Picture.LoadFromFile(mPath+FieldByName('Icone').AsString)
+                        else
+                           if FileExists(mPath+'Atalho.png') then
+                              Picture.LoadFromFile(mPath+'Atalho.png');
+
+                        OnClick := Self.Botao_Atalho;
+                        ClientEvents.ExtEvents.Values['click'] := '';
+                        ScreenMask.Enabled := True;
+                        ScreenMask.Message := 'Carregando '+ FieldByName('Titulo').AsString+', aguarde...';
+                   end;
+                   next;
+             end;
+        end;
+     finally
+        Atalhos.Free;
      end;
-     freeandnil(Atalhos);
 end;
 
 procedure TMainForm.botao_Atalho(Sender: TObject);
@@ -384,51 +339,71 @@ begin
      end;
 end;
 
-procedure TMainForm.CriaMenu(l_menu: TuniMenuItems);
+procedure TMainForm.UniFormShow(Sender: TObject);
+begin
+     with UniMainModule do begin
+          if FileExists(mLogoAtlas)   then iLogoAtlas.Picture.LoadFromFile(mLogoAtlas);
+          if FileExists(mLogoCyber)   then iLogoCyber.Picture.LoadFromFile(mLogoCyber);
+          if FileExists(mFotoUsuario) then iFoto.Picture.LoadFromFile(mFotoUsuario);
+          if FileExists(mLogoEmpresa) then iLogoEmpresa.Picture.LoadFromFile(mLogoEmpresa);
+     end;
+end;
+
+procedure TMainForm.CriaMenu(l_menu: TUniMenuItems);
 var
    MenuItemList: TDictionary<Integer, TUniMenuItem>;
    MenuItem: TUniMenuItem;
-   ParentMenuItem: TUniMenuItem;
+   ParentMenuItem : TUniMenuItem;
 begin
      MenuItemList := TDictionary<Integer, TUniMenuItem>.Create;
-     with Tabmenu do begin
-          sql.clear;
-          sql.add('select * from MenuPrincipal order by id, ParentID');
-          open;
-          first;
-          try
-             // Pega os itens da tabela.
-             while not Eof do begin
-                   // Criar o item do menu.
+     try
+        with TabMenu do begin
+             close;
+             sql.clear;
+             sql.add('select * from MenuPrincipal order by isnull(Ordem, id * 10), id');
+             open;
+
+             // ETAPA 1 - Criar todos os itens do menu.
+             first;
+             while not eof do begin
                    MenuItem         := TUniMenuItem.Create(Self);
                    MenuItem.Caption := FieldByName('Caption').AsString;
                    MenuItem.Tag     := FieldByName('ID').AsInteger;
                    MenuItem.Hint    := FieldByName('Form').AsString;
                    MenuItem.Name    := FieldByName('Nome').AsString;
-                   // Associar um evento, se existir nome do frame informado.
-                   MenuItem.ImageIndex := iif(FieldByName('Icone').isnull, -1, FieldByName('Icone').AsInteger);
 
-                   if (not FieldByName('Form').isnull) and (fieldByName('Nome').AsString <> 'mnSair') then begin
-                      MenuItem.OnClick := MenuClick;
-                   end;
-                   if fieldByName('Nome').asstring = 'mnSair' then begin
-                      MenuItem.OnClick := mnSairClick;
-                   end;
-                   // Encontrar o pai, se houver.
-                   if not FieldByName('ParentID').IsNull then begin
-                      ParentMenuItem := MenuItemList[FieldByName('ParentID').AsInteger];
-                      if Assigned(ParentMenuItem) then
-                         ParentMenuItem.Add(MenuItem);
-                   end else begin
-                      MenuPrincipal.Items.Add(MenuItem);
-                   end;
+                   if FieldByName('Icone').IsNull then
+                      MenuItem.ImageIndex := -1
+                   else
+                      MenuItem.ImageIndex := FieldByName('Icone').AsInteger;
+
+                   // Associar os eventos.
+                   if FieldByName('Nome').AsString = 'mnSair' then
+                      MenuItem.OnClick := mnSairClick
+                   else
+                      if not FieldByName('Form').IsNull then MenuItem.OnClick := MenuClick;
+
                    // Adicionar ao dicionário.
                    MenuItemList.Add(FieldByName('ID').AsInteger, MenuItem);
-                   Next;
+                   next;
              end;
-          finally
-             MenuItemList.Free;
-          end;
+
+             // ETAPA 2 - Montar a hierarquia do menu.
+             first;
+             while not Eof do begin
+                   MenuItem := MenuItemList[FieldByName('ID').AsInteger];
+                   if FieldByName('ParentID').IsNull then begin
+                      MenuPrincipal.Items.Add(MenuItem);
+                   end else begin
+                      if MenuItemList.TryGetValue(FieldByName('ParentID').AsInteger, ParentMenuItem) then begin
+                         ParentMenuItem.Add(MenuItem);
+                      end;
+                   end;
+                   next;
+             end;
+        end;
+     finally
+        MenuItemList.Free;
      end;
 end;
 
@@ -448,75 +423,6 @@ begin
           end;
      end;
 end;
-
-(*
-procedure TMainForm.mnBackupClick(Sender: TObject);
-var
-   Q: TFDQuery;
-   Bancos: TStringList;
-   i: Integer;
-   mBanco,mArquivo,mData,pPasta: string;
-begin
-     Q      := TFDQuery.Create(nil);
-     Bancos := TStringList.Create;
-     pPasta := 'c:\Backup';
-     try
-        Q.Connection := uniMainModule.Conecta;
-
-        // Lista todos os bancos online, exceto tempdb.
-        with Q.SQL do begin
-             Clear;
-             Add('select name');
-             Add('from sys.databases');
-             Add('where state_desc = ''ONLINE''');
-             Add('  and database_id <> 2');
-             Add('  and source_database_id is null');
-             Add('order by name');
-        end;
-
-        Q.Open;
-        while not Q.Eof do begin
-              Bancos.Add(Q.FieldByName('name').AsString);
-              Q.Next;
-        end;
-        Q.Close;
-
-        if not pPasta.EndsWith('\') then pPasta := pPasta + '\';
-        mData := FormatDateTime('yyyymmdd_hhnnss', Now);
-        for i := 0 to Bancos.Count - 1 do begin
-            mBanco   := Bancos[i];
-            mArquivo := pPasta + mBanco + '_' + mData + '.bak';
-
-            try
-               with Q.SQL do begin
-                    Clear;
-                    Add('backup database ' + QuotedStr(mBanco));
-                    Add('to disk = :Arquivo');
-                    Add('with init, checksum, stats = 10');
-               end;
-
-               // Identificadores de banco precisam de colchetes,
-               // não de aspas simples.
-               Q.SQL[0] := 'backup database [' + StringReplace(mBanco, ']', ']]', [rfReplaceAll]) + ']';
-               Q.ParamByName('Arquivo').AsString := mArquivo;
-               //pLog.Add('Iniciando backup: ' + mBanco);
-               alerta.Text := 'Iniciando backup: ' + mBanco;
-               Q.ExecSQL;
-               //pLog.Add('Backup concluído: ' + mArquivo);
-            except
-               on E: Exception do begin
-                  //pLog.Add('ERRO no banco: ' + mBanco);
-                  //pLog.Add(E.Message);
-               end;
-            end;
-        end;
-        //pLog.Add('Processamento finalizado.');
-     finally
-        Bancos.Free;
-        Q.Free;
-     end;
-end;
-*)
 
 initialization
   RegisterAppFormClass(TMainForm);
@@ -597,6 +503,7 @@ initialization
   RegisterClass(TfEstoque_ProcessarEstoque);
   RegisterClass(TfEstoque_Imobilizado);
   RegisterClass(TfBackup);
+  RegisterClass(TfCadInfCompl);
   (*RegisterClass p/gerador*)
 
 

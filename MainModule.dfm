@@ -1,6 +1,6 @@
 object UniMainModule: TUniMainModule
   OnCreate = UniGUIMainModuleCreate
-  Theme = 'neptune'
+  Theme = 'uni_atlas_neptune'
   TouchTheme = 'neptune'
   MonitoredKeys.Keys = <>
   EnableSynchronousOperations = True
@@ -9,11 +9,11 @@ object UniMainModule: TUniMainModule
   ServerMessages.InvalidSessionMessage = 'Sess'#227'o inv'#225'lida ou tempo limite da sess'#227'o excedido.'
   ServerMessages.TerminateMessage = 'Sess'#227'o web terminada.'
   Title = 'ATLAS WEB'
-  Height = 511
-  Width = 663
+  Height = 581
+  Width = 728
   object imgBotoes: TUniNativeImageList
-    Left = 316
-    Top = 20
+    Left = 52
+    Top = 252
     Images = {
       21000000FFFFFF1F060F000000706C75732D636972636C653B66613BFFFFFF1F
       061300000070656E63696C2D7371756172652D6F3B66613BFFFFFF1F060B0000
@@ -208,9 +208,7 @@ object UniMainModule: TUniMainModule
   object AtlasConect: TFDConnection
     Params.Strings = (
       'Database=AtlasWeb'
-      'User_Name=sa'
-      'Password=cybersoft@123'
-      'Server=54.39.196.122'
+      'Server=SERVER-DADOS'
       'ODBCAdvanced=TrustServerCertificate=Yes'
       'DriverID=MSSQL')
     FetchOptions.AssignedValues = [evMode, evRecsSkip, evRecsMax, evRowsetSize, evRecordCountMode, evCursorKind, evAutoFetchAll, evLiveWindowParanoic, evDetailCascade]
@@ -226,59 +224,59 @@ object UniMainModule: TUniMainModule
   end
   object dsTipoCombustivel: TDataSource
     DataSet = TipoCombustivel
-    Left = 123
+    Left = 139
     Top = 134
   end
   object dsTipoVeiculo: TDataSource
     DataSet = TipoVeiculo
-    Left = 233
+    Left = 249
     Top = 134
   end
   object dsEspecieVeiculo: TDataSource
     DataSet = EspecieVeiculo
-    Left = 339
+    Left = 347
     Top = 134
   end
   object dsCondicaoVeiculo: TDataSource
     DataSet = CondicaoVeiculo
-    Left = 433
+    Left = 457
     Top = 134
   end
   object TipoCombustivel: TFDQuery
     Connection = Conecta
     SQL.Strings = (
       'select * from TipoCombustivel')
-    Left = 124
+    Left = 140
     Top = 78
   end
   object TipoVeiculo: TFDQuery
     Connection = Conecta
     SQL.Strings = (
       'select * from TipoVeiculo')
-    Left = 233
+    Left = 249
     Top = 78
   end
   object EspecieVeiculo: TFDQuery
     Connection = Conecta
     SQL.Strings = (
       'select * from EspecieVeiculo')
-    Left = 337
+    Left = 345
     Top = 78
   end
   object CondicaoVeiculo: TFDQuery
     Connection = Conecta
     SQL.Strings = (
       'select * from CondicaoVeiculo')
-    Left = 433
+    Left = 457
     Top = 78
   end
   object Conecta: TFDConnection
     Params.Strings = (
-      'Database=EmpresaBase'
-      'Password=cybersoft@123'
       'Server=54.39.196.122'
-      'User_Name=sa'
       'ODBCAdvanced=TrustServerCertificate=Yes'
+      'Database=EmpresaBase'
+      'User_Name=sa'
+      'Password=cybersoft@123'
       'DriverID=MSSQL')
     FetchOptions.AssignedValues = [evMode, evRecsSkip, evRecsMax, evRowsetSize, evRecordCountMode, evCursorKind, evAutoFetchAll, evLiveWindowParanoic, evDetailCascade]
     FetchOptions.Mode = fmAll
@@ -288,7 +286,7 @@ object UniMainModule: TUniMainModule
     ResourceOptions.AssignedValues = [rvCmdExecMode]
     ResourceOptions.CmdExecMode = amNonBlocking
     LoginPrompt = False
-    Left = 124
+    Left = 140
     Top = 20
   end
   object Log: TFDQuery
@@ -297,7 +295,7 @@ object UniMainModule: TUniMainModule
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT Top 1 * FROM log')
-    Left = 410
-    Top = 20
+    Left = 122
+    Top = 252
   end
 end

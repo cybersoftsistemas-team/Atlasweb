@@ -147,6 +147,10 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
     object aLista: TUniTabSheet
       Hint = ''
       Caption = 'Lista'
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 256
+      ExplicitHeight = 128
       object pBarraPesq: TUniPanel
         Left = 0
         Top = 0
@@ -263,6 +267,10 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
     object tDadosDI: TUniTabSheet
       Hint = ''
       Caption = 'Dados da DUIMP'
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 256
+      ExplicitHeight = 128
       object Label5: TUniLabel
         Left = 8
         Top = 104
@@ -276,7 +284,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         Left = 0
         Top = 0
         Width = 1280
-        Height = 938
+        Height = 936
         Hint = ''
         Align = alClient
         ClientEvents.UniEvents.Strings = (
@@ -284,9 +292,10 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
             'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
             ' '#39'Pasta'#39';'#13#10'}')
         TabOrder = 1
+        ExplicitHeight = 938
         DesignSize = (
           1278
-          936)
+          934)
         ScrollHeight = 497
         object UniPanel1: TUniPanel
           Left = 167
@@ -705,7 +714,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         Left = 0
         Top = 0
         Width = 1280
-        Height = 938
+        Height = 936
         Hint = ''
         Align = alClient
         ClientEvents.UniEvents.Strings = (
@@ -715,7 +724,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         TabOrder = 0
         DesignSize = (
           1278
-          936)
+          934)
         ScrollHeight = 677
         object UniPanel2: TUniPanel
           Left = 269
@@ -1260,6 +1269,10 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
     object UniTabSheet4: TUniTabSheet
       Hint = ''
       Caption = 'Acr'#233'scimos'
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 256
+      ExplicitHeight = 128
       object UniScrollBox5: TUniScrollBox
         Left = 0
         Top = 0
@@ -1274,7 +1287,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         TabOrder = 0
         DesignSize = (
           1278
-          936)
+          934)
         ScrollHeight = 619
         object UniPanel8: TUniPanel
           Left = 340
@@ -1621,6 +1634,10 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
     object UniTabSheet3: TUniTabSheet
       Hint = ''
       Caption = 'Adi'#231#245'es'
+      ExplicitLeft = 0
+      ExplicitTop = 0
+      ExplicitWidth = 256
+      ExplicitHeight = 128
       object UniScrollBox4: TUniScrollBox
         Left = 0
         Top = 0
@@ -1635,7 +1652,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         TabOrder = 0
         DesignSize = (
           1278
-          936)
+          934)
         ScrollHeight = 515
         object UniPanel3: TUniPanel
           Left = 202
@@ -1684,7 +1701,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         Left = 0
         Top = 0
         Width = 1280
-        Height = 938
+        Height = 936
         Hint = ''
         ScrollBars = ssBoth
         Lines.Strings = (
@@ -1700,7 +1717,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         Left = 0
         Top = 0
         Width = 1280
-        Height = 938
+        Height = 936
         Hint = ''
         Align = alClient
         ClientEvents.UniEvents.Strings = (
@@ -1710,7 +1727,7 @@ object fDespRegistroDUIMP: TfDespRegistroDUIMP
         TabOrder = 0
         DesignSize = (
           1278
-          936)
+          934)
         ScrollHeight = 645
         object pFicha: TUniPanel
           Left = 61

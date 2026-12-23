@@ -7,6 +7,7 @@ uses
 
 type
   TUniServerModule = class(TUniGUIServerModule)
+    procedure UniGUIServerModuleBeforeInit(Sender: TObject);
   private
     { Private declarations }
   protected
@@ -32,6 +33,11 @@ end;
 procedure TUniServerModule.FirstInit;
 begin
     InitServerModule(Self);
+end;
+
+procedure TUniServerModule.UniGUIServerModuleBeforeInit(Sender: TObject);
+begin
+     UniPackagesRoot := ExtractFilePath(ParamStr(0)) + 'files\';
 end;
 
 initialization

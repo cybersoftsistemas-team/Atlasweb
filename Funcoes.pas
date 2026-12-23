@@ -6,12 +6,13 @@ uses
     SysUtils, Windows, FireDAC.Comp.Client, Dialogs, MaskUtils, System.Variants, DB, Forms, uniSpeedButton, uniPanel, UniPageControl, System.Classes, CalcExpress, UniGUIClasses,
     uniGUIForm, uniGUIFrame, uniMemo, DBCommon, uniDBLookUpComboBox, uniDBComboBox, uniComboBox, uniDBDateTimePicker, uniDBEdit, uniEdit, uniGuiDialogs, TypInfo, Data.SqlTimSt,
     uniSweetAlert, FireDAC.Stan.Param, uniMainMenu, uniDBNavigator, uniButton, uniScrollBox, System.RegularExpressions, System.Rtti, uniStringGrid, DateUtils, ComObj, uniDBMemo,
-    uniDBRadioGroup, Math, Vcl.Graphics;
+    uniDBRadioGroup, Math, Vcl.Graphics, System.JSON;
 
 
 // Funções de checagens.
 function ChecaCNPJ(Num: string): boolean;
 function ChecaCPF(Num: String): Boolean;
+
 //function CampoVazio(Campo:TObject; msg:string): boolean;
 function CampoVazio(Campo:TComponent; msg:string): boolean;
 function ValidaCampo(Campo:TObject; Valor1, Valor2:Variant; Condicao, msg, Titulo:string): boolean;
@@ -34,6 +35,7 @@ function CalculaPedido(pOper: integer; pTipo: string; gFormula: TuniStringGrid; 
 function CalculaSimulacao(pOper: integer; pTipo: string; gFormula: TuniStringGrid; cLog: tuniMemo; pTabDestino: TFDQuery; pTela: TComponent): boolean;
 function CalculaMacroPed(pForm: TComponent; pFormula, Campo: String): Real;
 function CalculaMacroSim(pForm: TComponent; pFormula, Campo: String; pTabDestino: TFDQuery): Real;
+function MacrosTexto(pTexto, pProcesso: String; pConexao: TFDConnection): String;
 function SubstituirCampos(pForm: TComponent; pCampo: string): string;
 function SubstituirCondicao(Campo: string): string;
 function PegaCSTIPI(pOper, pProd: integer): string;
@@ -43,8 +45,10 @@ function PegaCSTICMS(TabItens: TFDQuery; pOper, pProd, pRegTrib, pDest: Integer)
 function PegaCSTCBS(TabItens: TFDQuery; pOper, pProd: Integer): string;
 function PegaCSTIBS(TabItens: TFDQuery; pOper, pProd: Integer): string;
 procedure AlinharPanels(pFrame: TuniFrame; Largura: integer);
-procedure LigaBotoes(pFrame: TUniFrame; Estado: boolean);
 procedure AutoAjustarColunas(pGrid: TUniStringGrid);
+function FormatJSONString(const AJSON: string): string;
+//procedure LigaBotoes(pFrame: TUniFrame; Estado: boolean);
+procedure LigaBotoes(pForm: TComponent; Estado: Boolean);
 
 // Funções de strings.
 function QuebraString(BaseString, BreakString: string): TStringList;
@@ -2417,24 +2421,13 @@ begin
      NomeDataSet := Copy(pCampo, 1, Pos('_', pCampo) - 1);
      Comp        := pForm.FindComponent(NomeDataSet);
 
-     if not (Comp is TDataSet) then
-        Exit;
-
+     if not (Comp is TDataSet) then Exit;
      DataSet := TDataSet(Comp);
-
-     if not DataSet.Active then
-        Exit;
-
+     if not DataSet.Active then Exit;
      Match := TRegEx.Match(pCampo, '\[(.*?)\]');
-
-     if not Match.Success then
-        Exit;
-
+     if not Match.Success then Exit;
      CampoNome := Match.Groups[1].Value;
-
-     if DataSet.FindField(CampoNome) = nil then
-        Exit;
-
+     if DataSet.FindField(CampoNome) = nil then Exit;
      if not DataSet.FieldByName(CampoNome).IsNull then begin
         if Trim(DataSet.FieldByName(CampoNome).AsString) <> '' then begin
            Result := DataSet.FieldByName(CampoNome).AsString;
@@ -4109,53 +4102,6 @@ begin
      end;
 end;
 
-// Habilita / Desabilita botoes do CRUD.
-{
-procedure LigaBotoes(pFrame: TUniFrame; Estado: boolean);
-var
-  i: Integer;
-  Botao: TUniButton;
-begin
-     for i := 0 to pred(pFrame.ComponentCount) do begin
-         if pFrame.Components[i] is TUniButton then begin
-            Botao := TUniButton(pFrame.Components[i]);
-            Botao.Enabled := not Estado;
-         end;
-     end;
-end;
-}
-
-// Habilita / Desabilita botoes do CRUD.
-procedure LigaBotoes(pFrame: TUniFrame; Estado: Boolean);
-var
-   i: Integer;
-   n: string;
-begin
-     for i := 0 to pFrame.ComponentCount -1 do begin
-         n := uppercase(pFrame.Components[i].Name);
-         if pFrame.Components[i].Tag = 1 then begin
-            if pos('NAVEGA', n) > 0 then begin
-               TUniDBNavigator(pFrame.Components[i]).Enabled := Estado;
-            end;
-            if pos('BADICIONAR', n) > 0 then begin
-               TUniSpeedButton(pFrame.Components[i]).Enabled := Estado;
-            end;
-            if pos('BEDITAR', n) > 0 then begin
-               TUniSpeedButton(pFrame.Components[i]).Enabled := Estado;
-            end;
-            if pos('BEXCLUIR', n) > 0 then begin
-               TUniSpeedButton(pFrame.Components[i]).Enabled := Estado;
-            end;
-            if pos('BSALVAR', n) > 0 then begin
-               TUniSpeedButton(pFrame.Components[i]).Enabled := not Estado;
-            end;
-            if pos('BCANCELAR', n) > 0 then begin
-               TUniSpeedButton(pFrame.Components[i]).Enabled := not Estado;
-            end;
-         end;
-     end;
-end;
-
 // Auto ajusta colunas de unistringgrid.
 procedure AutoAjustarColunas(pGrid: TUniStringGrid);
 var
@@ -4170,6 +4116,111 @@ begin
        end;
        pGrid.ColWidths[mCol] := mLargura;
    end;
+end;
+
+// Formata texto para padrão JSon.
+function FormatJSONString(const AJSON: string): string;
+var
+  JSONValue: TJSONValue;
+begin
+  Result := AJSON;
+  JSONValue := TJSONObject.ParseJSONValue(AJSON);
+  try
+    if Assigned(JSONValue) then
+      // O método Format gera o texto com indentação
+      Result := JSONValue.Format(3); // Espaços de indentação
+  finally
+    JSONValue.Free;
+  end;
+end;
+
+procedure LigaBotoes(pForm: TComponent; Estado: Boolean);
+  procedure AlteraEstado(pNome: String; pEstado: Boolean);
+  var
+     mComp: TComponent;
+  begin
+       mComp := pForm.FindComponent(pNome);
+       if mComp is TUniControl then TUniControl(mComp).Enabled := pEstado;
+  end;
+begin
+     AlteraEstado('Navega', Estado);
+     AlteraEstado('bEditar', Estado);
+     AlteraEstado('bExcluir', Estado);
+     AlteraEstado('bAdicionar', Estado);
+     AlteraEstado('bCancelar', not Estado);
+     AlteraEstado('bSalvar', not Estado);
+     AlteraEstado('pFicha', not Estado);
+end;
+
+function MacrosTexto(pTexto, pProcesso: String; pConexao: TFDConnection): String;
+var
+   mMacros: TMatchCollection;
+   mMacro : TMatch;
+   mTabela: String;
+   mCampo : String;
+   mValor : String;
+   mField : TField;
+   tTmp   : TFDQuery;
+   i      : Integer;
+begin
+     Result := pTexto;
+
+     // Identifica todas as macros existentes no texto.
+     mMacros := TRegEx.Matches(pTexto, '<\{([a-zA-Z0-9_]+)_\[([a-zA-Z0-9_]+)\]\}>');
+
+     if mMacros.Count = 0 then Exit;
+
+     tTmp := TFDQuery.Create(nil);
+     try
+        tTmp.Connection := pConexao;
+
+        for i := mMacros.Count-1 downto 0 do begin
+            mMacro  := mMacros[i];
+            mTabela := mMacro.Groups[1].Value;
+            mCampo  := mMacro.Groups[2].Value;
+            mValor  := '';
+
+            // Busca o conteudo do campo.
+            with tTmp do begin
+                 Close;
+                 sql.clear;
+                 sql.add('select top 2 ['+mCampo+']');
+                 sql.add('from ['+mTabela+']');
+                 sql.add('where Processo = :pProcesso');
+                 ParamByName('pProcesso').AsString := pProcesso;
+                 Open;
+
+                 if not IsEmpty then begin
+                    mField := Fields[0];
+
+                    if not mField.IsNull then begin
+                       case mField.DataType of
+                            ftDate,
+                            ftDateTime,
+                            ftTimeStamp: mValor := FormatDateTime('dd/mm/yyyy', mField.AsDateTime);
+
+                            ftFloat,
+                            ftCurrency,
+                            ftBCD,
+                            ftFMTBcd: mValor := mField.DisplayText;
+
+                            else mValor := mField.AsString;
+                       end;
+                    end;
+
+                    Next;
+                    if not Eof then
+                       raise Exception.Create('Mais de um registro encontrado para a macro '+mMacro.Value);
+                 end;
+            end;
+
+            // Substitui a macro pelo conteudo do campo.
+            Delete(Result, mMacro.Index, mMacro.Length);
+            Insert(mValor, Result, mMacro.Index);
+        end;
+     finally
+        tTmp.Free;
+     end;
 end;
 
 

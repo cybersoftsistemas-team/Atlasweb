@@ -115,7 +115,10 @@ uses
   ComexAPI in 'ComexAPI.pas',
   Backup in 'Backup.pas' {fBackup: TUniFrame},
   ComexDUIMP in 'ComexDUIMP.pas',
-  DespDUIMP in 'DespDUIMP.pas' {fDespDUIMP: TUniFrame};
+  DespDUIMP in 'DespDUIMP.pas' {fDespDUIMP: TUniFrame},
+  ImpressaoPO in 'ImpressaoPO.pas',
+  AtlasSeguranca in 'AtlasSeguranca.pas',
+  CadInfCompl in 'CadInfCompl.pas' {fCadInfCompl: TUniFrame};
 
 (*uses p/gerador*)
 

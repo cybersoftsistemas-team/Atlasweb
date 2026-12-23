@@ -13,6 +13,7 @@ object TelaLogin: TTelaLogin
   WindowState = wsMaximized
   Position = poOwnerFormCenter
   OldCreateOrder = False
+  OnKeyDown = UniLoginFormKeyDown
   MonitoredKeys.Keys = <>
   Movable = False
   Visible = True
@@ -52,10 +53,10 @@ object TelaLogin: TTelaLogin
           '= '#39'video'#39';'#13#10'}')
     end
     object pLogin: TUniContainerPanel
-      Left = 158
-      Top = 122
-      Width = 642
-      Height = 374
+      Left = 222
+      Top = 114
+      Width = 563
+      Height = 455
       Cursor = crHandPoint
       Hint = ''
       ParentColor = False
@@ -67,21 +68,21 @@ object TelaLogin: TTelaLogin
           '= '#39'CaixaLog'#39';'#13#10'}')
       TabOrder = 1
       DesignSize = (
-        642
-        374)
+        563
+        455)
       object iLogoAtlas: TUniImage
         Left = 0
         Top = 0
-        Width = 320
-        Height = 349
+        Width = 563
+        Height = 224
         Hint = ''
         Margins.Left = 60
-        Margins.Top = 0
+        Margins.Top = 15
         Margins.Right = 60
         Margins.Bottom = 0
         Center = True
         Proportional = True
-        Align = alLeft
+        Align = alTop
         Transparent = True
         ClientEvents.UniEvents.Strings = (
           
@@ -90,8 +91,8 @@ object TelaLogin: TTelaLogin
         FitWidth = True
       end
       object UniLabel1: TUniLabel
-        Left = 299
-        Top = 119
+        Left = 41
+        Top = 224
         Width = 53
         Height = 22
         Hint = ''
@@ -103,14 +104,14 @@ object TelaLogin: TTelaLogin
         Font.Style = [fsBold]
         ParentColor = False
         Color = clNone
-        TabOrder = 2
+        TabOrder = 3
       end
       object cLogUser: TUniEdit
         AlignWithMargins = True
-        Left = 299
-        Top = 147
-        Width = 300
-        Height = 25
+        Left = 39
+        Top = 252
+        Width = 486
+        Height = 28
         Hint = ''
         BorderStyle = ubsInset
         Text = ''
@@ -118,41 +119,61 @@ object TelaLogin: TTelaLogin
         Font.Color = clWhite
         Font.Height = -16
         Font.Name = 'Aril'
-        TabOrder = 3
+        Anchors = [akLeft, akTop, akRight]
+        TabOrder = 4
         EmptyText = 'Us'#250'ario'
         FieldLabelSeparator = ' '
         SelectOnFocus = True
         InputType = 'text'
+        OnChange = CredenciaisAlteradas
+        OnExit = cLogUserExit
       end
       object cLogSenha: TUniEdit
         AlignWithMargins = True
-        Left = 299
-        Top = 187
-        Width = 300
-        Height = 25
+        Left = 39
+        Top = 291
+        Width = 486
+        Height = 28
         Hint = ''
         PasswordChar = #186
         BorderStyle = ubsInset
-        Text = 'Cybersoft@123'
+        Text = ''
         ParentFont = False
         Font.Color = clWhite
-        Font.Height = -21
+        Font.Height = -24
         Font.Style = [fsBold]
-        TabOrder = 4
+        Anchors = [akLeft, akTop, akRight]
+        TabOrder = 5
         EmptyText = 'Senha'
+        InputMask.MaskChar = ' '
         FieldLabelSeparator = ' '
-        SelectOnFocus = True
+      end
+      object cEmpresa: TUniComboBox
+        Left = 39
+        Top = 331
+        Width = 486
+        Height = 28
+        Hint = ''
+        Enabled = False
+        Style = csDropDownList
+        Text = ''
+        Anchors = [akLeft, akTop, akRight]
+        ParentFont = False
+        Font.Color = clWhite
+        TabOrder = 6
+        EmptyText = 'Empresa'
+        IconItems = <>
       end
       object bEntrar: TUniBitBtn
-        Left = 397
-        Top = 231
+        Left = 235
+        Top = 374
         Width = 93
         Height = 36
         Hint = ''
         Caption = 'ENTRAR'
         Anchors = [akRight]
-        TabOrder = 5
-        Transparency = toNone
+        TabOrder = 0
+        Default = True
         Scale = bbsSmall
         IconPosition = ipButtonEdge
         Images = UniMainModule.imgBotoes
@@ -160,10 +181,11 @@ object TelaLogin: TTelaLogin
       end
       object lNomeComp: TUniLabel
         Left = 0
-        Top = 349
-        Width = 642
-        Height = 25
+        Top = 432
+        Width = 563
+        Height = 23
         Hint = ''
+        Visible = False
         Alignment = taCenter
         AutoSize = False
         Caption = 'lNomeComp'
@@ -172,7 +194,7 @@ object TelaLogin: TTelaLogin
         Font.Color = clSilver
         Font.Height = -12
         Font.Style = [fsBold]
-        TabOrder = 6
+        TabOrder = 7
       end
     end
   end

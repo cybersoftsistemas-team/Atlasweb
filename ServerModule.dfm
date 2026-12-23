@@ -1,5 +1,6 @@
 object UniServerModule: TUniServerModule
   TempFolder = 'temp\'
+  UniPackagesRoot = '.\files\'
   Title = 'Cybersoft Atlas WEB'
   BGColor = 4859136
   CharSet = 'ISO-8859-1'
@@ -8,7 +9,7 @@ object UniServerModule: TUniServerModule
   Bindings = <>
   MainFormDisplayMode = mfPage
   CustomFiles.Strings = (
-    '\files\css\AtlasNeptune_Formularios.css')
+    'files/js/AtlasCombos.js')
   ServerMessages.UnavailableErrMsg = 'Erro de Communica'#231#227'o'
   ServerMessages.LoadingMessage = 'Carregando...'
   ServerMessages.ExceptionTemplate.Strings = (
@@ -54,6 +55,7 @@ object UniServerModule: TUniServerModule
   SSL.SSLOptions.VerifyDepth = 0
   ConnectionFailureRecovery.ErrorMessage = 'Connection Error'
   ConnectionFailureRecovery.RetryMessage = 'Retrying...'
+  OnBeforeInit = UniGUIServerModuleBeforeInit
   Height = 778
   Width = 1098
 end

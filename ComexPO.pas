@@ -8,7 +8,7 @@ uses
   FireDAC.Comp.Client, Funcoes, Data.DB, uniSweetAlert, DateUtils, uniDBDateTimePicker, uniButton, uniBitBtn, uniDBNavigator, uniEdit, 
   uniDBEdit, uniDBMemo, uniBasicGrid, uniGUIBaseClasses, uniComboBox, UniGroupBox, uniSpinEdit, unimToggle, FireDAC.Stan.Intf, FireDAC.Stan.Option,
   FireDAC.Stan.Param, FireDAC.Stan.Error, FireDAC.DatS, FireDAC.Phys.Intf, FireDAC.DApt.Intf, FireDAC.Stan.Async, FireDAC.DApt, FireDAC.Comp.DataSet, 
-  uniDBComboBox, uniMultiItem, uniMemo, uniLabel, uniImage;
+  uniDBComboBox, uniMultiItem, uniMemo, uniLabel, uniImage, System.IOUtils;
 
 type
   TfComexPO = class(TuniFrame)
@@ -63,7 +63,6 @@ type
     cRequis: TUniDBEdit;
     DBMemo1: TUniDBMemo;
     cData: TUniDBDateTimePicker;
-    cExportador: TUniDBLookupComboBox;
     cCondCambio: TUniDBLookupComboBox;
     cLocalEmb: TUniDBComboBox;
     cLocalEnt: TUniDBComboBox;
@@ -74,7 +73,6 @@ type
     cVia: TUniDBLookupComboBox;
     cTipo_Mercadoria: TUniDBLookupComboBox;
     cTotal: TUniFormattedNumberEdit;
-    bImprimir: TUniButton;
     pBarraPesq: TUniPanel;
     cPesquisa: TUniEdit;
     UniPanel1: TUniPanel;
@@ -89,7 +87,6 @@ type
     PORegistro: TIntegerField;
     PONumero: TStringField;
     POProcesso: TStringField;
-    POExportador: TSmallintField;
     PORequisitante: TStringField;
     POVia_Transporte: TSmallintField;
     POLocal_Embarque: TStringField;
@@ -103,7 +100,6 @@ type
     POResponsavel: TStringField;
     POCliente: TSmallintField;
     POTipo_Mercadoria: TSmallintField;
-    POExportador_Nome: TStringField;
     POCliente_Nome: TStringField;
     Config: TFDQuery;
     bPesquisa: TUniSpeedButton;
@@ -134,10 +130,8 @@ type
     cFabricante: TUniDBLookupComboBox;
     Fabricantes: TFDQuery;
     dsFabricantes: TDataSource;
-    UniContainerPanel2: TUniContainerPanel;
-    UniContainerPanel1: TUniContainerPanel;
-    cItensValor: TUniFormattedNumberEdit;
-    cItensQtde: TUniFormattedNumberEdit;
+    POItensDescricao: TStringField;
+    POItensTotal: TCurrencyField;
     uComexDUIMP: TUniPanel;
     Navegaitens: TUniDBNavigator;
     bAddItem: TUniSpeedButton;
@@ -145,8 +139,9 @@ type
     bExcItem: TUniSpeedButton;
     bCancItem: TUniSpeedButton;
     bSalvarItem: TUniSpeedButton;
-    POItensDescricao: TStringField;
-    POItensTotal: TCurrencyField;
+    POItensExportador: TSmallintField;
+    cExportador: TUniDBLookupComboBox;
+    bImprimir: TUniButton;
     procedure UniFrameCreate(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado:boolean);
@@ -160,7 +155,6 @@ type
     procedure bPesquisaClick(Sender: TObject);
     procedure cPesquisaKeyDown(Sender: TObject; var Key: Word;Shift: TShiftState);
     procedure POBeforeDelete(DataSet: TDataSet);
-    procedure bImprimirClick(Sender: TObject);
     procedure cClienteChange(Sender: TObject);
     procedure bAddItemClick(Sender: TObject);
     procedure bCancItemClick(Sender: TObject);
@@ -175,6 +169,7 @@ type
     procedure POItensCalcFields(DataSet: TDataSet);
     procedure bArqClick(Sender: TObject);
     procedure cModalidadeChange(Sender: TObject);
+    procedure bImprimirClick(Sender: TObject);
   private
     procedure AbreProcesso;
     { Private declarations }
@@ -184,7 +179,7 @@ type
 
 implementation
 
-uses MainModule, Main, ComexPOImportar;
+uses MainModule, Main, ComexPOImportar, ImpressaoPO, ServerModule;
 
 {$R *.dfm}
 
@@ -210,15 +205,13 @@ begin
           sql.add('select * from PO order by Data');
           open;
      end;
-//     with POItens do begin
-//          sql.Clear;
-//          sql.Add('select * from POItens');
-//          open;
-//     end;
      with POItens do begin
           close;
           sql.clear;
-          sql.add('select * from POItens');
+          sql.add('select i.*');
+          sql.add('      ,Descricao = p.Descricao');
+          sql.add('from POItens i');
+          sql.add('left join Produtos p ON p.Codigo = i.Codigo_Mercadoria');
           sql.add('where Registro_PO = :Registro');
           sql.add('order by Item');
           open;
@@ -252,6 +245,7 @@ begin
           sql.add('      ,PO');
           sql.add('      ,Beneficio');
           sql.add('      ,Estado');
+          sql.add('      ,Logo');
           sql.add('from Empresas');
           sql.add('where CNPJ = :pEmpresa');
           ParamByName('pEmpresa').value := UniMainModule.mEmpresaAtiva;
@@ -337,6 +331,7 @@ begin
           parambyname('pProcesso').AsString := trim(PO.fieldbyname('Processo').AsString);
           open;
      end;
+
      // Carregando os locais de embarque/ Locais de Entrega pré-existentes.
      CarregaLocais;
      Totaliza;
@@ -470,27 +465,13 @@ begin
           ParamByName('pReg').value := PORegistro.asinteger;
           open;
 
-          cItensQtde.Value           := POItens.RecordCount;
-//          cItensValor_Unitario.Value := FieldByName('Total').AsCurrency;
-          cTotal.FieldLabel          := 'Total em ' + Moedas.FieldByName('Simbolo').AsString;
-          cTotal.Value               := FieldByName('Total').AsCurrency;
+          cTotal.FieldLabel := 'Total em ' + Moedas.FieldByName('Simbolo').AsString;
+          cTotal.Value      := FieldByName('Total').AsCurrency;
      end;
 end;
 
 procedure TfComexPO.cClienteChange(Sender: TObject);
 begin
-{
-     with Produtos do begin
-          sql.Clear;
-          if PO.fieldbyname('Cliente').AsInteger > 0 then begin
-             sql.Add('select * from Produtos where Cliente = :pCliente and Desativado <> 1');
-             parambyname('pCliente').AsInteger := PO.fieldbyname('Cliente').asinteger;
-          end else begin
-             sql.Add('select * from Produtos where Desativado <> 1');
-          end;
-          open;
-     end;
-}
      with Produtos do begin
           sql.clear;
           sql.add('select Codigo');
@@ -507,22 +488,11 @@ begin
           end;
           open;
      end;
-
 end;
 
 procedure TfComexPO.cModalidadeChange(Sender: TObject);
 begin
      cCliente.Enabled := Modalidades.FieldByName('Exige_Cliente').AsBoolean;
-end;
-
-procedure TfComexPO.bImprimirClick(Sender: TObject);
-begin
-(*
-      Impressao_ProcessosOP_PO           := TImpressao_ProcessosOP_PO.Create(Self);
-      Impressao_ProcessosOP_PO.Caption   := Caption;
-      Impressao_ProcessosOP_PO.mpesquisa := cPO.Text;
-      Impressao_ProcessosOP_PO.ShowModal;
-*)
 end;
 
 procedure TfComexPO.bAddItemClick(Sender: TObject);
@@ -616,7 +586,6 @@ begin
            if CampoVazio(cEmpresa   ,'Empresa')           then Abort;
            if CampoVazio(cModalidade,'Modalidade')        then Abort;
            if CampoVazio(cData      ,'Data')              then Abort;
-           if CampoVazio(cExportador,'Exportador')        then Abort;
            if CampoVazio(cCondCambio,'Codição Cambial')   then Abort;
            if CampoVazio(cVia       ,'Via de Transporte') then Abort;
            if CampoVazio(cLocalEmb  ,'Local de Embarqe')  then Abort;
@@ -731,6 +700,33 @@ begin
      MainForm.PagePrincipal.Pages[MainForm.PagePrincipal.ActivePageIndex].free;
 end;
 
+procedure TfComexPO.bImprimirClick(Sender: TObject);
+var
+   mArquivo
+  ,mCache
+  ,mURL: string;
+begin
+     ForceDirectories(UniMainModule.mPathTemp);
+     mArquivo := IncludeTrailingPathDelimiter(UniMainModule.mPathTemp) + 'PurchaseOrder_' +TGUID.NewGuid.ToString + '.pdf';
+     GerarRelatorioPO(PO
+                     ,POItens
+                     ,mArquivo
+                     ,''
+                     ,POEmpresa.AsString
+                     ,POMoeda.AsString
+                     ,POCondicao_Cambial.AsString
+                     ,POVia_Transporte.AsString
+                     ,POPais_Origem.AsString
+                     ,IncludeTrailingPathDelimiter(UniServerModule.StartPath) +'files\images\Logos\' + Empresas.fieldbyname('Logo').asstring);
+
+     if FileExists(mArquivo) then begin
+        mCache := UniServerModule.NewCacheFileUrl(False, 'pdf', '', '', mURL, True);
+        TFile.Copy(mArquivo, mCache, True);
+        UniSession.AddJS('window.open("' + mURL + '", "_blank");');
+     end else
+        ShowMessage('Não foi possível gerar o relatório!');
+end;
+
 procedure TfComexPO.bPesquisaClick(Sender: TObject);
 begin
      PO.Cancel;
@@ -785,7 +781,6 @@ procedure TfComexPO.bArqClick(Sender: TObject);
 begin
      with fCOmexPOImportar do begin
           mRegistro := PO.fieldbyname('Registro').asinteger;
-          mExport   := PO.fieldbyname('Exportador').asinteger;
           fComexPOImportar.ShowModal;
      end;
 end;
@@ -819,16 +814,8 @@ begin
            try
                // Gera o registro em caso de inclusão.
                if State = dsInsert then begin
-//                  with tTemp do begin
-//                       sql.clear;
-//                       sql.add('select isnull(max(item), 0)+1 as Item from POItens where PO = :pPO and Empresa = :pEmpresa');
-//                       ParamByName('pEmpresa').value := UniMainModule.mEmpresaAtiva;
-//                       ParamByName('pPO').value      := PO.fieldbyname('Numero').value;
-//                       open;
-//                  end;
                   fieldbyname('Item').Value := GeraCodigo('POItens', 'Item');
                end;
-//               fieldbyname('Registro').Value           := GeraCodigo('POItens', 'Registro');
                fieldbyname('Fabricante').Value         := Produtos.fieldbyname('Fabricante').value;
                fieldbyname('NCM').Value                := Produtos.fieldbyname('NCM').value;
                fieldbyname('Quantidade_Unidade').Value := Produtos.fieldbyname('Quantidade_Unidade').value;
@@ -845,8 +832,8 @@ end;
 
 procedure TfComexPO.bCancItemClick(Sender: TObject);
 begin
-      POItens.Cancel;
-      LigaBotoesItens(true);
+     POItens.Cancel;
+     LigaBotoesItens(true);
 end;
 
 procedure TfComexPO.bEditItemClick(Sender: TObject);

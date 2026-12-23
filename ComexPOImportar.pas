@@ -574,9 +574,11 @@ Var
   ,i
   ,mCol
   ,mCodMoe
-  ,mCodExp: Integer;
+  ,mCodExp
+  ,mCodFab: Integer;
    erro
   ,mExp
+  ,mFab
   ,mMoe: String;
 begin
      bImportarCli.Enabled := false;
@@ -622,38 +624,49 @@ begin
           sql.Add('      ,Aliquota_II');
           sql.Add('      ,Dumping');
           sql.Add('      ,Requer_LI');
-          sql.Add('from produtos');
+          sql.Add('from Produtos');
           sql.add('where Codigo_Fabricante = :Cod');
           sql.add('and Fabricante = :Fab');
           //sql.SaveToFile('c:\temp\Importar_PO_Produtos.sql');
      end;
 
      mExp := '';
+     mFab := '';
      mMoe := '';
      for mLin := cLinhaIniCli.Value+1 to pred(Grade.RowCount) do begin
+         // Procura o exportador na tabela de destinatarios pelo codigo de referência da planilha.
          if mExp <> Grade.Cells[PegaColuna('Exportador'), mLin] then begin
             with tmp do begin
-                // Pegando o codigo do Fabricante pelo codigo de referencia.
-                sql.clear;
-                sql.add('select Codigo from Destinatarios where Codigo_Ref = :Ref');
-                parambyname('Ref').value := Grade.Cells[PegaColuna('Exportador'), mLin];
-                open;
-                mCodExp := fieldbyname('Codigo').asinteger;
-                mExp    := Grade.Cells[PegaColuna('Exportador'), mLin];
+                 sql.clear;
+                 sql.add('select Codigo from Destinatarios where Codigo_Ref = :Ref');
+                 parambyname('Ref').value := Grade.Cells[PegaColuna('Exportador'), mLin];
+                 open;
+                 mCodExp := fieldbyname('Codigo').asinteger;
+                 mExp    := Grade.Cells[PegaColuna('Exportador'), mLin];
             end;
          end;
+         // Procura o fabricante na tabela de destinatarios pelo codigo de referência da planilha.
+         if mFab <> Grade.Cells[PegaColuna('Fabricante'), mLin] then begin
+            with tmp do begin
+                 sql.clear;
+                 sql.add('select Codigo from Destinatarios where Codigo_Ref = :Ref');
+                 parambyname('Ref').value := Grade.Cells[PegaColuna('Fabricante'), mLin];
+                 open;
+                 mCodFab := fieldbyname('Codigo').asinteger;
+                 mFab    := Grade.Cells[PegaColuna('Exportador'), mLin];
+            end;
+         end;
+         // Pegando o codigo da moeda.
          if mMoe <> Grade.Cells[PegaColuna('Moeda'), mLin] then begin
             with tmp do begin
-                // Pegando o codigo da moeda.
                 sql.clear;
                 sql.add('select Codigo from Moedas where Simbolo = :Ref');
                 parambyname('Ref').value := Grade.Cells[PegaColuna('Moeda'), mLin];
                 open;
                 mCodMoe := fieldbyname('Codigo').asinteger;
-                mExp    := Grade.Cells[PegaColuna('Moeda'), mLin];
+                mMoe    := Grade.Cells[PegaColuna('Moeda'), mLin];
             end;
          end;
-
          if Grade.Cells[PegaColuna('Descricao'), mLin] <> '' then begin;
             // Cadastra o Produto casa não exista no banco de dados ou atualiza se ja existe.
             with Produtos do begin
@@ -669,7 +682,7 @@ begin
                     Append;
                  end;
                      FieldByName('Codigo_Fabricante').value  := trim(Grade.Cells[PegaColuna('Codigo_Fabricante'), mLin]).ToUpper;
-                     FieldByName('Fabricante').value         := mCodExp;
+                     FieldByName('Fabricante').value         := mCodFab;
                      FieldByName('NCM').value                := trim(Grade.Cells[PegaColuna('NCM'), mLin]);
                      FieldByName('Peso_Liquido').value       := strtofloat(trim(Grade.Cells[PegaColuna('Peso_Liquido'), mLin]));
                      FieldByName('Peso_Bruto').value         := 0;
@@ -711,9 +724,8 @@ begin
                        edit;
                     end else begin
                        Append;
-                            FieldByName('Item').value        := GeraCodigo('POItens', 'Item');
+                            FieldByName('Item').value := GeraCodigo('POItens', 'Item');
                     end;
-
                     FieldByName('Registro_PO').value        := mRegistro;
                     FieldByName('Codigo_Mercadoria').value  := Produtos.FieldByName('Codigo').AsInteger;
                     FieldByName('Codigo_Fabricante').value  := Produtos.FieldByName('Codigo_Fabricante').asstring;
@@ -723,7 +735,8 @@ begin
                     FieldByName('Quantidade_Volumes').value := 1;
                     FieldByName('Peso_Liquido').value       := strtofloat(Grade.Cells[PegaColuna('Peso_Liquido'), mLin]);
                     FieldByName('NCM').value                := ApenasNumeros((Grade.Cells[PegaColuna('NCM'), mLin]));
-                    FieldByName('Fabricante').value         := mCodExp;
+                    FieldByName('Fabricante').value         := mCodFab;
+                    FieldByName('Exportador').value         := mCodExp;
                     FieldByName('Posicao').value            := Grade.Cells[PegaColuna('Posicao'), mLin];
                     FieldByName('Ordem').value              := Grade.Cells[PegaColuna('Ordem'), mLin];
                     FieldByName('UM').value                 := Grade.Cells[PegaColuna('UM'), mLin];
@@ -1132,62 +1145,7 @@ begin
      TAtlasLeitorXLSX.LerParaGrid(Arquivo, Grid, Trunc(cLinhaIniCli.Value), Trunc(cLinhaFimCli.Value));
 end;
 
-{
-procedure TfComexPOImportar.bArqProdCompleted(Sender: TObject; AStream: TFileStream);
-var
-   mArquivo,mLog: string;
-   mDestino: TFileStream;
-   procedure GravaLog(pTexto: string);
-   begin
-      TFile.AppendAllText(mLog, FormatDateTime('dd/mm/yyyy hh:nn:ss.zzz', Now) + ' - ' + pTexto + sLineBreak, TEncoding.UTF8);
-   end;
-begin
-     mLog := TPath.Combine(TPath.GetTempPath, 'Atlas_ImportacaoExcel.log');
-     try
-        GravaLog('INICIO DA IMPORTACAO');
-        GravaLog('Arquivo recebido: ' + bArqProd.FileName);
-        GravaLog('Tamanho do stream: ' + IntToStr(AStream.Size));
-
-        if not SameText(ExtractFileExt(bArqProd.FileName), '.xlsx') then begin
-           GravaLog('ERRO: Extensao invalida.');
-           Exit;
-        end;
-
-        mArquivo := TPath.Combine(UniServerModule.FilesFolderPath, TPath.GetFileNameWithoutExtension(bArqProd.FileName) + '_' + FormatDateTime('yyyymmddhhnnsszzz', Now) + '.xlsx');
-        GravaLog('Destino: ' + mArquivo);
-        AStream.Position := 0;
-        mDestino         := TFileStream.Create(mArquivo, fmCreate);
-        try
-           mDestino.CopyFrom(AStream, AStream.Size);
-        finally
-           mDestino.Free;
-        end;
-
-        GravaLog('Arquivo salvo. Tamanho: ' + IntToStr(TFile.GetSize(mArquivo)));
-        GravaLog('Iniciando leitura XLSX.');
-
-        cLinhaFimCli.Value := TAtlasLeitorXLSX.ObterUltimaLinha(mArquivo);
-
-        LerExcelParaGrid(mArquivo, Grade);
-
-        GravaLog('Leitura XLSX concluida.');
-        cArqProd.Text   := mArquivo;
-        cCampos.Enabled := True;
-        GravaLog('Linhas do grid: ' + IntToStr(Grade.RowCount));
-        GravaLog('Colunas do grid: ' + IntToStr(Grade.ColCount));
-        LimpaCampos;
-        AutoAjustarColunas(Grade);
-
-        cLog.Lines.Add('Planilha carregada.');
-     except
-        on E: Exception do begin
-           GravaLog('ERRO: ' + E.ClassName + ' - ' + E.Message);
-           cLog.Lines.Add('Erro ao importar: ' + E.Message);
-        end;
-     end;
-end;
-}
-
+(*
 procedure TfComexPOImportar.bArqProdCompleted(Sender: TObject; AStream: TFileStream);
 var
    mArquivo, mLog, mPasta: string;
@@ -1259,6 +1217,102 @@ begin
         end;
      end;
 end;
+*)
+
+procedure TfComexPOImportar.bArqProdCompleted(Sender: TObject; AStream: TFileStream);
+var
+   mArquivo, mLog, mPasta: string;
+   mDestino: TFileStream;
+   procedure GravaLog(pTexto: string);
+   begin
+        if mLog = '' then Exit;
+        try
+           TFile.AppendAllText(mLog, FormatDateTime('dd/mm/yyyy hh:nn:ss.zzz', Now) + ' - ' + pTexto + sLineBreak, TEncoding.UTF8);
+        except
+           // Uma falha no log não interrompe a importação.
+        end;
+   end;
+begin
+     mArquivo := '';
+     mLog     := '';
+     try
+        try
+           // Verifica a pasta da sessão.
+           if Trim(UniMainModule.mPathTemp) = '' then raise Exception.Create('Pasta temporária da sessão não definida.');
+
+           // Pasta de importação exclusiva da sessão.
+           mPasta := TPath.Combine(UniMainModule.mPathTemp, 'Importacoes');
+
+           if not ForceDirectories(mPasta) then raise Exception.Create('Não foi possível criar a pasta de importação.');
+
+           // Log individual da sessão.
+           mLog := TPath.Combine(mPasta, 'Atlas_ImportacaoExcel.log');
+
+           GravaLog('INICIO DA IMPORTACAO');
+           GravaLog('Arquivo recebido: ' + bArqProd.FileName);
+           GravaLog('Tamanho do stream: ' + IntToStr(AStream.Size));
+
+           // Verifica a extensão do arquivo.
+           if not SameText(ExtractFileExt(bArqProd.FileName), '.xlsx') then begin
+              GravaLog('ERRO: Extensao invalida.');
+              cLog.Lines.Add('Erro: somente arquivos XLSX são permitidos.');
+              Exit;
+           end;
+
+           // Gera um nome exclusivo para o arquivo.
+           mArquivo := TPath.Combine(mPasta, TGUID.NewGuid.ToString + '.xlsx');
+           GravaLog('Destino: ' + mArquivo);
+
+           // Salva o arquivo recebido.
+           AStream.Position := 0;
+           mDestino         := TFileStream.Create(mArquivo, fmCreate);
+           try
+              mDestino.CopyFrom(AStream, AStream.Size);
+           finally
+              mDestino.Free;
+           end;
+
+           GravaLog('Arquivo salvo. Tamanho: ' + IntToStr(TFile.GetSize(mArquivo)));
+           GravaLog('Iniciando leitura XLSX.');
+
+           // Identifica a última linha da planilha.
+           cLinhaFimCli.Value := TAtlasLeitorXLSX.ObterUltimaLinha(mArquivo);
+
+           // Carrega os dados no grid.
+           LerExcelParaGrid(mArquivo, Grade);
+
+           GravaLog('Leitura XLSX concluida.');
+
+           cArqProd.Text   := ExtractFileName(bArqProd.FileName);
+           cCampos.Enabled := True;
+
+           GravaLog('Linhas do grid: ' + IntToStr(Grade.RowCount));
+           GravaLog('Colunas do grid: ' + IntToStr(Grade.ColCount));
+
+           LimpaCampos;
+
+           cLog.Lines.Add('Planilha carregada.');
+        except
+           on E: Exception do begin
+              GravaLog('ERRO: ' + E.ClassName + ' - ' + E.Message);
+              cLog.Lines.Add('Erro ao importar: ' + E.Message);
+           end;
+        end;
+     finally
+        // Exclui o arquivo após a leitura.
+        if (mArquivo <> '') and FileExists(mArquivo) then begin
+           try
+              if DeleteFile(mArquivo) then
+                 GravaLog('Arquivo temporario excluido: ' + mArquivo)
+              else
+                 GravaLog('AVISO: Nao foi possivel excluir: ' + mArquivo);
+           except
+              on E: Exception do
+                 cLog.Lines.Add('Aviso ao excluir arquivo temporário: ' + E.Message);
+           end;
+        end;
+     end;
+end;
 
 procedure TfComexPOImportar.LimpaCampos;
 var
@@ -1275,7 +1329,6 @@ begin
           end;
      end;
 end;
-
 
 
 

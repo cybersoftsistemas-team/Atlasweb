@@ -14,7 +14,7 @@ object fCadEmpresas: TfCadEmpresas
     Height = 965
     Hint = ''
     BodyRTL = False
-    ActivePage = aFicha
+    ActivePage = aParametros
     Align = alClient
     TabOrder = 0
     object aLista: TUniTabSheet
@@ -813,7 +813,7 @@ object fCadEmpresas: TfCadEmpresas
           end
           object UniDBCheckBox2: TUniDBCheckBox
             Left = 720
-            Top = 225
+            Top = 273
             Width = 130
             Height = 15
             Hint = ''
@@ -829,7 +829,7 @@ object fCadEmpresas: TfCadEmpresas
           end
           object UniDBCheckBox1: TUniDBCheckBox
             Left = 720
-            Top = 246
+            Top = 294
             Width = 130
             Height = 15
             Hint = ''
@@ -845,7 +845,7 @@ object fCadEmpresas: TfCadEmpresas
           end
           object UniDBCheckBox3: TUniDBCheckBox
             Left = 720
-            Top = 204
+            Top = 252
             Width = 130
             Height = 15
             Hint = ''
@@ -860,7 +860,7 @@ object fCadEmpresas: TfCadEmpresas
           end
           object cRegime_Tributario: TUniDBRadioGroup
             Left = 720
-            Top = 282
+            Top = 330
             Width = 335
             Height = 100
             Hint = ''
@@ -884,7 +884,7 @@ object fCadEmpresas: TfCadEmpresas
           end
           object cRegime_Apuracao: TUniDBRadioGroup
             Left = 720
-            Top = 402
+            Top = 450
             Width = 335
             Height = 73
             Hint = ''
@@ -906,7 +906,7 @@ object fCadEmpresas: TfCadEmpresas
           end
           object cApuracao_IPI: TUniDBRadioGroup
             Left = 720
-            Top = 497
+            Top = 545
             Width = 335
             Height = 73
             Hint = ''
@@ -931,7 +931,7 @@ object fCadEmpresas: TfCadEmpresas
             Left = 718
             Top = 10
             Width = 335
-            Height = 175
+            Height = 223
             Hint = ''
             ShowHint = True
             TabOrder = 1
@@ -943,10 +943,10 @@ object fCadEmpresas: TfCadEmpresas
             Color = clWindow
             object iLogo: TUniImage
               AlignWithMargins = True
-              Left = 79
-              Top = 8
-              Width = 197
-              Height = 136
+              Left = 42
+              Top = 3
+              Width = 279
+              Height = 192
               Hint = ''
               ShowHint = True
               Center = True
@@ -973,6 +973,18 @@ object fCadEmpresas: TfCadEmpresas
               Messages.MaxFilesError = 'You can upload maximum %d files.'
               ShowUploadingMsg = False
               OnCompleted = bLogoCompleted
+            end
+            object lCaminho: TUniLabel
+              Left = 5
+              Top = 201
+              Width = 328
+              Height = 13
+              Hint = ''
+              ShowHint = True
+              Alignment = taCenter
+              AutoSize = False
+              Caption = 'lCaminho'
+              TabOrder = 3
             end
           end
         end
@@ -1833,10 +1845,10 @@ object fCadEmpresas: TfCadEmpresas
         DesignSize = (
           1241
           935)
-        ScrollHeight = 683
+        ScrollHeight = 675
         object pParam: TUniPanel
-          Left = 135
-          Top = 22
+          Left = 206
+          Top = 14
           Width = 804
           Height = 661
           Hint = ''
@@ -1991,8 +2003,10 @@ object fCadEmpresas: TfCadEmpresas
             Font.Height = -13
             Font.Name = 'DejaVu Sans'
             Font.Style = [fsBold]
+            AnyMatch = True
             TabOrder = 6
             Color = clWindow
+            MatchFieldWidth = False
             FieldLabel = 'NF-e Modelo (Entrada)'
             FieldLabelWidth = 110
             FieldLabelSeparator = ' '
@@ -2066,8 +2080,10 @@ object fCadEmpresas: TfCadEmpresas
             Font.Height = -13
             Font.Name = 'DejaVu Sans'
             Font.Style = [fsBold]
+            AnyMatch = True
             TabOrder = 9
             Color = clWindow
+            MatchFieldWidth = False
             FieldLabel = 'NF-e Modelo (Sa'#237'da)'
             FieldLabelWidth = 110
             FieldLabelSeparator = ' '
@@ -2141,8 +2157,10 @@ object fCadEmpresas: TfCadEmpresas
             Font.Height = -13
             Font.Name = 'DejaVu Sans'
             Font.Style = [fsBold]
+            AnyMatch = True
             TabOrder = 12
             Color = clWindow
+            MatchFieldWidth = False
             FieldLabel = 'Ct-e Modelo'
             FieldLabelWidth = 110
             FieldLabelSeparator = ' '
@@ -2216,8 +2234,10 @@ object fCadEmpresas: TfCadEmpresas
             Font.Height = -13
             Font.Name = 'DejaVu Sans'
             Font.Style = [fsBold]
+            AnyMatch = True
             TabOrder = 15
             Color = clWindow
+            MatchFieldWidth = False
             FieldLabel = 'NFS-e Modelo'
             FieldLabelWidth = 110
             FieldLabelSeparator = ' '
@@ -4013,42 +4033,42 @@ object fCadEmpresas: TfCadEmpresas
   end
   object dsEmpresas: TDataSource
     DataSet = Empresas
-    Left = 120
-    Top = 88
+    Left = 32
+    Top = 144
   end
   object dsMuni: TDataSource
     DataSet = Municipios
-    Left = 120
-    Top = 141
+    Left = 32
+    Top = 253
   end
   object dsEstados: TDataSource
     DataSet = Estados
-    Left = 120
-    Top = 195
+    Left = 32
+    Top = 363
   end
   object dsPaises: TDataSource
     DataSet = Paises
-    Left = 120
-    Top = 250
+    Left = 32
+    Top = 470
   end
   object dsBeneficio: TDataSource
     DataSet = Beneficio
-    Left = 120
-    Top = 303
+    Left = 32
+    Top = 579
   end
   object dsQualificacao: TDataSource
     DataSet = Qualificacoes
     Left = 120
-    Top = 356
+    Top = 144
   end
   object dsModelos: TDataSource
     DataSet = Modelos
     Left = 120
-    Top = 412
+    Top = 253
   end
   object OpenPictureDialog1: TOpenPictureDialog
-    Left = 364
-    Top = 127
+    Left = 724
+    Top = 4
   end
   object EmailMSG: TIdMessage
     AttachmentEncoding = 'MIME'
@@ -4061,8 +4081,8 @@ object fCadEmpresas: TfCadEmpresas
     Recipients = <>
     ReplyTo = <>
     ConvertPreamble = True
-    Left = 387
-    Top = 68
+    Left = 563
+    Top = 4
   end
   object SSLSocket: TIdSSLIOHandlerSocketOpenSSL
     Destination = ':465'
@@ -4072,8 +4092,8 @@ object fCadEmpresas: TfCadEmpresas
     SSLOptions.Mode = sslmUnassigned
     SSLOptions.VerifyMode = []
     SSLOptions.VerifyDepth = 0
-    Left = 451
-    Top = 68
+    Left = 627
+    Top = 4
   end
   object SMTP: TIdSMTP
     IOHandler = SSLSocket
@@ -4081,13 +4101,13 @@ object fCadEmpresas: TfCadEmpresas
     Port = 465
     SASLMechanisms = <>
     UseTLS = utUseImplicitTLS
-    Left = 331
-    Top = 68
+    Left = 499
+    Top = 4
   end
   object dsContribIPI: TDataSource
     DataSet = ContribIPI
     Left = 120
-    Top = 468
+    Top = 363
   end
   object Empresas: TFDQuery
     BeforePost = EmpresasBeforePost
@@ -4098,7 +4118,7 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Empresas')
-    Left = 30
+    Left = 32
     Top = 88
   end
   object Municipios: TFDQuery
@@ -4113,8 +4133,8 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Municipios')
-    Left = 30
-    Top = 141
+    Left = 32
+    Top = 197
   end
   object Estados: TFDQuery
     Connection = UniMainModule.Conecta
@@ -4122,8 +4142,8 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Estados')
-    Left = 30
-    Top = 195
+    Left = 32
+    Top = 307
   end
   object Paises: TFDQuery
     Connection = UniMainModule.Conecta
@@ -4131,8 +4151,8 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Paises')
-    Left = 30
-    Top = 249
+    Left = 32
+    Top = 417
   end
   object Beneficio: TFDQuery
     Connection = UniMainModule.Conecta
@@ -4140,8 +4160,8 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM BeneficioFiscal')
-    Left = 30
-    Top = 302
+    Left = 32
+    Top = 525
   end
   object Qualificacoes: TFDQuery
     Connection = UniMainModule.Conecta
@@ -4149,8 +4169,8 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM Qualificacoes')
-    Left = 30
-    Top = 356
+    Left = 120
+    Top = 88
   end
   object Modelos: TFDQuery
     Connection = UniMainModule.Conecta
@@ -4158,8 +4178,8 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ModelosDocumentos')
-    Left = 30
-    Top = 410
+    Left = 120
+    Top = 197
   end
   object ContribIPI: TFDQuery
     Connection = UniMainModule.Conecta
@@ -4167,8 +4187,8 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ContribuicaoIPI')
-    Left = 30
-    Top = 466
+    Left = 120
+    Top = 307
   end
   object ClassTrib: TFDQuery
     Connection = UniMainModule.Conecta
@@ -4176,13 +4196,13 @@ object fCadEmpresas: TfCadEmpresas
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'SELECT * FROM ClassificacaoTributaria')
-    Left = 30
-    Top = 522
+    Left = 120
+    Top = 417
   end
   object dsClassTrib: TDataSource
     DataSet = ClassTrib
     Left = 120
-    Top = 524
+    Top = 470
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -4191,7 +4211,7 @@ object fCadEmpresas: TfCadEmpresas
     CancelButtonText = 'Cancelar'
     Width = 400
     Padding = 15
-    Left = 444
-    Top = 127
+    Left = 804
+    Top = 4
   end
 end

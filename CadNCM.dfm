@@ -2,7 +2,7 @@ object fCadNCM: TfCadNCM
   Left = 0
   Top = 0
   Width = 1100
-  Height = 1043
+  Height = 817
   OnCreate = uniFrameCreate
   OnDestroy = uniFrameDestroy
   TabOrder = 0
@@ -127,31 +127,47 @@ object fCadNCM: TfCadNCM
     object bBuscarNCM: TUniButton
       Left = 407
       Top = 0
-      Width = 103
+      Width = 162
       Height = 35
       Hint = ''
-      Caption = 'Buscar NCM'
+      Caption = 'Buscar NCM Portal Unico'
       Align = alLeft
       TabOrder = 8
       OnClick = bBuscarNCMClick
+    end
+    object bBuscarNCM2: TUniButton
+      Left = 569
+      Top = 0
+      Width = 139
+      Height = 35
+      Hint = ''
+      Caption = 'Buscar NCM ChatGPT'
+      Align = alLeft
+      TabOrder = 9
+      ScreenMask.Enabled = True
+      ScreenMask.Message = 'Buscando NCM...Aguarde'
+      ScreenMask.Target = UniPanel1
+      OnClick = bBuscarNCM2Click
     end
   end
   object Pasta: TUniPageControl
     Left = 0
     Top = 35
     Width = 1100
-    Height = 1008
+    Height = 782
     Hint = ''
-    ActivePage = UniTabSheet1
+    ActivePage = aLista
     Align = alClient
     ClientEvents.UniEvents.Strings = (
       
         'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'    config.cl' +
         's = '#39'PastaInterna'#39';'#13#10'}')
     TabOrder = 1
+    ExplicitHeight = 662
     object aLista: TUniTabSheet
       Hint = ''
       Caption = 'Lista'
+      ExplicitHeight = 634
       object pBarraPesq: TUniPanel
         Left = 0
         Top = 0
@@ -203,7 +219,7 @@ object fCadNCM: TfCadNCM
         Left = 0
         Top = 27
         Width = 1092
-        Height = 953
+        Height = 727
         Hint = ''
         DataSource = dsNCM
         Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgAutoRefreshRow]
@@ -249,11 +265,12 @@ object fCadNCM: TfCadNCM
     object TabSheet1: TUniTabSheet
       Hint = ''
       Caption = 'NCM'
+      ExplicitHeight = 634
       object UniScrollBox8: TUniScrollBox
         Left = 0
         Top = 0
         Width = 1092
-        Height = 980
+        Height = 754
         Hint = ''
         ShowHint = True
         ParentShowHint = False
@@ -263,9 +280,10 @@ object fCadNCM: TfCadNCM
             'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
             ' '#39'Pasta'#39';'#13#10'}')
         TabOrder = 0
+        ExplicitHeight = 634
         DesignSize = (
           1090
-          978)
+          752)
         ScrollHeight = 582
         object pFicha: TUniPanel
           Left = 109
@@ -849,11 +867,12 @@ object fCadNCM: TfCadNCM
     object UniTabSheet1: TUniTabSheet
       Hint = ''
       Caption = 'Tabela de ICMS'
+      ExplicitHeight = 634
       object UniScrollBox1: TUniScrollBox
         Left = 0
         Top = 0
         Width = 1092
-        Height = 980
+        Height = 754
         Hint = ''
         ShowHint = True
         ParentShowHint = False
@@ -863,9 +882,10 @@ object fCadNCM: TfCadNCM
             'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
             ' '#39'Pasta'#39';'#13#10'}')
         TabOrder = 0
+        ExplicitHeight = 634
         DesignSize = (
           1090
-          978)
+          752)
         ScrollHeight = 601
         object pPanel2: TUniPanel
           Left = 226
@@ -1218,16 +1238,53 @@ object fCadNCM: TfCadNCM
     object UniTabSheet2: TUniTabSheet
       Hint = ''
       Caption = 'JSon'
-      object mJson: TUniMemo
+      ExplicitHeight = 634
+      object UniPanel1: TUniPanel
         Left = 0
         Top = 0
         Width = 1092
-        Height = 980
+        Height = 754
         Hint = ''
-        Lines.Strings = (
-          'mJson')
+        ShowHint = True
+        ParentShowHint = False
         Align = alClient
         TabOrder = 0
+        ClientEvents.UniEvents.Strings = (
+          
+            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+            ' '#39'Ficha'#39';'#13#10'}')
+        BorderStyle = ubsNone
+        TitleAlign = taCenter
+        Title = 'DADOS GERAIS'
+        Caption = ''
+        Color = clTeal
+        ExplicitHeight = 634
+        object mLog: TUniMemo
+          Left = 0
+          Top = 0
+          Width = 1092
+          Height = 754
+          Hint = ''
+          Margins.Left = 10
+          Margins.Top = 10
+          Margins.Right = 10
+          ShowHint = True
+          BorderStyle = ubsInset
+          Lines.Strings = (
+            'mLog')
+          ParentFont = False
+          Align = alClient
+          ParentColor = True
+          TabOrder = 1
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'    config.cl' +
+              's = '#39'MemoCourrier'#39';'#13#10'    config.fieldStyle = '#39'font-family: Couri' +
+              'er New, monospace !important;'#39';'#13#10'}')
+          FieldLabelWidth = 0
+          FieldLabelAlign = laTop
+          ExplicitHeight = 634
+        end
       end
     end
   end
@@ -1328,13 +1385,13 @@ object fCadNCM: TfCadNCM
     UpdateOptions.AutoCommitUpdates = True
     SQL.Strings = (
       'select * from ClasseEnquadramentoIPI')
-    Left = 72
-    Top = 598
+    Left = 160
+    Top = 390
   end
   object dsClasseIPI: TDataSource
     DataSet = ClasseIPI
-    Left = 72
-    Top = 650
+    Left = 160
+    Top = 442
   end
   object Alerta: TUniSweetAlert
     Title = ' '
@@ -1344,7 +1401,7 @@ object fCadNCM: TfCadNCM
     Width = 400
     Padding = 20
     Left = 248
-    Top = 83
+    Top = 78
   end
   object ICMS: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1446,8 +1503,8 @@ object fCadNCM: TfCadNCM
     SQL.Strings = (
       'select UF, Nome'
       'from Estados')
-    Left = 72
-    Top = 703
+    Left = 312
+    Top = 78
   end
   object CSTICMS: TFDQuery
     Connection = UniMainModule.Conecta
@@ -1465,5 +1522,15 @@ object fCadNCM: TfCadNCM
     DataSet = CSTICMS
     Left = 160
     Top = 338
+  end
+  object TimerIA: TUniTimer
+    Interval = 3000
+    ClientEvent.Strings = (
+      'function(sender)'
+      '{'
+      ' '
+      '}')
+    Left = 248
+    Top = 130
   end
 end

@@ -450,6 +450,140 @@ type
     ProcessosImpDocumento_CargaTipo: TStringField;
     ProcessosImpMotivo_SituacaoEspecial: TStringField;
     ProcessosImpRegime_Aduaneiro: TSmallintField;
+    aCEMercante: TUniTabSheet;
+    PastaCE: TUniPageControl;
+    aCEConhecimento: TUniTabSheet;
+    aCETransporte: TUniTabSheet;
+    ScrollCETransporte: TUniScrollBox;
+    cCENavio: TUniDBEdit;
+    cCENavio_IMO: TUniDBEdit;
+    cCEViagem: TUniDBEdit;
+    cCEBandeira: TUniDBEdit;
+    cCEArmador: TUniDBEdit;
+    cCEArmador_CNPJ: TUniDBEdit;
+    cCEAgencia: TUniDBEdit;
+    cCEAgencia_CNPJ: TUniDBEdit;
+    cCEPorto_Embarque: TUniDBEdit;
+    cCEPorto_Desembarque: TUniDBEdit;
+    cCEPorto_Origem: TUniDBEdit;
+    cCEPorto_Destino: TUniDBEdit;
+    cCEPais_Origem: TUniDBEdit;
+    cCEPais_Procedencia: TUniDBEdit;
+    cCEData_Embarque: TUniDBEdit;
+    cCEData_ChegadaPrevista: TUniDBEdit;
+    cCEData_Chegada: TUniDBEdit;
+    cCEData_Desembarque: TUniDBEdit;
+    aCEPartes: TUniTabSheet;
+    ScrollCEPartes: TUniScrollBox;
+    cCEEmbarcador: TUniDBEdit;
+    cCEEmbarcador_Endereco: TUniDBEdit;
+    cCEConsignatario: TUniDBEdit;
+    cCEConsignatario_CNPJ: TUniDBEdit;
+    cCEConsignatario_CPF: TUniDBEdit;
+    cCEConsignatario_Endereco: TUniDBEdit;
+    cCENotificante: TUniDBEdit;
+    cCENotificante_Endereco: TUniDBEdit;
+    cCEAgente_Carga: TUniDBEdit;
+    cCEAgente_Carga_CNPJ: TUniDBEdit;
+    aCECarga: TUniTabSheet;
+    ScrollCECarga: TUniScrollBox;
+    cCEDescricao_Mercadoria: TUniDBMemo;
+    cCEMarcas_Numeros: TUniDBMemo;
+    cCEPeso_Bruto: TUniDBEdit;
+    cCECubagem: TUniDBEdit;
+    cCEQuantidade_Volumes: TUniDBEdit;
+    cCETipo_Volume: TUniDBEdit;
+    cCEQuantidade_Container: TUniDBEdit;
+    cCECarga_Perigosa: TUniDBEdit;
+    cCECarga_Refrigerada: TUniDBEdit;
+    aCEFrete: TUniTabSheet;
+    ScrollCEFrete: TUniScrollBox;
+    cCEModalidade_Frete: TUniDBEdit;
+    cCEMoeda_Frete: TUniDBEdit;
+    cCEValor_Frete: TUniDBEdit;
+    cCEValor_Despesas: TUniDBEdit;
+    cCEValor_FreteTotal: TUniDBEdit;
+    cCEValor_FretePrepaid: TUniDBEdit;
+    cCEValor_FreteCollect: TUniDBEdit;
+    cCELocal_Pagamento: TUniDBEdit;
+    aCEAFRMM: TUniTabSheet;
+    ScrollCEAFRMM: TUniScrollBox;
+    cCEAFRMM_BaseCalculo: TUniDBEdit;
+    cCEAFRMM_Aliquota: TUniDBEdit;
+    cCEAFRMM_Valor: TUniDBEdit;
+    cCEAFRMM_ValorPago: TUniDBEdit;
+    cCEAFRMM_DataPagamento: TUniDBEdit;
+    cCEAFRMM_Situacao: TUniDBEdit;
+    cCEAFRMM_Isencao: TUniDBEdit;
+    cCEAFRMM_Suspensao: TUniDBEdit;
+    cCEAFRMM_Beneficio: TUniDBEdit;
+    cCEAFRMM_TUM: TUniDBEdit;
+    aCEControle: TUniTabSheet;
+    ScrollCEControle: TUniScrollBox;
+    cCEBloqueado: TUniDBEdit;
+    cCEMotivo_Bloqueio: TUniDBMemo;
+    cCEPendencias: TUniDBMemo;
+    cCEPresenca_Carga: TUniDBEdit;
+    cCEData_PresencaCarga: TUniDBEdit;
+    cCERecinto_Aduaneiro: TUniDBEdit;
+    cCEURF_Despacho: TUniDBEdit;
+    cCEDUIMP: TUniDBEdit;
+    cCEDI: TUniDBEdit;
+    cCEObservacoes: TUniDBMemo;
+    cCEOrigem_Dados: TUniDBEdit;
+    cCEData_Consulta: TUniDBEdit;
+    cCEData_Inclusao: TUniDBEdit;
+    cCEData_Alteracao: TUniDBEdit;
+    cCERetorno_JSON: TUniDBMemo;
+    aCEDetItens: TUniTabSheet;
+    NavCEItens: TUniDBNavigator;
+    GradeCEItens: TUniDBGrid;
+    aCEDetFretes: TUniTabSheet;
+    NavCEFretes: TUniDBNavigator;
+    GradeCEFretes: TUniDBGrid;
+    aCEDetEventos: TUniTabSheet;
+    NavCEEventos: TUniDBNavigator;
+    GradeCEEventos: TUniDBGrid;
+    CEMercante: TFDQuery;
+    dsCEMercante: TDataSource;
+    CEMercanteItens: TFDQuery;
+    dsCEMercanteItens: TDataSource;
+    CEMercanteFretes: TFDQuery;
+    dsCEMercanteFretes: TDataSource;
+    CEMercanteEventos: TFDQuery;
+    dsCEMercanteEventos: TDataSource;
+    UniPanel12: TUniPanel;
+    UniPanel18: TUniPanel;
+    UniPanel19: TUniPanel;
+    UniPanel20: TUniPanel;
+    UniPanel21: TUniPanel;
+    UniPanel22: TUniPanel;
+    UniPanel23: TUniPanel;
+    cCENumero: TUniDBEdit;
+    cCENumero_Master: TUniDBEdit;
+    cCETipo: TUniDBEdit;
+    cCECategoria: TUniDBEdit;
+    cCESituacao: TUniDBEdit;
+    cCEConhecimento: TUniDBEdit;
+    cCEConhecimento_Master: TUniDBEdit;
+    cCEData_Emissao: TUniDBEdit;
+    cCEData_Registro: TUniDBEdit;
+    cCERUC: TUniDBEdit;
+    cCEManifesto: TUniDBEdit;
+    cCEEscala: TUniDBEdit;
+    GradeCE: TUniDBGrid;
+    UniPanel17: TUniPanel;
+    UniDBNavigator1: TUniDBNavigator;
+    UniSpeedButton1: TUniSpeedButton;
+    UniSpeedButton2: TUniSpeedButton;
+    UniSpeedButton3: TUniSpeedButton;
+    UniSpeedButton4: TUniSpeedButton;
+    UniSpeedButton5: TUniSpeedButton;
+    UniSpeedButton6: TUniSpeedButton;
+    UniButton1: TUniButton;
+    procedure CEAntesInserir(DataSet: TDataSet);
+    procedure CEAntesGravar(DataSet: TDataSet);
+    procedure CENovoRegistro(DataSet: TDataSet);
     procedure UniFrameCreate(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure LigaBotoes(Estado:boolean);
@@ -504,6 +638,38 @@ implementation
 {$R *.dfm}
 
 uses MainModule, Main;
+
+procedure TfComexProcessoImp.CEAntesInserir(DataSet: TDataSet);
+begin
+  if not ProcessosImp.Active or ProcessosImp.IsEmpty or (ProcessosImp.State <> dsBrowse) then raise Exception.Create('Grave o processo antes de incluir o CE.');
+  if DataSet <> CEMercante then if not CEMercante.Active or CEMercante.IsEmpty or (CEMercante.State <> dsBrowse) then raise Exception.Create('Grave o CE antes de incluir os detalhes.');
+end;
+
+procedure TfComexProcessoImp.CENovoRegistro(DataSet: TDataSet);
+begin
+  if DataSet = CEMercante then
+    DataSet.FieldByName('Registro_Processo').AsLargeInt := ProcessosImpRegistro.AsLargeInt
+  else
+    DataSet.FieldByName('Registro_CEMercante').AsInteger := CEMercante.FieldByName('Registro').AsInteger;
+end;
+
+procedure TfComexProcessoImp.CEAntesGravar(DataSet: TDataSet);
+var S: string; I: Integer;
+begin
+  CEAntesInserir(DataSet);
+  if DataSet = CEMercante then begin
+    S := Trim(DataSet.FieldByName('Numero').AsString);
+    if Length(S) <> 15 then
+      raise Exception.Create('Informe os 15 digitos do CE Mercante.');
+    for I := 1 to Length(S) do
+      if not CharInSet(S[I], ['0'..'9']) then
+        raise Exception.Create('O CE deve conter apenas numeros.');
+    DataSet.FieldByName('Numero').AsString := S;
+    DataSet.FieldByName('Data_Alteracao').AsDateTime := Now;
+    if DataSet.State = dsInsert then
+      DataSet.FieldByName('Data_Inclusao').AsDateTime := Now;
+  end;
+end;
 
 procedure TfComexProcessoImp.bAdicionarClick(Sender: TObject);
 begin
@@ -610,6 +776,7 @@ begin
      uniPanel8.Enabled  := not Estado;
      uniPanel9.Enabled  := not Estado;
      uniPanel10.Enabled := not Estado;
+     aCEMercante.TabVisible := Estado;
      if not Estado then Pasta.ActivePageIndex := 1;
 end;
 
@@ -785,7 +952,12 @@ begin
            sql.add('inner join Destinatarios dst on  dst.Codigo = inv.Exportador');
            open;
       end;
-
+{
+      CEMercante.Open;
+      CEMercanteItens.Open;
+      CEMercanteFretes.Open;
+      CEMercanteEventos.Open;
+      }
       GradeLista.Enabled := true;
       GradeLista.DataSource.DataSet.EnableControls;
 end;

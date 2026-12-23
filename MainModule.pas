@@ -25,7 +25,7 @@ type
     procedure UniGUIMainModuleCreate(Sender: TObject);
   private
     { Private declarations }
-    procedure UniGUIMainModuleDestroy(Sender: TObject);    
+    procedure CriaPastasCliente;
   public
     { Public declarations }
     mEmpresaAtiva
@@ -33,8 +33,13 @@ type
    ,mIdioma
    ,mMatricula
    ,mPath
+   ,mPathCliente
+   ,mPathTemp
    ,mLogoCyber
-   ,mLogoAtlas: string;
+   ,mLogoAtlas
+   ,mNomeEmpresa
+   ,mFotoUsuario
+   ,mLogoEmpresa: String;
   end;
 
 function UniMainModule: TUniMainModule;
@@ -86,9 +91,17 @@ begin
       FreeAndNil(aINI);
 end;
 
-procedure TUniMainModule.UniGUIMainModuleDestroy(Sender: TObject);
+procedure TUniMainModule.CriaPastasCliente;
 begin
+    ForceDirectories(mPathCliente + 'XML');
+    ForceDirectories(mPathCliente + 'DANFE');
+    ForceDirectories(mPathCliente + 'Documentos');
+    ForceDirectories(mPathCliente + 'Certificados');
+    ForceDirectories(mPathCliente + 'Imagens');
+    ForceDirectories(mPathTemp);
 end;
+
+
 
 initialization
   RegisterMainModuleClass(TUniMainModule);

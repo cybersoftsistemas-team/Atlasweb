@@ -8,7 +8,7 @@ Uses
   uniDBGrid, uniDBEdit, uniGroupBox, uniPageControl, uniDBCheckBox, uniDBComboBox, uniDBLookupComboBox, uniDBRadioGroup, uniScrollBox, uniSpeedButton, Funcoes, uniDBDateTimePicker, Vcl.Dialogs,
   Vcl.ExtDlgs, uniImage, uniDBMemo, IdTCPConnection, IdTCPClient, IdExplicitTLSClientServerBase, IdSMTP, IdIOHandler, IdIOHandlerStack, IdSSLOpenSSL, IdMessage, IdSSL, NFe_Util_2G_tlb, maskutils,
   Graphics, FireDAC.Phys.Intf, FireDAC.DApt.Intf, IdMessageClient, IdSMTPBase, IdComponent, IdIOHandlerSocket, IdBaseComponent, uniMemo, uniBitBtn, uniRadioGroup, uniDateTimePicker, uniMultiItem, 
-  uniComboBox, uniCheckBox, uniEdit, uniBasicGrid, uniSweetAlert, uniFileUpload;
+  uniComboBox, uniCheckBox, uniEdit, uniBasicGrid, uniSweetAlert, uniFileUpload, uniLabel;
 
 type
   TfCadEmpresas = class(TUniFrame)
@@ -229,6 +229,7 @@ type
     pAutoriz: TUniPanel;
     UniDBMemo8: TUniDBMemo;
     UniDBMemo9: TUniDBMemo;
+    lCaminho: TUniLabel;
     procedure UniFrameCreate(Sender: TObject);
     procedure UniDBLookupComboBox2Change(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
@@ -312,22 +313,13 @@ end;
 
 procedure TfCadEmpresas.bLogoCompleted(Sender: TObject; AStream: TFileStream);
 var
-  CaminhoDestino: string;
   FS: TFileStream;
 begin
      with Empresas do begin
           if bLogo.FileName <> '' then begin
-             if (NomeComputador = 'PROGRAMACAO1') or (NomeComputador = 'NOTE-DED') or (NomeComputador = 'DED-CASA') then begin
-                fieldbyname('Logo').AsString := uniMainModule.mPath + 'files\images\'+bLogo.FileName;
-             end else begin
-                fieldbyname('Logo').AsString := 'c:\Aplicativos\Atlas\files\images\'+bLogo.FileName;
-                // Salva o arquivo com o nome original
-                FS               := TFileStream.Create('c:\Aplicativos\Atlas\files\images\' + bLogo.FileName, fmCreate);
-                AStream.Position := 0;
-                FS.CopyFrom(AStream, AStream.Size);
-                FS.Free;
-             end;
-             if fileexists(FieldByName('Logo').AsString) then iLogo.Picture.LoadFromFile(FieldByName('Logo').AsString);
+             lCaminho.Caption := IncludeTrailingPathDelimiter(UniServerModule.StartPath) + 'files\images\logos\' + bLogo.FileName;
+             fieldbyname('Logo').AsString := bLogo.FileName;
+             if fileexists(lCaminho.Caption) then iLogo.Picture.LoadFromFile(lCaminho.Caption);
           end;
      end;
 end;
@@ -368,7 +360,8 @@ procedure TfCadEmpresas.EmpresasAfterScroll(DataSet: TDataSet);
 begin
      with Empresas do begin
           iLogo.Picture := nil;
-          if fileexists(FieldByName('Logo').AsString) then iLogo.Picture.LoadFromFile(FieldByName('Logo').AsString);
+          lCaminho.Caption := IncludeTrailingPathDelimiter(UniServerModule.StartPath) + 'files\images\logos\' + fieldbyname('Logo').asstring;
+          if fileexists(lCaminho.Caption) then iLogo.Picture.LoadFromFile(lCaminho.Caption);
      end;
 end;
 
@@ -525,6 +518,11 @@ begin
      with ClassTrib do begin 
           sql.clear;
           sql.add('select Codigo, Descricao from ClassificacaoTributEmp order by Codigo');
+          open;
+     end;
+     with Modelos do begin
+          sql.clear;
+          sql.add('select Codigo, Descricao from ModelosDocumentos order by Descricao');
           open;
      end;
 end;

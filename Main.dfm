@@ -4,6 +4,7 @@ object MainForm: TMainForm
   ClientHeight = 777
   ClientWidth = 1454
   Caption = 'MainForm'
+  OnShow = UniFormShow
   BorderStyle = bsNone
   WindowState = wsMaximized
   OldCreateOrder = False
@@ -43,6 +44,7 @@ object MainForm: TMainForm
           'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
           '= '#39'Pasta'#39';'#13#10'}')
       TabOrder = 1
+      ExplicitTop = 67
       object pInicio: TUniTabSheet
         Hint = ''
         Caption = 'Inicio'
@@ -215,13 +217,15 @@ object MainForm: TMainForm
       ShowCaption = False
       Caption = 'pFoto'
       object iLogoEmpresa: TUniImage
-        Left = 1
-        Top = 1
-        Width = 122
-        Height = 61
+        AlignWithMargins = True
+        Left = 4
+        Top = 4
+        Width = 116
+        Height = 55
         Hint = ''
         Center = True
         Stretch = True
+        Proportional = True
         Align = alClient
         Transparent = True
         FitWidth = True

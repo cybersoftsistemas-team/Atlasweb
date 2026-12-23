@@ -23,7 +23,7 @@ object fComexProcessoImp: TfComexProcessoImp
     object Navega: TUniDBNavigator
       Left = 0
       Top = 0
-      Width = 143
+      Width = 160
       Height = 35
       Cursor = crHandPoint
       Hint = ''
@@ -34,12 +34,13 @@ object fComexProcessoImp: TfComexProcessoImp
       TabOrder = 1
     end
     object bAdicionar: TUniSpeedButton
-      Left = 140
+      Left = 160
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Adicionar novo registro.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -48,12 +49,13 @@ object fComexProcessoImp: TfComexProcessoImp
       OnClick = bAdicionarClick
     end
     object bEditar: TUniSpeedButton
-      Left = 181
+      Left = 201
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Editar registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -62,12 +64,13 @@ object fComexProcessoImp: TfComexProcessoImp
       OnClick = bEditarClick
     end
     object bExcluir: TUniSpeedButton
-      Left = 222
+      Left = 242
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Excluir registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -76,12 +79,13 @@ object fComexProcessoImp: TfComexProcessoImp
       OnClick = bExcluirClick
     end
     object bCancelar: TUniSpeedButton
-      Left = 304
+      Left = 324
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Cancelar modifica'#231#245'es feitas no registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -90,12 +94,13 @@ object fComexProcessoImp: TfComexProcessoImp
       OnClick = bCancelarClick
     end
     object bGravar: TUniSpeedButton
-      Left = 263
+      Left = 283
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Salva o registro corrente.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -104,12 +109,13 @@ object fComexProcessoImp: TfComexProcessoImp
       OnClick = bGravarClick
     end
     object bFechar: TUniSpeedButton
-      Left = 467
+      Left = 487
       Top = 0
       Width = 41
       Height = 35
       Hint = 'Fecha a tela de cadastro atual.'
       Caption = ''
+      Align = alLeft
       ParentColor = False
       IconAlign = iaCenter
       Images = UniMainModule.imgBotoes
@@ -118,7 +124,7 @@ object fComexProcessoImp: TfComexProcessoImp
       OnClick = bFecharClick
     end
     object bAdicoes: TUniButton
-      Left = 345
+      Left = 365
       Top = 0
       Width = 122
       Height = 35
@@ -127,6 +133,7 @@ object fComexProcessoImp: TfComexProcessoImp
       ShowHint = True
       ParentShowHint = False
       Caption = 'Itens DI [0000]'
+      Align = alLeft
       ParentFont = False
       Font.Style = [fsBold]
       TabOrder = 8
@@ -138,7 +145,7 @@ object fComexProcessoImp: TfComexProcessoImp
     Width = 1300
     Height = 1165
     Hint = ''
-    ActivePage = UniTabSheet3
+    ActivePage = aCEMercante
     Align = alClient
     TabOrder = 0
     object aLista: TUniTabSheet
@@ -2010,6 +2017,1770 @@ object fComexProcessoImp: TfComexProcessoImp
         end
       end
     end
+    object aCEMercante: TUniTabSheet
+      Hint = ''
+      Caption = 'CE Mercante'
+      object PastaCE: TUniPageControl
+        Left = 0
+        Top = 0
+        Width = 1292
+        Height = 1137
+        Hint = ''
+        ActivePage = aCETransporte
+        Align = alClient
+        TabOrder = 0
+        object aCEConhecimento: TUniTabSheet
+          Hint = ''
+          Caption = 'Conhecimento'
+          DesignSize = (
+            1284
+            1109)
+          object UniPanel12: TUniPanel
+            Left = 43
+            Top = 42
+            Width = 1126
+            Height = 604
+            Hint = ''
+            Enabled = False
+            ShowHint = True
+            ParentShowHint = False
+            Anchors = [akTop]
+            TabOrder = 0
+            ClientEvents.UniEvents.Strings = (
+              
+                'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+                ' '#39'Ficha'#39';'#13#10'}')
+            BorderStyle = ubsNone
+            TitleVisible = True
+            TitleAlign = taCenter
+            Title = 'RELA'#199#195'O DE DOCUMENTOS'
+            Caption = ''
+            Color = clTeal
+            object cCENumero: TUniDBEdit
+              Left = 20
+              Top = 52
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Numero'
+              DataSource = dsCEMercante
+              TabOrder = 1
+              FieldLabel = 'Numero'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCENumero_Master: TUniDBEdit
+              Left = 570
+              Top = 52
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Numero_Master'
+              DataSource = dsCEMercante
+              TabOrder = 2
+              FieldLabel = 'Numero Master'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCETipo: TUniDBEdit
+              Left = 20
+              Top = 82
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Tipo'
+              DataSource = dsCEMercante
+              TabOrder = 3
+              FieldLabel = 'Tipo'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCECategoria: TUniDBEdit
+              Left = 570
+              Top = 82
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Categoria'
+              DataSource = dsCEMercante
+              TabOrder = 4
+              FieldLabel = 'Categoria'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCESituacao: TUniDBEdit
+              Left = 20
+              Top = 112
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Situacao'
+              DataSource = dsCEMercante
+              TabOrder = 5
+              FieldLabel = 'Situacao'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCEConhecimento: TUniDBEdit
+              Left = 570
+              Top = 112
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Conhecimento'
+              DataSource = dsCEMercante
+              TabOrder = 6
+              FieldLabel = 'Conhecimento'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCEConhecimento_Master: TUniDBEdit
+              Left = 20
+              Top = 143
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Conhecimento_Master'
+              DataSource = dsCEMercante
+              TabOrder = 7
+              FieldLabel = 'Conhecimento Master'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCEData_Emissao: TUniDBEdit
+              Left = 570
+              Top = 143
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Data_Emissao'
+              DataSource = dsCEMercante
+              TabOrder = 8
+              FieldLabel = 'Data Emissao'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCEData_Registro: TUniDBEdit
+              Left = 20
+              Top = 174
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Data_Registro'
+              DataSource = dsCEMercante
+              TabOrder = 9
+              FieldLabel = 'Data Registro'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCERUC: TUniDBEdit
+              Left = 570
+              Top = 174
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'RUC'
+              DataSource = dsCEMercante
+              TabOrder = 10
+              FieldLabel = 'RUC'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCEManifesto: TUniDBEdit
+              Left = 20
+              Top = 205
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Manifesto'
+              DataSource = dsCEMercante
+              TabOrder = 11
+              FieldLabel = 'Manifesto'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object cCEEscala: TUniDBEdit
+              Left = 570
+              Top = 205
+              Width = 530
+              Height = 28
+              Hint = ''
+              ShowHint = True
+              DataField = 'Escala'
+              DataSource = dsCEMercante
+              TabOrder = 12
+              FieldLabel = 'Escala'
+              FieldLabelWidth = 175
+              BorderStyle = ubsInset
+            end
+            object GradeCE: TUniDBGrid
+              AlignWithMargins = True
+              Left = 3
+              Top = 287
+              Width = 1120
+              Height = 314
+              Hint = ''
+              ShowHint = True
+              DataSource = dsCEMercante
+              Options = [dgEditing, dgTitles, dgColumnResize, dgColLines, dgRowLines, dgConfirmDelete, dgCancelOnExit]
+              LoadMask.Message = 'Loading data...'
+              Align = alBottom
+              TabOrder = 13
+              Columns = <
+                item
+                  FieldName = 'Numero'
+                  Title.Caption = 'Numero'
+                  Width = 145
+                end
+                item
+                  FieldName = 'Numero_Master'
+                  Title.Caption = 'Numero Master'
+                  Width = 145
+                end
+                item
+                  FieldName = 'Tipo'
+                  Title.Caption = 'Tipo'
+                  Width = 145
+                end
+                item
+                  FieldName = 'Conhecimento'
+                  Title.Caption = 'Conhecimento'
+                  Width = 145
+                end
+                item
+                  FieldName = 'Navio'
+                  Title.Caption = 'Navio'
+                  Width = 145
+                end
+                item
+                  FieldName = 'Situacao'
+                  Title.Caption = 'Situacao'
+                  Width = 145
+                end>
+            end
+            object UniPanel17: TUniPanel
+              Left = 0
+              Top = 0
+              Width = 1126
+              Height = 35
+              Hint = ''
+              ShowHint = True
+              Align = alTop
+              TabOrder = 14
+              ClientEvents.UniEvents.Strings = (
+                
+                  'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+                  '= '#39'Pasta'#39';'#13#10'}')
+              BorderStyle = ubsNone
+              Caption = ''
+              Color = 5526569
+              object UniDBNavigator1: TUniDBNavigator
+                Left = 0
+                Top = 0
+                Width = 160
+                Height = 35
+                Cursor = crHandPoint
+                Hint = ''
+                ShowHint = True
+                DataSource = dsProcessosImp
+                VisibleButtons = [nbFirst, nbPrior, nbNext, nbLast]
+                IconSet = icsFontAwesome
+                Align = alLeft
+                TabOrder = 1
+              end
+              object UniSpeedButton1: TUniSpeedButton
+                Left = 160
+                Top = 0
+                Width = 41
+                Height = 35
+                Hint = 'Adicionar novo registro.'
+                ShowHint = True
+                Caption = ''
+                Align = alLeft
+                ParentColor = False
+                IconAlign = iaCenter
+                Images = UniMainModule.imgBotoes
+                ImageIndex = 0
+                TabOrder = 2
+                OnClick = bAdicionarClick
+              end
+              object UniSpeedButton2: TUniSpeedButton
+                Left = 201
+                Top = 0
+                Width = 41
+                Height = 35
+                Hint = 'Editar registro corrente.'
+                ShowHint = True
+                Caption = ''
+                Align = alLeft
+                ParentColor = False
+                IconAlign = iaCenter
+                Images = UniMainModule.imgBotoes
+                ImageIndex = 1
+                TabOrder = 3
+                OnClick = bEditarClick
+              end
+              object UniSpeedButton3: TUniSpeedButton
+                Left = 242
+                Top = 0
+                Width = 41
+                Height = 35
+                Hint = 'Excluir registro corrente.'
+                ShowHint = True
+                Caption = ''
+                Align = alLeft
+                ParentColor = False
+                IconAlign = iaCenter
+                Images = UniMainModule.imgBotoes
+                ImageIndex = 2
+                TabOrder = 4
+                OnClick = bExcluirClick
+              end
+              object UniSpeedButton4: TUniSpeedButton
+                Left = 324
+                Top = 0
+                Width = 41
+                Height = 35
+                Hint = 'Cancelar modifica'#231#245'es feitas no registro corrente.'
+                ShowHint = True
+                Caption = ''
+                Align = alLeft
+                ParentColor = False
+                IconAlign = iaCenter
+                Images = UniMainModule.imgBotoes
+                ImageIndex = 3
+                TabOrder = 6
+                OnClick = bCancelarClick
+              end
+              object UniSpeedButton5: TUniSpeedButton
+                Left = 283
+                Top = 0
+                Width = 41
+                Height = 35
+                Hint = 'Salva o registro corrente.'
+                ShowHint = True
+                Caption = ''
+                Align = alLeft
+                ParentColor = False
+                IconAlign = iaCenter
+                Images = UniMainModule.imgBotoes
+                ImageIndex = 4
+                TabOrder = 5
+                OnClick = bGravarClick
+              end
+              object UniSpeedButton6: TUniSpeedButton
+                Left = 487
+                Top = 0
+                Width = 41
+                Height = 35
+                Hint = 'Fecha a tela de cadastro atual.'
+                ShowHint = True
+                Caption = ''
+                Align = alLeft
+                ParentColor = False
+                IconAlign = iaCenter
+                Images = UniMainModule.imgBotoes
+                ImageIndex = 7
+                TabOrder = 7
+                OnClick = bFecharClick
+              end
+              object UniButton1: TUniButton
+                Left = 365
+                Top = 0
+                Width = 122
+                Height = 35
+                Cursor = crHandPoint
+                Hint = '  Cadastrar todos os itens da DI (Adi'#231#245'es).  '
+                ShowHint = True
+                ParentShowHint = False
+                Caption = 'Itens DI [0000]'
+                Align = alLeft
+                ParentFont = False
+                Font.Style = [fsBold]
+                TabOrder = 8
+              end
+            end
+          end
+        end
+        object aCETransporte: TUniTabSheet
+          Hint = ''
+          Caption = 'Transporte'
+          object ScrollCETransporte: TUniScrollBox
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 1109
+            Hint = ''
+            Align = alClient
+            TabOrder = 0
+            DesignSize = (
+              1282
+              1107)
+            ScrollHeight = 546
+            ScrollWidth = 1092
+            object cCENavio: TUniDBEdit
+              Left = 12
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Navio'
+              DataSource = dsCEMercante
+              TabOrder = 0
+              FieldLabel = 'Navio'
+              FieldLabelWidth = 175
+            end
+            object cCENavio_IMO: TUniDBEdit
+              Left = 562
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Navio_IMO'
+              DataSource = dsCEMercante
+              TabOrder = 1
+              FieldLabel = 'Navio IMO'
+              FieldLabelWidth = 175
+            end
+            object cCEViagem: TUniDBEdit
+              Left = 12
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Viagem'
+              DataSource = dsCEMercante
+              TabOrder = 2
+              FieldLabel = 'Viagem'
+              FieldLabelWidth = 175
+            end
+            object cCEBandeira: TUniDBEdit
+              Left = 562
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Bandeira'
+              DataSource = dsCEMercante
+              TabOrder = 3
+              FieldLabel = 'Bandeira'
+              FieldLabelWidth = 175
+            end
+            object cCEArmador: TUniDBEdit
+              Left = 12
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Armador'
+              DataSource = dsCEMercante
+              TabOrder = 4
+              FieldLabel = 'Armador'
+              FieldLabelWidth = 175
+            end
+            object cCEArmador_CNPJ: TUniDBEdit
+              Left = 562
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Armador_CNPJ'
+              DataSource = dsCEMercante
+              TabOrder = 5
+              FieldLabel = 'Armador CNPJ'
+              FieldLabelWidth = 175
+            end
+            object cCEAgencia: TUniDBEdit
+              Left = 12
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Agencia'
+              DataSource = dsCEMercante
+              TabOrder = 6
+              FieldLabel = 'Agencia'
+              FieldLabelWidth = 175
+            end
+            object cCEAgencia_CNPJ: TUniDBEdit
+              Left = 562
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Agencia_CNPJ'
+              DataSource = dsCEMercante
+              TabOrder = 7
+              FieldLabel = 'Agencia CNPJ'
+              FieldLabelWidth = 175
+            end
+            object cCEPorto_Embarque: TUniDBEdit
+              Left = 12
+              Top = 136
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Porto_Embarque'
+              DataSource = dsCEMercante
+              TabOrder = 8
+              FieldLabel = 'Porto Embarque'
+              FieldLabelWidth = 175
+            end
+            object cCEPorto_Desembarque: TUniDBEdit
+              Left = 562
+              Top = 136
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Porto_Desembarque'
+              DataSource = dsCEMercante
+              TabOrder = 9
+              FieldLabel = 'Porto Desembarque'
+              FieldLabelWidth = 175
+            end
+            object cCEPorto_Origem: TUniDBEdit
+              Left = 12
+              Top = 167
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Porto_Origem'
+              DataSource = dsCEMercante
+              TabOrder = 10
+              FieldLabel = 'Porto Origem'
+              FieldLabelWidth = 175
+            end
+            object cCEPorto_Destino: TUniDBEdit
+              Left = 562
+              Top = 167
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Porto_Destino'
+              DataSource = dsCEMercante
+              TabOrder = 11
+              FieldLabel = 'Porto Destino'
+              FieldLabelWidth = 175
+            end
+            object cCEPais_Origem: TUniDBEdit
+              Left = 12
+              Top = 198
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Pais_Origem'
+              DataSource = dsCEMercante
+              TabOrder = 12
+              FieldLabel = 'Pais Origem'
+              FieldLabelWidth = 175
+            end
+            object cCEPais_Procedencia: TUniDBEdit
+              Left = 562
+              Top = 198
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Pais_Procedencia'
+              DataSource = dsCEMercante
+              TabOrder = 13
+              FieldLabel = 'Pais Procedencia'
+              FieldLabelWidth = 175
+            end
+            object cCEData_Embarque: TUniDBEdit
+              Left = 12
+              Top = 229
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_Embarque'
+              DataSource = dsCEMercante
+              TabOrder = 14
+              FieldLabel = 'Data Embarque'
+              FieldLabelWidth = 175
+            end
+            object cCEData_ChegadaPrevista: TUniDBEdit
+              Left = 562
+              Top = 229
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_ChegadaPrevista'
+              DataSource = dsCEMercante
+              TabOrder = 15
+              FieldLabel = 'Data ChegadaPrevista'
+              FieldLabelWidth = 175
+            end
+            object cCEData_Chegada: TUniDBEdit
+              Left = 12
+              Top = 260
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_Chegada'
+              DataSource = dsCEMercante
+              TabOrder = 16
+              FieldLabel = 'Data Chegada'
+              FieldLabelWidth = 175
+            end
+            object cCEData_Desembarque: TUniDBEdit
+              Left = 562
+              Top = 260
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_Desembarque'
+              DataSource = dsCEMercante
+              TabOrder = 17
+              FieldLabel = 'Data Desembarque'
+              FieldLabelWidth = 175
+            end
+            object UniPanel18: TUniPanel
+              Left = 379
+              Top = 355
+              Width = 312
+              Height = 191
+              Hint = ''
+              Enabled = False
+              ShowHint = True
+              ParentShowHint = False
+              Anchors = [akTop]
+              TabOrder = 18
+              ClientEvents.UniEvents.Strings = (
+                
+                  'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+                  ' '#39'Ficha'#39';'#13#10'}')
+              BorderStyle = ubsNone
+              TitleVisible = True
+              TitleAlign = taCenter
+              Title = 'RELA'#199#195'O DE DOCUMENTOS'
+              Caption = ''
+              Color = clTeal
+            end
+          end
+        end
+        object aCEPartes: TUniTabSheet
+          Hint = ''
+          Caption = 'Partes'
+          object ScrollCEPartes: TUniScrollBox
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 1109
+            Hint = ''
+            Align = alClient
+            TabOrder = 0
+            DesignSize = (
+              1282
+              1107)
+            ScrollHeight = 516
+            ScrollWidth = 1092
+            object cCEEmbarcador: TUniDBEdit
+              Left = 12
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Embarcador'
+              DataSource = dsCEMercante
+              TabOrder = 0
+              FieldLabel = 'Embarcador'
+              FieldLabelWidth = 175
+            end
+            object cCEEmbarcador_Endereco: TUniDBEdit
+              Left = 562
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Embarcador_Endereco'
+              DataSource = dsCEMercante
+              TabOrder = 1
+              FieldLabel = 'Embarcador Endereco'
+              FieldLabelWidth = 175
+            end
+            object cCEConsignatario: TUniDBEdit
+              Left = 12
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Consignatario'
+              DataSource = dsCEMercante
+              TabOrder = 2
+              FieldLabel = 'Consignatario'
+              FieldLabelWidth = 175
+            end
+            object cCEConsignatario_CNPJ: TUniDBEdit
+              Left = 562
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Consignatario_CNPJ'
+              DataSource = dsCEMercante
+              TabOrder = 3
+              FieldLabel = 'Consignatario CNPJ'
+              FieldLabelWidth = 175
+            end
+            object cCEConsignatario_CPF: TUniDBEdit
+              Left = 12
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Consignatario_CPF'
+              DataSource = dsCEMercante
+              TabOrder = 4
+              FieldLabel = 'Consignatario CPF'
+              FieldLabelWidth = 175
+            end
+            object cCEConsignatario_Endereco: TUniDBEdit
+              Left = 562
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Consignatario_Endereco'
+              DataSource = dsCEMercante
+              TabOrder = 5
+              FieldLabel = 'Consignatario Endereco'
+              FieldLabelWidth = 175
+            end
+            object cCENotificante: TUniDBEdit
+              Left = 12
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Notificante'
+              DataSource = dsCEMercante
+              TabOrder = 6
+              FieldLabel = 'Notificante'
+              FieldLabelWidth = 175
+            end
+            object cCENotificante_Endereco: TUniDBEdit
+              Left = 562
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Notificante_Endereco'
+              DataSource = dsCEMercante
+              TabOrder = 7
+              FieldLabel = 'Notificante Endereco'
+              FieldLabelWidth = 175
+            end
+            object cCEAgente_Carga: TUniDBEdit
+              Left = 12
+              Top = 136
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Agente_Carga'
+              DataSource = dsCEMercante
+              TabOrder = 8
+              FieldLabel = 'Agente Carga'
+              FieldLabelWidth = 175
+            end
+            object cCEAgente_Carga_CNPJ: TUniDBEdit
+              Left = 562
+              Top = 136
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Agente_Carga_CNPJ'
+              DataSource = dsCEMercante
+              TabOrder = 9
+              FieldLabel = 'Agente Carga CNPJ'
+              FieldLabelWidth = 175
+            end
+            object UniPanel19: TUniPanel
+              Left = 449
+              Top = 325
+              Width = 312
+              Height = 191
+              Hint = ''
+              Enabled = False
+              ShowHint = True
+              ParentShowHint = False
+              Anchors = [akTop]
+              TabOrder = 10
+              ClientEvents.UniEvents.Strings = (
+                
+                  'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+                  ' '#39'Ficha'#39';'#13#10'}')
+              BorderStyle = ubsNone
+              TitleVisible = True
+              TitleAlign = taCenter
+              Title = 'RELA'#199#195'O DE DOCUMENTOS'
+              Caption = ''
+              Color = clTeal
+            end
+          end
+        end
+        object aCECarga: TUniTabSheet
+          Hint = ''
+          Caption = 'Carga'
+          object ScrollCECarga: TUniScrollBox
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 1109
+            Hint = ''
+            Align = alClient
+            TabOrder = 0
+            DesignSize = (
+              1282
+              1107)
+            ScrollHeight = 515
+            ScrollWidth = 1092
+            object cCEDescricao_Mercadoria: TUniDBMemo
+              Left = 12
+              Top = 12
+              Width = 530
+              Height = 80
+              Hint = ''
+              DataField = 'Descricao_Mercadoria'
+              DataSource = dsCEMercante
+              TabOrder = 0
+              FieldLabel = 'Descricao Mercadoria'
+              FieldLabelWidth = 175
+            end
+            object cCEMarcas_Numeros: TUniDBMemo
+              Left = 562
+              Top = 12
+              Width = 530
+              Height = 80
+              Hint = ''
+              DataField = 'Marcas_Numeros'
+              DataSource = dsCEMercante
+              TabOrder = 1
+              FieldLabel = 'Marcas Numeros'
+              FieldLabelWidth = 175
+            end
+            object cCEPeso_Bruto: TUniDBEdit
+              Left = 12
+              Top = 95
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Peso_Bruto'
+              DataSource = dsCEMercante
+              TabOrder = 2
+              FieldLabel = 'Peso Bruto'
+              FieldLabelWidth = 175
+            end
+            object cCECubagem: TUniDBEdit
+              Left = 562
+              Top = 95
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Cubagem'
+              DataSource = dsCEMercante
+              TabOrder = 3
+              FieldLabel = 'Cubagem'
+              FieldLabelWidth = 175
+            end
+            object cCEQuantidade_Volumes: TUniDBEdit
+              Left = 12
+              Top = 126
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Quantidade_Volumes'
+              DataSource = dsCEMercante
+              TabOrder = 4
+              FieldLabel = 'Quantidade Volumes'
+              FieldLabelWidth = 175
+            end
+            object cCETipo_Volume: TUniDBEdit
+              Left = 562
+              Top = 126
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Tipo_Volume'
+              DataSource = dsCEMercante
+              TabOrder = 5
+              FieldLabel = 'Tipo Volume'
+              FieldLabelWidth = 175
+            end
+            object cCEQuantidade_Container: TUniDBEdit
+              Left = 12
+              Top = 157
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Quantidade_Container'
+              DataSource = dsCEMercante
+              TabOrder = 6
+              FieldLabel = 'Quantidade Container'
+              FieldLabelWidth = 175
+            end
+            object cCECarga_Perigosa: TUniDBEdit
+              Left = 562
+              Top = 157
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Carga_Perigosa'
+              DataSource = dsCEMercante
+              TabOrder = 7
+              FieldLabel = 'Carga Perigosa'
+              FieldLabelWidth = 175
+            end
+            object cCECarga_Refrigerada: TUniDBEdit
+              Left = 12
+              Top = 188
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Carga_Refrigerada'
+              DataSource = dsCEMercante
+              TabOrder = 8
+              FieldLabel = 'Carga Refrigerada'
+              FieldLabelWidth = 175
+            end
+            object UniPanel20: TUniPanel
+              Left = 413
+              Top = 324
+              Width = 312
+              Height = 191
+              Hint = ''
+              Enabled = False
+              ShowHint = True
+              ParentShowHint = False
+              Anchors = [akTop]
+              TabOrder = 9
+              ClientEvents.UniEvents.Strings = (
+                
+                  'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+                  ' '#39'Ficha'#39';'#13#10'}')
+              BorderStyle = ubsNone
+              TitleVisible = True
+              TitleAlign = taCenter
+              Title = 'RELA'#199#195'O DE DOCUMENTOS'
+              Caption = ''
+              Color = clTeal
+            end
+          end
+        end
+        object aCEFrete: TUniTabSheet
+          Hint = ''
+          Caption = 'Frete'
+          object ScrollCEFrete: TUniScrollBox
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 1109
+            Hint = ''
+            Align = alClient
+            TabOrder = 0
+            DesignSize = (
+              1282
+              1107)
+            ScrollHeight = 488
+            ScrollWidth = 1092
+            object cCEModalidade_Frete: TUniDBEdit
+              Left = 12
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Modalidade_Frete'
+              DataSource = dsCEMercante
+              TabOrder = 0
+              FieldLabel = 'Modalidade Frete'
+              FieldLabelWidth = 175
+            end
+            object cCEMoeda_Frete: TUniDBEdit
+              Left = 562
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Moeda_Frete'
+              DataSource = dsCEMercante
+              TabOrder = 1
+              FieldLabel = 'Moeda Frete'
+              FieldLabelWidth = 175
+            end
+            object cCEValor_Frete: TUniDBEdit
+              Left = 14
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Valor_Frete'
+              DataSource = dsCEMercante
+              TabOrder = 2
+              FieldLabel = 'Valor Frete'
+              FieldLabelWidth = 175
+            end
+            object cCEValor_Despesas: TUniDBEdit
+              Left = 562
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Valor_Despesas'
+              DataSource = dsCEMercante
+              TabOrder = 3
+              FieldLabel = 'Valor Despesas'
+              FieldLabelWidth = 175
+            end
+            object cCEValor_FreteTotal: TUniDBEdit
+              Left = 12
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Valor_FreteTotal'
+              DataSource = dsCEMercante
+              TabOrder = 4
+              FieldLabel = 'Valor FreteTotal'
+              FieldLabelWidth = 175
+            end
+            object cCEValor_FretePrepaid: TUniDBEdit
+              Left = 562
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Valor_FretePrepaid'
+              DataSource = dsCEMercante
+              TabOrder = 5
+              FieldLabel = 'Valor FretePrepaid'
+              FieldLabelWidth = 175
+            end
+            object cCEValor_FreteCollect: TUniDBEdit
+              Left = 12
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Valor_FreteCollect'
+              DataSource = dsCEMercante
+              TabOrder = 6
+              FieldLabel = 'Valor FreteCollect'
+              FieldLabelWidth = 175
+            end
+            object cCELocal_Pagamento: TUniDBEdit
+              Left = 562
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Local_Pagamento'
+              DataSource = dsCEMercante
+              TabOrder = 7
+              FieldLabel = 'Local Pagamento'
+              FieldLabelWidth = 175
+            end
+            object UniPanel21: TUniPanel
+              Left = 428
+              Top = 297
+              Width = 312
+              Height = 191
+              Hint = ''
+              Enabled = False
+              ShowHint = True
+              ParentShowHint = False
+              Anchors = [akTop]
+              TabOrder = 8
+              ClientEvents.UniEvents.Strings = (
+                
+                  'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+                  ' '#39'Ficha'#39';'#13#10'}')
+              BorderStyle = ubsNone
+              TitleVisible = True
+              TitleAlign = taCenter
+              Title = 'RELA'#199#195'O DE DOCUMENTOS'
+              Caption = ''
+              Color = clTeal
+            end
+          end
+        end
+        object aCEAFRMM: TUniTabSheet
+          Hint = ''
+          Caption = 'AFRMM'
+          object ScrollCEAFRMM: TUniScrollBox
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 1109
+            Hint = ''
+            Align = alClient
+            TabOrder = 0
+            DesignSize = (
+              1282
+              1107)
+            ScrollHeight = 496
+            ScrollWidth = 1092
+            object cCEAFRMM_BaseCalculo: TUniDBEdit
+              Left = 12
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_BaseCalculo'
+              DataSource = dsCEMercante
+              TabOrder = 0
+              FieldLabel = 'AFRMM BaseCalculo'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_Aliquota: TUniDBEdit
+              Left = 562
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_Aliquota'
+              DataSource = dsCEMercante
+              TabOrder = 1
+              FieldLabel = 'AFRMM Aliquota'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_Valor: TUniDBEdit
+              Left = 12
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_Valor'
+              DataSource = dsCEMercante
+              TabOrder = 2
+              FieldLabel = 'AFRMM Valor'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_ValorPago: TUniDBEdit
+              Left = 562
+              Top = 43
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_ValorPago'
+              DataSource = dsCEMercante
+              TabOrder = 3
+              FieldLabel = 'AFRMM ValorPago'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_DataPagamento: TUniDBEdit
+              Left = 12
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_DataPagamento'
+              DataSource = dsCEMercante
+              TabOrder = 4
+              FieldLabel = 'AFRMM DataPagamento'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_Situacao: TUniDBEdit
+              Left = 562
+              Top = 74
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_Situacao'
+              DataSource = dsCEMercante
+              TabOrder = 5
+              FieldLabel = 'AFRMM Situacao'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_Isencao: TUniDBEdit
+              Left = 12
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_Isencao'
+              DataSource = dsCEMercante
+              TabOrder = 6
+              FieldLabel = 'AFRMM Isencao'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_Suspensao: TUniDBEdit
+              Left = 562
+              Top = 105
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_Suspensao'
+              DataSource = dsCEMercante
+              TabOrder = 7
+              FieldLabel = 'AFRMM Suspensao'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_Beneficio: TUniDBEdit
+              Left = 12
+              Top = 136
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_Beneficio'
+              DataSource = dsCEMercante
+              TabOrder = 8
+              FieldLabel = 'AFRMM Beneficio'
+              FieldLabelWidth = 175
+            end
+            object cCEAFRMM_TUM: TUniDBEdit
+              Left = 562
+              Top = 136
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'AFRMM_TUM'
+              DataSource = dsCEMercante
+              TabOrder = 9
+              FieldLabel = 'AFRMM TUM'
+              FieldLabelWidth = 175
+            end
+            object UniPanel22: TUniPanel
+              Left = 436
+              Top = 305
+              Width = 312
+              Height = 191
+              Hint = ''
+              Enabled = False
+              ShowHint = True
+              ParentShowHint = False
+              Anchors = [akTop]
+              TabOrder = 10
+              ClientEvents.UniEvents.Strings = (
+                
+                  'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+                  ' '#39'Ficha'#39';'#13#10'}')
+              BorderStyle = ubsNone
+              TitleVisible = True
+              TitleAlign = taCenter
+              Title = 'RELA'#199#195'O DE DOCUMENTOS'
+              Caption = ''
+              Color = clTeal
+            end
+          end
+        end
+        object aCEControle: TUniTabSheet
+          Hint = ''
+          Caption = 'Controle'
+          object ScrollCEControle: TUniScrollBox
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 1109
+            Hint = ''
+            Align = alClient
+            TabOrder = 0
+            DesignSize = (
+              1282
+              1107)
+            ScrollHeight = 631
+            ScrollWidth = 1092
+            object cCEBloqueado: TUniDBEdit
+              Left = 12
+              Top = 12
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Bloqueado'
+              DataSource = dsCEMercante
+              TabOrder = 0
+              FieldLabel = 'Bloqueado'
+              FieldLabelWidth = 175
+            end
+            object cCEMotivo_Bloqueio: TUniDBMemo
+              Left = 562
+              Top = 12
+              Width = 530
+              Height = 80
+              Hint = ''
+              DataField = 'Motivo_Bloqueio'
+              DataSource = dsCEMercante
+              TabOrder = 1
+              FieldLabel = 'Motivo Bloqueio'
+              FieldLabelWidth = 175
+            end
+            object cCEPendencias: TUniDBMemo
+              Left = 12
+              Top = 35
+              Width = 530
+              Height = 80
+              Hint = ''
+              DataField = 'Pendencias'
+              DataSource = dsCEMercante
+              TabOrder = 2
+              FieldLabel = 'Pendencias'
+              FieldLabelWidth = 175
+            end
+            object cCEPresenca_Carga: TUniDBEdit
+              Left = 562
+              Top = 115
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Presenca_Carga'
+              DataSource = dsCEMercante
+              TabOrder = 3
+              FieldLabel = 'Presenca Carga'
+              FieldLabelWidth = 175
+            end
+            object cCEData_PresencaCarga: TUniDBEdit
+              Left = 12
+              Top = 146
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_PresencaCarga'
+              DataSource = dsCEMercante
+              TabOrder = 4
+              FieldLabel = 'Data PresencaCarga'
+              FieldLabelWidth = 175
+            end
+            object cCERecinto_Aduaneiro: TUniDBEdit
+              Left = 562
+              Top = 146
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Recinto_Aduaneiro'
+              DataSource = dsCEMercante
+              TabOrder = 5
+              FieldLabel = 'Recinto Aduaneiro'
+              FieldLabelWidth = 175
+            end
+            object cCEURF_Despacho: TUniDBEdit
+              Left = 12
+              Top = 177
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'URF_Despacho'
+              DataSource = dsCEMercante
+              TabOrder = 6
+              FieldLabel = 'URF Despacho'
+              FieldLabelWidth = 175
+            end
+            object cCEDUIMP: TUniDBEdit
+              Left = 562
+              Top = 177
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'DUIMP'
+              DataSource = dsCEMercante
+              TabOrder = 7
+              FieldLabel = 'DUIMP'
+              FieldLabelWidth = 175
+            end
+            object cCEDI: TUniDBEdit
+              Left = 12
+              Top = 208
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'DI'
+              DataSource = dsCEMercante
+              TabOrder = 8
+              FieldLabel = 'DI'
+              FieldLabelWidth = 175
+            end
+            object cCEObservacoes: TUniDBMemo
+              Left = 562
+              Top = 208
+              Width = 530
+              Height = 80
+              Hint = ''
+              DataField = 'Observacoes'
+              DataSource = dsCEMercante
+              TabOrder = 9
+              FieldLabel = 'Observacoes'
+              FieldLabelWidth = 175
+            end
+            object cCEOrigem_Dados: TUniDBEdit
+              Left = 12
+              Top = 290
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Origem_Dados'
+              DataSource = dsCEMercante
+              TabOrder = 10
+              ReadOnly = True
+              FieldLabel = 'Origem Dados'
+              FieldLabelWidth = 175
+            end
+            object cCEData_Consulta: TUniDBEdit
+              Left = 562
+              Top = 290
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_Consulta'
+              DataSource = dsCEMercante
+              TabOrder = 11
+              ReadOnly = True
+              FieldLabel = 'Data Consulta'
+              FieldLabelWidth = 175
+            end
+            object cCEData_Inclusao: TUniDBEdit
+              Left = 12
+              Top = 321
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_Inclusao'
+              DataSource = dsCEMercante
+              TabOrder = 12
+              ReadOnly = True
+              FieldLabel = 'Data Inclusao'
+              FieldLabelWidth = 175
+            end
+            object cCEData_Alteracao: TUniDBEdit
+              Left = 562
+              Top = 321
+              Width = 530
+              Height = 28
+              Hint = ''
+              DataField = 'Data_Alteracao'
+              DataSource = dsCEMercante
+              TabOrder = 13
+              ReadOnly = True
+              FieldLabel = 'Data Alteracao'
+              FieldLabelWidth = 175
+            end
+            object cCERetorno_JSON: TUniDBMemo
+              Left = 12
+              Top = 352
+              Width = 530
+              Height = 80
+              Hint = ''
+              DataField = 'Retorno_JSON'
+              DataSource = dsCEMercante
+              ReadOnly = True
+              TabOrder = 14
+              FieldLabel = 'Retorno JSON'
+              FieldLabelWidth = 175
+            end
+            object UniPanel23: TUniPanel
+              Left = 654
+              Top = 440
+              Width = 312
+              Height = 191
+              Hint = ''
+              Enabled = False
+              ShowHint = True
+              ParentShowHint = False
+              Anchors = [akTop]
+              TabOrder = 15
+              ClientEvents.UniEvents.Strings = (
+                
+                  'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+                  ' '#39'Ficha'#39';'#13#10'}')
+              BorderStyle = ubsNone
+              TitleVisible = True
+              TitleAlign = taCenter
+              Title = 'RELA'#199#195'O DE DOCUMENTOS'
+              Caption = ''
+              Color = clTeal
+            end
+          end
+        end
+        object aCEDetItens: TUniTabSheet
+          Hint = ''
+          Caption = 'Itens'
+          object NavCEItens: TUniDBNavigator
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 32
+            Hint = ''
+            DataSource = dsCEMercanteItens
+            Align = alTop
+            TabOrder = 0
+          end
+          object GradeCEItens: TUniDBGrid
+            Left = 0
+            Top = 32
+            Width = 1284
+            Height = 1077
+            Hint = ''
+            DataSource = dsCEMercanteItens
+            Options = [dgEditing, dgTitles, dgColumnResize, dgColLines, dgRowLines, dgConfirmDelete, dgCancelOnExit]
+            LoadMask.Message = 'Loading data...'
+            Align = alClient
+            TabOrder = 1
+            Columns = <
+              item
+                FieldName = 'Item'
+                Title.Caption = 'Item'
+                Width = 145
+              end
+              item
+                FieldName = 'Tipo_Carga'
+                Title.Caption = 'Tipo Carga'
+                Width = 145
+              end
+              item
+                FieldName = 'Container'
+                Title.Caption = 'Container'
+                Width = 145
+              end
+              item
+                FieldName = 'Container_ISO'
+                Title.Caption = 'Container ISO'
+                Width = 145
+              end
+              item
+                FieldName = 'Container_Tipo'
+                Title.Caption = 'Container Tipo'
+                Width = 145
+              end
+              item
+                FieldName = 'Container_Tamanho'
+                Title.Caption = 'Container Tamanho'
+                Width = 145
+              end
+              item
+                FieldName = 'Container_Tara'
+                Title.Caption = 'Container Tara'
+                Width = 145
+              end
+              item
+                FieldName = 'Lacre'
+                Title.Caption = 'Lacre'
+                Width = 145
+              end
+              item
+                FieldName = 'Lacre_Adicional'
+                Title.Caption = 'Lacre Adicional'
+                Width = 145
+              end
+              item
+                FieldName = 'Descricao'
+                Title.Caption = 'Descricao'
+                Width = 145
+              end
+              item
+                FieldName = 'NCM'
+                Title.Caption = 'NCM'
+                Width = 145
+              end
+              item
+                FieldName = 'Peso_Bruto'
+                Title.Caption = 'Peso Bruto'
+                Width = 145
+              end
+              item
+                FieldName = 'Peso_Liquido'
+                Title.Caption = 'Peso Liquido'
+                Width = 145
+              end
+              item
+                FieldName = 'Cubagem'
+                Title.Caption = 'Cubagem'
+                Width = 145
+              end
+              item
+                FieldName = 'Quantidade_Volumes'
+                Title.Caption = 'Quantidade Volumes'
+                Width = 145
+              end
+              item
+                FieldName = 'Tipo_Volume'
+                Title.Caption = 'Tipo Volume'
+                Width = 145
+              end
+              item
+                FieldName = 'Marcas_Numeros'
+                Title.Caption = 'Marcas Numeros'
+                Width = 145
+              end
+              item
+                FieldName = 'Carga_Perigosa'
+                Title.Caption = 'Carga Perigosa'
+                Width = 145
+              end
+              item
+                FieldName = 'Codigo_ONU'
+                Title.Caption = 'Codigo ONU'
+                Width = 145
+              end
+              item
+                FieldName = 'Classe_Risco'
+                Title.Caption = 'Classe Risco'
+                Width = 145
+              end
+              item
+                FieldName = 'Temperatura'
+                Title.Caption = 'Temperatura'
+                Width = 145
+              end
+              item
+                FieldName = 'Chassi'
+                Title.Caption = 'Chassi'
+                Width = 145
+              end
+              item
+                FieldName = 'Observacoes'
+                Title.Caption = 'Observacoes'
+                Width = 145
+              end>
+          end
+        end
+        object aCEDetFretes: TUniTabSheet
+          Hint = ''
+          Caption = 'Fretes'
+          object NavCEFretes: TUniDBNavigator
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 32
+            Hint = ''
+            DataSource = dsCEMercanteFretes
+            Align = alTop
+            TabOrder = 0
+          end
+          object GradeCEFretes: TUniDBGrid
+            Left = 0
+            Top = 32
+            Width = 1284
+            Height = 1077
+            Hint = ''
+            DataSource = dsCEMercanteFretes
+            Options = [dgEditing, dgTitles, dgColumnResize, dgColLines, dgRowLines, dgConfirmDelete, dgCancelOnExit]
+            LoadMask.Message = 'Loading data...'
+            Align = alClient
+            TabOrder = 1
+            Columns = <
+              item
+                FieldName = 'Codigo'
+                Title.Caption = 'Codigo'
+                Width = 145
+              end
+              item
+                FieldName = 'Descricao'
+                Title.Caption = 'Descricao'
+                Width = 145
+              end
+              item
+                FieldName = 'Modalidade'
+                Title.Caption = 'Modalidade'
+                Width = 145
+              end
+              item
+                FieldName = 'Moeda'
+                Title.Caption = 'Moeda'
+                Width = 145
+              end
+              item
+                FieldName = 'Valor'
+                Title.Caption = 'Valor'
+                Width = 145
+              end
+              item
+                FieldName = 'Taxa_Cambio'
+                Title.Caption = 'Taxa Cambio'
+                Width = 145
+              end
+              item
+                FieldName = 'Valor_Real'
+                Title.Caption = 'Valor Real'
+                Width = 145
+              end
+              item
+                FieldName = 'Compoe_Frete'
+                Title.Caption = 'Compoe Frete'
+                Width = 145
+              end
+              item
+                FieldName = 'Compoe_AFRMM'
+                Title.Caption = 'Compoe AFRMM'
+                Width = 145
+              end
+              item
+                FieldName = 'Observacoes'
+                Title.Caption = 'Observacoes'
+                Width = 145
+              end>
+          end
+        end
+        object aCEDetEventos: TUniTabSheet
+          Hint = ''
+          Caption = 'Eventos'
+          object NavCEEventos: TUniDBNavigator
+            Left = 0
+            Top = 0
+            Width = 1284
+            Height = 32
+            Hint = ''
+            DataSource = dsCEMercanteEventos
+            Align = alTop
+            TabOrder = 0
+          end
+          object GradeCEEventos: TUniDBGrid
+            Left = 0
+            Top = 32
+            Width = 1284
+            Height = 1077
+            Hint = ''
+            DataSource = dsCEMercanteEventos
+            Options = [dgEditing, dgTitles, dgColumnResize, dgColLines, dgRowLines, dgConfirmDelete, dgCancelOnExit]
+            LoadMask.Message = 'Loading data...'
+            Align = alClient
+            TabOrder = 1
+            Columns = <
+              item
+                FieldName = 'Data'
+                Title.Caption = 'Data'
+                Width = 145
+              end
+              item
+                FieldName = 'Codigo'
+                Title.Caption = 'Codigo'
+                Width = 145
+              end
+              item
+                FieldName = 'Evento'
+                Title.Caption = 'Evento'
+                Width = 145
+              end
+              item
+                FieldName = 'Situacao'
+                Title.Caption = 'Situacao'
+                Width = 145
+              end
+              item
+                FieldName = 'Responsavel'
+                Title.Caption = 'Responsavel'
+                Width = 145
+              end
+              item
+                FieldName = 'Descricao'
+                Title.Caption = 'Descricao'
+                Width = 145
+              end
+              item
+                FieldName = 'Retorno_JSON'
+                Title.Caption = 'Retorno JSON'
+                Width = 145
+              end>
+          end
+        end
+      end
+    end
     object TabSheet3: TUniTabSheet
       Hint = ''
       ImageIndex = 2
@@ -3388,118 +5159,6 @@ object fComexProcessoImp: TfComexProcessoImp
         end
       end
     end
-    object TabSheet4: TUniTabSheet
-      Hint = ''
-      ImageIndex = 3
-      Caption = 'Hist'#243'rico'
-      object UniScrollBox10: TUniScrollBox
-        Left = 0
-        Top = 0
-        Width = 1292
-        Height = 1137
-        Hint = ''
-        Align = alClient
-        ClientEvents.UniEvents.Strings = (
-          
-            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
-            '= '#39'Pasta'#39';'#13#10'}')
-        TabOrder = 0
-        DesignSize = (
-          1290
-          1135)
-        ScrollHeight = 650
-        object UniPanel10: TUniPanel
-          Left = -2
-          Top = 29
-          Width = 1126
-          Height = 621
-          Hint = ''
-          Enabled = False
-          ShowHint = True
-          ParentShowHint = False
-          Anchors = [akTop]
-          TabOrder = 0
-          ClientEvents.UniEvents.Strings = (
-            
-              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
-              ' '#39'Ficha'#39';'#13#10'}')
-          BorderStyle = ubsNone
-          TitleVisible = True
-          TitleAlign = taCenter
-          Title = 'HIST'#211'RICO DE ANDAMENTO D(FOLLOW-UP)'
-          Caption = ''
-          Color = clTeal
-          object DBGrid1: TUniDBGrid
-            AlignWithMargins = True
-            Left = 3
-            Top = 3
-            Width = 1120
-            Height = 513
-            Hint = ''
-            ShowHint = True
-            Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgTabs, dgCancelOnExit]
-            ReadOnly = True
-            WebOptions.Paged = False
-            WebOptions.PageSize = 30
-            LoadMask.Message = 'Carregando dados ...'
-            ForceFit = True
-            Align = alTop
-            TabOrder = 1
-            OnDblClick = bEditarClick
-            Columns = <
-              item
-                FieldName = 'Data'
-                Title.Alignment = taCenter
-                Title.Caption = 'Data'
-                Width = 120
-                Alignment = taCenter
-                ReadOnly = True
-              end
-              item
-                FieldName = 'Hora'
-                Title.Alignment = taCenter
-                Title.Caption = 'Hora'
-                Width = 60
-                Alignment = taCenter
-                ReadOnly = True
-              end
-              item
-                FieldName = 'Processo'
-                Title.Alignment = taCenter
-                Title.Caption = 'Processo'
-                Width = 120
-                ReadOnly = True
-              end
-              item
-                FieldName = 'Documento'
-                Title.Alignment = taCenter
-                Title.Caption = 'Documento'
-                Width = 120
-                ReadOnly = True
-              end
-              item
-                FieldName = 'Descricao'
-                Title.Alignment = taCenter
-                Title.Caption = 'Descricao'
-                Width = 606
-                ReadOnly = True
-              end>
-          end
-          object bHistorico: TUniButton
-            Left = 522
-            Top = 536
-            Width = 84
-            Height = 42
-            Cursor = crHandPoint
-            Hint = '  Ativa ou desativa processos.'
-            ShowHint = True
-            ParentShowHint = False
-            Caption = 'Editar'
-            TabOrder = 2
-          end
-        end
-      end
-    end
     object TabSheet10: TUniTabSheet
       Hint = ''
       Caption = 'Documentos'
@@ -3927,6 +5586,118 @@ object fComexProcessoImp: TfComexProcessoImp
               000031000010823978B14EAFA449A3000000}
             Caption = 'Salvar'
             TabOrder = 5
+          end
+        end
+      end
+    end
+    object TabSheet4: TUniTabSheet
+      Hint = ''
+      ImageIndex = 3
+      Caption = 'Hist'#243'rico'
+      object UniScrollBox10: TUniScrollBox
+        Left = 0
+        Top = 0
+        Width = 1292
+        Height = 1137
+        Hint = ''
+        Align = alClient
+        ClientEvents.UniEvents.Strings = (
+          
+            'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10'  config.cls ' +
+            '= '#39'Pasta'#39';'#13#10'}')
+        TabOrder = 0
+        DesignSize = (
+          1290
+          1135)
+        ScrollHeight = 650
+        object UniPanel10: TUniPanel
+          Left = -2
+          Top = 29
+          Width = 1126
+          Height = 621
+          Hint = ''
+          Enabled = False
+          ShowHint = True
+          ParentShowHint = False
+          Anchors = [akTop]
+          TabOrder = 0
+          ClientEvents.UniEvents.Strings = (
+            
+              'beforeInit=function beforeInit(sender, config)'#13#10'{'#13#10' config.cls =' +
+              ' '#39'Ficha'#39';'#13#10'}')
+          BorderStyle = ubsNone
+          TitleVisible = True
+          TitleAlign = taCenter
+          Title = 'HIST'#211'RICO DE ANDAMENTO D(FOLLOW-UP)'
+          Caption = ''
+          Color = clTeal
+          object DBGrid1: TUniDBGrid
+            AlignWithMargins = True
+            Left = 3
+            Top = 3
+            Width = 1120
+            Height = 513
+            Hint = ''
+            ShowHint = True
+            Options = [dgTitles, dgColumnResize, dgColLines, dgRowLines, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgTabs, dgCancelOnExit]
+            ReadOnly = True
+            WebOptions.Paged = False
+            WebOptions.PageSize = 30
+            LoadMask.Message = 'Carregando dados ...'
+            ForceFit = True
+            Align = alTop
+            TabOrder = 1
+            OnDblClick = bEditarClick
+            Columns = <
+              item
+                FieldName = 'Data'
+                Title.Alignment = taCenter
+                Title.Caption = 'Data'
+                Width = 120
+                Alignment = taCenter
+                ReadOnly = True
+              end
+              item
+                FieldName = 'Hora'
+                Title.Alignment = taCenter
+                Title.Caption = 'Hora'
+                Width = 60
+                Alignment = taCenter
+                ReadOnly = True
+              end
+              item
+                FieldName = 'Processo'
+                Title.Alignment = taCenter
+                Title.Caption = 'Processo'
+                Width = 120
+                ReadOnly = True
+              end
+              item
+                FieldName = 'Documento'
+                Title.Alignment = taCenter
+                Title.Caption = 'Documento'
+                Width = 120
+                ReadOnly = True
+              end
+              item
+                FieldName = 'Descricao'
+                Title.Alignment = taCenter
+                Title.Caption = 'Descricao'
+                Width = 606
+                ReadOnly = True
+              end>
+          end
+          object bHistorico: TUniButton
+            Left = 522
+            Top = 536
+            Width = 84
+            Height = 42
+            Cursor = crHandPoint
+            Hint = '  Ativa ou desativa processos.'
+            ShowHint = True
+            ParentShowHint = False
+            Caption = 'Editar'
+            TabOrder = 2
           end
         end
       end
@@ -5243,12 +7014,95 @@ object fComexProcessoImp: TfComexProcessoImp
       '      ,inv.INCOTERMS'
       'from Invoice inv'
       'inner join Destinatarios dst on  dst.Codigo = inv.Exportador')
-    Left = 401
+    Left = 434
     Top = 78
   end
   object dsInvoice: TDataSource
     DataSet = Invoice
-    Left = 401
+    Left = 434
     Top = 134
+  end
+  object CEMercante: TFDQuery
+    BeforeInsert = CEAntesInserir
+    BeforePost = CEAntesGravar
+    OnNewRecord = CENovoRegistro
+    MasterSource = dsProcessosImp
+    MasterFields = 'Registro'
+    DetailFields = 'Registro_Processo'
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      'select * from dbo.CEMercante where Registro_Processo = :Registro')
+    Left = 434
+    Top = 184
+  end
+  object dsCEMercante: TDataSource
+    DataSet = CEMercante
+    Left = 434
+    Top = 240
+  end
+  object CEMercanteItens: TFDQuery
+    BeforeInsert = CEAntesInserir
+    BeforePost = CEAntesGravar
+    OnNewRecord = CENovoRegistro
+    MasterSource = dsCEMercante
+    MasterFields = 'Registro'
+    DetailFields = 'Registro_CEMercante'
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      
+        'select * from dbo.CEMercanteItens where Registro_CEMercante = :R' +
+        'egistro')
+    Left = 434
+    Top = 296
+    ParamData = <
+      item
+        Name = 'REGISTRO'
+        ParamType = ptInput
+      end>
+  end
+  object dsCEMercanteItens: TDataSource
+    DataSet = CEMercanteItens
+    Left = 434
+    Top = 352
+  end
+  object CEMercanteFretes: TFDQuery
+    BeforeInsert = CEAntesInserir
+    BeforePost = CEAntesGravar
+    OnNewRecord = CENovoRegistro
+    MasterSource = dsCEMercante
+    MasterFields = 'Registro'
+    DetailFields = 'Registro_CEMercante'
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      
+        'select * from dbo.CEMercanteFretes where Registro_CEMercante = :' +
+        'Registro')
+    Left = 434
+    Top = 416
+  end
+  object dsCEMercanteFretes: TDataSource
+    DataSet = CEMercanteFretes
+    Left = 434
+    Top = 472
+  end
+  object CEMercanteEventos: TFDQuery
+    BeforeInsert = CEAntesInserir
+    BeforePost = CEAntesGravar
+    OnNewRecord = CENovoRegistro
+    MasterSource = dsCEMercante
+    MasterFields = 'Registro'
+    DetailFields = 'Registro_CEMercante'
+    Connection = UniMainModule.Conecta
+    SQL.Strings = (
+      
+        'select * from dbo.CEMercanteEventos where Registro_CEMercante = ' +
+        ':Registro')
+    Left = 434
+    Top = 528
+  end
+  object dsCEMercanteEventos: TDataSource
+    DataSet = CEMercanteEventos
+    Left = 434
+    Top = 584
   end
 end

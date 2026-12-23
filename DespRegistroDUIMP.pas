@@ -203,7 +203,6 @@ type
     procedure PegaAgente;
     procedure PegaAcrescimos;
     procedure ConsultarCEPorBL;
-    function FormatJSONString(const AJSON: string): string;
     { Private declarations }
   public
     { Public declarations }
@@ -971,20 +970,6 @@ begin
      end;
 end;
 
-function TfDespRegistroDUIMP.FormatJSONString(const AJSON: string): string;
-var
-  JSONValue: TJSONValue;
-begin
-  Result := AJSON;
-  JSONValue := TJSONObject.ParseJSONValue(AJSON);
-  try
-    if Assigned(JSONValue) then
-      // O método Format gera o texto com indentação
-      Result := JSONValue.Format(2); // 2 espaços de indentação
-  finally
-    JSONValue.Free;
-  end;
-end;
 
 end.
 

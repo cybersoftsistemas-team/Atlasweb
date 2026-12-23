@@ -207,26 +207,10 @@ begin
                       if tMenu.Items[i].Checked then begin
                          with TabMenu do begin
                               sql.clear;
-                              sql.add('select * from MenuPrincipal where id = '+Lista[i]);                           
+                              sql.add('select * from MenuPrincipal where id = '+Lista[i]+' and Form <> '''' ');
                               open;
                          end;
                          if TabMenu.RecordCount > 0 then begin
-                            {
-                            script := concat(script,
-                                             '(',
-                                             quotedstr(UniMainModule.mUsuarioAtivo),
-                                             ',', Lista[i],
-                                             ',', inttostr(tMenu.Items[i].Id),
-                                             ',', quotedstr(tMenu.Items[i].Text),
-                                             ',',
-                                             quotedstr(UniMainModule.mPath+'files\images\icones\'+TabMenu.fieldbyname('Form').asstring+'.png'),
-                                             ',',
-                                             quotedstr(TabMenu.fieldbyname('Form').asstring),
-                                             ',',
-                                             quotedstr(TabMenu.fieldbyname('Titulo').asstring),
-                                             '),'
-                                             );
-                             }
                             script := concat(script,
                                              '(',
                                              quotedstr(UniMainModule.mUsuarioAtivo),

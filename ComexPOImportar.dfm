@@ -4,7 +4,7 @@ object fComexPOImportar: TfComexPOImportar
   ClientHeight = 685
   ClientWidth = 1339
   Caption = 'Importa'#231#227'o da Purchase Order (PO)'
-  BorderStyle = bsSingle
+  BorderStyle = bsDialog
   OldCreateOrder = False
   MonitoredKeys.Keys = <>
   ClientEvents.Enabled = False
@@ -92,7 +92,7 @@ object fComexPOImportar: TfComexPOImportar
     Margins.Top = 10
     Margins.Right = 10
     Margins.Bottom = 10
-    ActivePage = TabSheet2
+    ActivePage = TabSheet3
     Align = alClient
     ClientEvents.UniEvents.Strings = (
       

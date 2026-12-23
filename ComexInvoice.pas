@@ -24,10 +24,8 @@ type
     ViaTransporte: TFDQuery;
     Modalidades: TFDQuery;
     MotivoCambial: TFDQuery;
-    genciaFinanciadora: TFDQuery;
     PO: TFDQuery;
     Processos: TFDQuery;
-    MetodoValoracao: TFDQuery;
     CondicaoCambial: TFDQuery;
     Cotacao: TFDQuery;
     Produtos: TFDQuery;
@@ -56,10 +54,8 @@ type
     dsProdutos: TDataSource;
     dsCotacao: TDataSource;
     dsCondicaoCambial: TDataSource;
-    dsMetodoValoracao: TDataSource;
     dsProcessos: TDataSource;
     dsPO: TDataSource;
-    dsgenciaFinanciadora: TDataSource;
     dsMotivoCambial: TDataSource;
     dsModalidades: TDataSource;
     dsViaTransporte: TDataSource;

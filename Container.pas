@@ -16,7 +16,7 @@ type
     bAdicionar: TUniSpeedButton;
     bEditar: TUniSpeedButton;
     bExcluir: TUniSpeedButton;
-    bGravar: TUniSpeedButton;
+    bSalvar: TUniSpeedButton;
     bCancelar: TUniSpeedButton;
     bPesquisa: TUniSpeedButton;
     bSair: TUniSpeedButton;
@@ -44,15 +44,12 @@ type
     cValorDemurrage: TUniDBEdit;
     cTaxa: TUniDBEdit;
     cArmazem: TUniDBLookupComboBox;
-    DBLookupComboBox3: TUniDBLookupComboBox;
+    cTransportadora_Entrada: TUniDBLookupComboBox;
     cTransportadora_Entrega: TUniDBLookupComboBox;
     cDataEntrega: TUniDBDateTimePicker;
     cHora_Entrega: TUniDBEdit;
     cData_Pagamento: TUniDBDateTimePicker;
     cObservacao: TUniDBMemo;
-    cMemoProcessos: TUniDBMemo;
-    cAdicionarProcesso: TUniComboBox;
-    bAdicionarProcesso: TUniButton;
     cDemurrage: TUniEdit;
     cTotalME: TUniEdit;
     cTotalReal: TUniEdit;
@@ -69,16 +66,25 @@ type
     dsProcessos: TDataSource;
     dsArmazens: TDataSource;
     dsTransportadores: TDataSource;
-    cTravar: TUniCheckBox;
     cEmpresa: TUniDBLookupComboBox;
     Empresas: TFDQuery;
     dsEmpresas: TDataSource;
+    cLacre: TUniDBEdit;
+    cLacre_Adicional: TUniDBEdit;
+    cCodigo_ISO: TUniDBEdit;
+    cTara: TUniDBEdit;
+    cPeso_Liquido: TUniDBEdit;
+    cPeso_Bruto: TUniDBEdit;
+    cVolumes: TUniDBEdit;
+    cCubagem: TUniDBEdit;
+    cTemperatura: TUniDBEdit;
+    cEspecie: TUniDBEdit;
     procedure UniFrameCreate(Sender: TObject);
     procedure bSairClick(Sender: TObject);
     procedure bAdicionarClick(Sender: TObject);
     procedure bEditarClick(Sender: TObject);
     procedure bExcluirClick(Sender: TObject);
-    procedure bGravarClick(Sender: TObject);
+    procedure bSalvarClick(Sender: TObject);
     procedure bCancelarClick(Sender: TObject);
     procedure bPesquisaClick(Sender: TObject);
     procedure cPesquisaKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
@@ -86,15 +92,11 @@ type
     procedure cHora_EntradaExit(Sender: TObject);
     procedure cProcessoChange(Sender: TObject);
     procedure cTravarClick(Sender: TObject);
-    procedure cNumeroChange(Sender: TObject);
     procedure cValorDemurrageChange(Sender: TObject);
     procedure cTipoEmbarqueExit(Sender: TObject);
-    procedure bAdicionarProcessoClick(Sender: TObject);
     procedure cDataEntregaExit(Sender: TObject);
   private
-    procedure LigaBotoes(Estado: Boolean);
     procedure CalculaDemurrage;
-    procedure CarregaProcessosAdicionais;
     procedure AtualizaTipoEmbarque;
   public
     mProcesso: String;
@@ -121,7 +123,7 @@ begin
           end;
       end;
 
-     LigaBotoes(True);
+     LigaBotoes(self, true);
      Pasta.ActivePage := aLista;
      AbrirDados;
 end;
@@ -135,13 +137,12 @@ begin
      end;
      with Processos do begin
           sql.clear;
-          sql.add('select Container_Numero');
-          sql.add('      ,Processo');
+          sql.add('select Processo');
           sql.add('      ,Agencia_Maritima');
           sql.add('      ,Documento_Carga');
           sql.add('      ,Taxa_FOB');
           sql.add('from ProcessosImp');
-          sql.add('where Desativado <> 1');
+          sql.add('where isnull(Desativado, 0) <> 1');
           sql.add('order by Processo');
           open;
      end;
@@ -173,28 +174,8 @@ begin
           sql.add('order by CNPJ, Filial');
           open;
      end;
-     {
-     if Trim(mProcesso) <> '' then begin
-        Container.Locate('Processo', mProcesso, [loCaseInsensitive]);
-        cProcesso.Enabled := False;
-     end;
-     }
-     CarregaProcessosAdicionais;
-     CalculaDemurrage;
-end;
 
-procedure TfContainer.LigaBotoes(Estado: Boolean);
-begin
-     bAdicionar.Enabled := Estado;
-     bEditar.Enabled    := Estado;
-     bExcluir.Enabled   := Estado;
-     bGravar.Enabled    := not Estado;
-     bCancelar.Enabled  := not Estado;
-     bPesquisa.Enabled  := Estado;
-     Navega.Enabled     := Estado;
-     aLista.TabVisible  := Estado;
-     if Estado then Pasta.ActivePage := aLista else Pasta.ActivePage := aFicha;
-     AtualizaTipoEmbarque;
+     CalculaDemurrage;
 end;
 
 procedure TfContainer.bSairClick(Sender: TObject);
@@ -209,41 +190,14 @@ begin
      Origem := TFDQuery.Create(nil);
      try
         Origem.Connection := UniMainModule.Conecta;
-        if cTravar.Checked and (not Container.IsEmpty) then begin
-           with Origem do begin
-                sql.clear;
-                sql.add('select * from Container where Numero = :pNumero');
-                parambyName('pNumero').AsString := Container.FieldByName('Numero').AsString;
-                open;
-           end;
-        end;
         with Container do begin
              append;
              if Trim(mProcesso) <> '' then fieldbyname('Processo').AsString := mProcesso;
              if Trim(mConhecimento) <> '' then fieldbyname('Documento_Carga').AsString := mConhecimento;
-             if cTravar.Checked and Origem.Active and (not Origem.IsEmpty) then begin
-                // Copia os mesmos campos da rotina Desktop, sem sobrescrever a chave do registro.
-                FieldByName('Hora_Entrada').Value           := Origem.FieldByName('Hora_Entrada').Value;
-                FieldByName('Previsao_SaidaHora').Value     := Origem.FieldByName('Previsao_SaidaHora').Value;
-                FieldByName('Data_Entrada').Value           := Origem.FieldByName('Data_Entrada').Value;
-                FieldByName('Previsao_SaidaData').Value     := Origem.FieldByName('Previsao_SaidaData').Value;
-                FieldByName('Data_Entrega').Value           := Origem.FieldByName('Data_Entrega').Value;
-                FieldByName('Armazem').Value                := Origem.FieldByName('Armazem').Value;
-                FieldByName('Valor_Demurrage').Value        := Origem.FieldByName('Valor_Demurrage').Value;
-                FieldByName('Transportadora_Entrega').Value := Origem.FieldByName('Transportadora_Entrega').Value;
-                FieldByName('Free_Time').Value              := Origem.FieldByName('Free_Time').Value;
-                FieldByName('Tamanho').Value                := Origem.FieldByName('Tamanho').Value;
-                FieldByName('Transportadora_Entrada').Value := Origem.FieldByName('Transportadora_Entrada').Value;
-                FieldByName('Observacao').Value             := Origem.FieldByName('Observacao').Value;
-                FieldByName('Hora_Entrega').Value           := Origem.FieldByName('Hora_Entrega').Value;
-                FieldByName('Armador').Value                := Origem.FieldByName('Armador').Value;
-                FieldByName('Conhecimento_Embarque').Value  := Origem.FieldByName('Conhecimento_Embarque').Value;
-                FieldByName('Terminal').Value               := Origem.FieldByName('Terminal').Value;
-                FieldByName('Processo').Value               := Origem.FieldByName('Processo').Value;
-                FieldByName('Tipo').Value                   := Origem.FieldByName('Tipo').Value;
-             end;
         end;
-        LigaBotoes(False);
+        LigaBotoes(self, false);
+        Pasta.ActivePageIndex := 1;
+        pFicha.Enabled := true;
      finally
         Origem.Free;
      end;
@@ -253,12 +207,15 @@ procedure TfContainer.bEditarClick(Sender: TObject);
 begin
      if Container.IsEmpty then Exit;
      Container.Edit;
-     LigaBotoes(False);
+     LigaBotoes(self, false);
+     Pasta.ActivePageIndex := 1;
+     pFicha.Enabled := true;
 end;
 
 procedure TfContainer.bExcluirClick(Sender: TObject);
 begin
      if Container.IsEmpty then Exit;
+     LigaBotoes(self, true);
      MessageDlg('Deseja realmente excluir o container ' + Container.FieldByName('Numero').AsString + '?', mtConfirmation, mbYesNo,
                 procedure(Comp: TComponent; ARes: Integer)
                 begin
@@ -270,10 +227,10 @@ begin
                 end);
 end;
 
-procedure TfContainer.bGravarClick(Sender: TObject);
+procedure TfContainer.bSalvarClick(Sender: TObject);
 begin
      if not TValidaCRUD.ValidarFormulario(pFicha) then abort;
-     if not VerificaContainer(cNumero.Text) then begin 
+     if not VerificaContainer(cNumero.Text) then begin
         MessageDlg('Número do container incorreto!', mtError, [mbOK]);
         abort;
      end;
@@ -282,10 +239,12 @@ begin
         cNumero.SetFocus;
         Abort;
      end;
-     
+
      try
-        if Container.State in [dsInsert, dsEdit] then Container.Post;
-        LigaBotoes(True);
+        if Container.State in [dsInsert, dsEdit] then
+           Container.Post;
+        pFicha.Enabled := false;
+        LigaBotoes(self, true);
         CalculaDemurrage;
      except
         on E: Exception do MessageDlg('Falha ao gravar container: ' + E.Message, mtError, [mbOK]);
@@ -295,7 +254,8 @@ end;
 procedure TfContainer.bCancelarClick(Sender: TObject);
 begin
      Container.Cancel;
-     LigaBotoes(True);
+     pFicha.Enabled := false;
+     LigaBotoes(self, true);
 end;
 
 procedure TfContainer.bPesquisaClick(Sender: TObject);
@@ -347,9 +307,6 @@ end;
 procedure TfContainer.cProcessoChange(Sender: TObject);
 begin
      with Container do begin
-//          if not (State in [dsInsert, dsEdit]) or Processos.IsEmpty then Exit;
-//          if not Processos.Locate('Processo', cProcesso.KeyValue, []) then Exit;
-          FieldByName('Numero').AsString                := Processos.FieldByName('Container_Numero').AsString;
           FieldByName('Armador').AsString               := Processos.FieldByName('Agencia_Maritima').AsString;
           FieldByName('Conhecimento_Embarque').AsString := Processos.FieldByName('Documento_Carga').AsString;
           AtualizaTipoEmbarque;
@@ -365,11 +322,6 @@ begin
           parambyName('pNumero').AsString := Container.FieldByName('Numero').AsString;
           open;
      end;
-end;
-
-procedure TfContainer.cNumeroChange(Sender: TObject);
-begin
-     if not (Container.State in [dsInsert, dsEdit]) then cTravar.Checked := False;
 end;
 
 procedure TfContainer.CalculaDemurrage;
@@ -408,9 +360,6 @@ var
   Estado: Boolean;
 begin
      Estado := UpperCase(cTipoEmbarque.Text) = 'LCL - INTEGRAL';
-     bAdicionarProcesso.Enabled := Estado and (Container.State in [dsInsert, dsEdit]);
-     cAdicionarProcesso.Enabled := Estado and (Container.State in [dsInsert, dsEdit]);
-     cMemoProcessos.Enabled := Estado and (Container.State in [dsInsert, dsEdit]);
 end;
 
 procedure TfContainer.cTipoEmbarqueExit(Sender: TObject);
@@ -418,25 +367,7 @@ begin
      AtualizaTipoEmbarque;
 end;
 
-procedure TfContainer.CarregaProcessosAdicionais;
-begin
-     cAdicionarProcesso.Items.Clear;
-     if not Processos.Active then Exit;
-     Processos.First;
-     while not Processos.Eof do begin
-        cAdicionarProcesso.Items.Add(Processos.FieldByName('Processo').AsString);
-        Processos.Next;
-     end;
-     Processos.First;
-end;
 
-procedure TfContainer.bAdicionarProcessoClick(Sender: TObject);
-begin
-     if Trim(cAdicionarProcesso.Text) = '' then Exit;
-     if not (Container.State in [dsInsert, dsEdit]) then Exit;
-     Container.FieldByName('Memo_Processos').AsString :=
-       Container.FieldByName('Memo_Processos').AsString + cAdicionarProcesso.Text + ', ';
-     cAdicionarProcesso.ItemIndex := -1;
-end;
 
 end.
+
